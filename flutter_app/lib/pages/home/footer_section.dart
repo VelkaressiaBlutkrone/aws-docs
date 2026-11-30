@@ -18,7 +18,7 @@ class HomeFooter extends StatelessWidget {
         border: Border(top: BorderSide(color: c.border)),
       ),
       child: Text(
-        '비공식 학습 사이트 · 응시 전 반드시 AWS 공식 시험 가이드를 단일 진실 공급원으로 확인하세요.',
+        '비공식 학습 사이트 · 응시 전 반드시 AWS 공식 시험 가이드에서 최신 출제 범위를 확인하시기 바랍니다.',
         style: TextStyle(fontSize: 13, color: c.textMuted),
       ),
     );

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart' hide Text;
+import 'package:go_router/go_router.dart';
 
 import '../../data/site_data.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/focus_ring.dart';
+import '../../widgets/touch_target.dart';
 import 'home_bits.dart';
 import '../../widgets/text.dart';
 
@@ -16,13 +19,10 @@ class PathsSection extends StatelessWidget {
     return HomeBand(
       title: '추천 순서',
       meta: '목표별 기본 경로',
-      child: Wrap(
-        spacing: Gap.lg,
-        runSpacing: Gap.lg,
+      child: HomeGrid(
         children: [
           for (final p in recommendedPaths)
             Container(
-              width: 360,
               padding: const EdgeInsets.all(Gap.lg),
               decoration: BoxDecoration(
                 color: c.surface,
@@ -34,13 +34,45 @@ class PathsSection extends StatelessWidget {
                 children: [
                   Text(p.title, style: t.titleMedium),
                   const SizedBox(height: Gap.sm),
-                  Text(p.steps.join('  →  '),
-                      style: t.bodyMedium?.copyWith(
-                          fontFeatures: const [], color: c.textMuted)),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      for (final (i, step) in p.steps.indexed) ...[
+                        if (i > 0)
+                          Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: Gap.sm),
+                            child: Text('→',
+                                style: TextStyle(color: c.textMuted)),
+                          ),
+                        _step(context, step),
+                      ],
+                    ],
+                  ),
                 ],
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  /// 단계 이름은 그 자격증으로 가는 링크다(AG-11b) — 예전에는 읽기만 하는 글이었다.
+  Widget _step(BuildContext context, String step) {
+    final c = context.c;
+    final cert = certForPathStep(step);
+    final text = Text(step,
+        style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            fontVariations: Wght.w600,
+            color: cert == null ? c.textMuted : c.accent));
+    if (cert == null) return text;
+    return TouchTarget(
+      child: FocusTap(
+        radius: Radii.sm,
+        onTap: () => context.push('/cert/${cert.code}'),
+        child: text,
       ),
     );
   }

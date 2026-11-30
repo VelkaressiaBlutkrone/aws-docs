@@ -180,15 +180,26 @@ final List<Certification> certifications = [
   ),
 ];
 
+/// 추천 순서의 단계 이름('Solutions Architect Associate') → 자격증. 코드는 시험이
+/// 개정되면 바뀌므로 제목에서 맞춘다.
+Certification? certForPathStep(String step) {
+  String norm(String t) =>
+      t.replaceFirst('AWS Certified ', '').replaceAll(' - ', ' ');
+  for (final c in certifications) {
+    if (norm(c.title) == step) return c;
+  }
+  return null;
+}
+
 const List<RecommendedPath> recommendedPaths = [
   RecommendedPath(
       title: '처음 시작',
       steps: ['Cloud Practitioner', 'Solutions Architect Associate']),
   RecommendedPath(
-      title: '개발자', steps: ['Developer Associate', 'DevOps Professional']),
+      title: '개발자', steps: ['Developer Associate', 'DevOps Engineer Professional']),
   RecommendedPath(
       title: '인프라/운영',
-      steps: ['CloudOps Engineer Associate', 'DevOps Professional']),
+      steps: ['CloudOps Engineer Associate', 'DevOps Engineer Professional']),
   RecommendedPath(title: '데이터', steps: ['Data Engineer Associate']),
   RecommendedPath(title: 'AI/ML', steps: [
     'AI Practitioner',
