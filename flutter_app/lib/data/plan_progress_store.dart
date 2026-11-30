@@ -16,10 +16,34 @@ class PlanProgressStore {
     final raw = _b.read(_key);
     if (raw == null || raw.isEmpty) return {};
     try {
-      return jsonDecode(raw) as Map<String, dynamic>;
+      return _recoverBlankPlanId(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {
       return {};
     }
+  }
+
+  /// 재분배가 planId 를 빠뜨려 빈 키('')에 쌓인 완료 항목을 원래 일정으로 옮긴다
+  /// (2026-11-30). 항목 id 가 `<planId>#...` 이라 접두사로 되찾고, 되찾을 수 없는
+  /// 것은 버린다. 빈 키를 남기면 동기가 빈 문서 id 로 쓰려다 실패한다.
+  Map<String, dynamic> _recoverBlankPlanId(Map<String, dynamic> m) {
+    if (!m.containsKey('')) return m;
+    final blank = m.remove('');
+    if (blank is List) {
+      for (final x in blank) {
+        final id = x.toString();
+        final cut = id.indexOf('#');
+        if (cut <= 0) continue;
+        final planId = id.substring(0, cut);
+        final list = m[planId];
+        m[planId] = {
+          if (list is List)
+            for (final y in list) y.toString(),
+          id,
+        }.toList();
+      }
+    }
+    _b.write(_key, jsonEncode(m));
+    return m;
   }
 
   /// 해당 일정의 완료 itemId 집합(없으면 빈 집합).
@@ -31,6 +55,7 @@ class PlanProgressStore {
 
   /// 항목 완료 토글. done=false면 집합에서 제거.
   void setDone(String planId, String itemId, bool done) {
+    if (planId.isEmpty) return; // 어느 일정에도 속하지 않는 진행은 남기지 않는다
     final m = _read();
     final set = donePlan(planId);
     if (done) {

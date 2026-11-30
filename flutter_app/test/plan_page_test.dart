@@ -114,10 +114,91 @@ void main() {
     await tester.tap(find.text('삭제대상'));
     await tester.pump();
     await tester.tap(find.byTooltip('일정 삭제'));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, '삭제'));
+    await tester.pumpAndSettle();
     expect(find.text('삭제대상'), findsNothing);
     expect(StudyPlanStore(backend: b).plansFor('CLF-C02'), isEmpty);
     expect(PlanProgressStore(backend: b).donePlan(planId), isEmpty);
+  });
+
+  testWidgets('일정 삭제는 확인을 받고, 취소하면 일정과 진행이 남는다', (tester) async {
+    final b = MemoryBackend();
+    StudyPlanStore(backend: b).add(_plan(label: '남길 일정', items: const [
+      PlanItem(
+          id: 'i0',
+          dateIso: '2026-06-15',
+          type: PlanItemType.doc,
+          phase: PlanPhase.learn),
+    ]));
+    final plan = StudyPlanStore(backend: b).plansFor('CLF-C02').first;
+    PlanProgressStore(backend: b).setDone(plan.id, plan.items.first.id, true);
+    await tester.pumpWidget(_host(b, 'CLF-C02'));
+    await tester.pump();
+    await tester.tap(find.text('남길 일정'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('일정 삭제'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.textContaining('남길 일정'), findsWidgets,
+        reason: '무엇을 지우는지 확인 창에 적는다');
+    await tester.tap(find.widgetWithText(TextButton, '취소'));
+    await tester.pumpAndSettle();
+    expect(StudyPlanStore(backend: b).plansFor('CLF-C02'), hasLength(1));
+    expect(PlanProgressStore(backend: b).donePlan(plan.id),
+        contains(plan.items.first.id));
+  });
+
+  testWidgets('재분배는 일정의 정체를 보존하고 날짜를 저장하며 이후 체크·삭제가 그 일정에 닿는다',
+      (tester) async {
+    final today = DateTime.now().toIso8601String().substring(0, 10);
+    String day(int n) =>
+        DateTime.parse(today).add(Duration(days: n)).toIso8601String().substring(0, 10);
+    final b = MemoryBackend();
+    StudyPlanStore(backend: b).add(StudyPlan(
+      label: '수동 일정',
+      certCode: 'CLF-C02',
+      startIso: day(-10),
+      endIso: day(10),
+      mode: PlanMode.period,
+      createdIso: day(-10),
+      source: PlanSource.manual,
+      planType: PlanItemType.doc,
+      taskIds: const ['clf-t1-1'],
+      items: [
+        PlanItem(
+            id: 'i0',
+            dateIso: day(-5),
+            type: PlanItemType.doc,
+            phase: PlanPhase.learn,
+            refId: 'clf-t1-1'),
+      ],
+    ));
+    StudyPlan cur() => StudyPlanStore(backend: b).plansFor('CLF-C02').single;
+    final before = cur();
+    await tester.pumpWidget(_host(b, 'CLF-C02'));
+    await tester.pump();
+    await tester.tap(find.text('수동 일정'));
+    await tester.pump();
+    await tester.tap(find.text('재분배'));
+    await tester.pump();
+
+    final after = cur();
+    expect(after.items.single.dateIso, today, reason: '재분배한 날짜가 저장돼야 한다');
+    expect(after.toJson()..remove('items'), before.toJson()..remove('items'),
+        reason: '항목 외의 모든 필드는 그대로다');
+
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pump();
+    final done = PlanProgressStore(backend: b).readAll();
+    expect(done.keys, [before.id], reason: '빈 planId 로 새지 않는다');
+
+    await tester.tap(find.byTooltip('일정 삭제'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, '삭제'));
+    await tester.pumpAndSettle();
+    expect(StudyPlanStore(backend: b).plansFor('CLF-C02'), isEmpty);
+    expect(PlanProgressStore(backend: b).readAll(), isEmpty);
   });
 
   testWidgets('월 셀 탭 → 해당 날짜로 스크롤 (PlanAgenda 회귀 가드)',

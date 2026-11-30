@@ -155,14 +155,7 @@ class _PlanAgendaState extends State<PlanAgenda> {
                     if (e.value) e.key
                 };
                 final r = redistribute(widget.plan, widget.today, doneIds);
-                widget.onChanged(StudyPlan(
-                  certCode: widget.plan.certCode,
-                  startIso: widget.plan.startIso,
-                  endIso: widget.plan.endIso,
-                  mode: widget.plan.mode,
-                  createdIso: widget.plan.createdIso,
-                  items: r.items,
-                ));
+                widget.onChanged(widget.plan.withItems(r.items));
                 if (r.warnings.isNotEmpty) {
                   messenger.showSnackBar(
                       SnackBar(content: Text(r.warnings.first)));

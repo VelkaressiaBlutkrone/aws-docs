@@ -26,6 +26,43 @@ void main() {
     expect(s.donePlan('nope'), isEmpty);
   });
 
+  // 2026-11-30: 재분배가 planId 를 빠뜨려 체크가 빈 키에 저장되던 결함의 복구.
+  // 빈 키를 남기면 동기가 doc('') 로 쓰려다 실패한다.
+  group("빈 planId('') 진행 복구", () {
+    const key = 'awsdocs.plan.progress.v1';
+    const id = 'CLF-C02:2026-06-10:0';
+
+    test('항목 id 의 접두사로 원래 일정에 합친다', () {
+      final b = MemoryBackend()
+        ..write(key,
+            '{"":["$id#doc:clf-t1-1:0"],"$id":["$id#quiz:clf-t1-1:1"]}');
+      final s = PlanProgressStore(backend: b);
+      expect(s.readAll(), {
+        id: {'$id#quiz:clf-t1-1:1', '$id#doc:clf-t1-1:0'}
+      });
+    });
+
+    test('복구 결과를 저장해 두 번째 읽기에서도 빈 키가 없다', () {
+      final b = MemoryBackend()..write(key, '{"":["$id#doc:clf-t1-1:0"]}');
+      PlanProgressStore(backend: b).donePlan(id);
+      expect(b.read(key), isNot(contains('"":')));
+      PlanProgressStore(backend: b).setDone(id, '$id#doc:clf-t1-1:0', false);
+      expect(PlanProgressStore(backend: b).readAll(), isEmpty,
+          reason: '해제한 체크가 되살아나지 않는다');
+    });
+
+    test('원래 일정을 알 수 없는 항목은 버린다', () {
+      final b = MemoryBackend()..write(key, '{"":["i0","#x"]}');
+      expect(PlanProgressStore(backend: b).readAll(), isEmpty);
+    });
+
+    test('빈 planId 로는 더 이상 쓰지 않는다', () {
+      final b = MemoryBackend();
+      PlanProgressStore(backend: b).setDone('', '$id#doc:clf-t1-1:0', true);
+      expect(PlanProgressStore(backend: b).readAll(), isEmpty);
+    });
+  });
+
   group('동기용 접근자', () {
     test('readAll: 일정별 완료 집합을 돌려준다', () {
       final b = MemoryBackend();
