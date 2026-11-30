@@ -380,7 +380,8 @@ class _CertExamPageState extends State<CertExamPage> {
     int? passingScore,
     Map<int, String> domainNames,
   ) {
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Layout.exam),
         child: ExamView(
