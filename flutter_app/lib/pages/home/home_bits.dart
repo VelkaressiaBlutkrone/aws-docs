@@ -49,6 +49,45 @@ class HomeBand extends StatelessWidget {
   }
 }
 
+/// 같은 폭·같은 높이의 카드 격자. 고정 폭 `Wrap` 은 오른쪽에 들쭉날쭉한 빈 띠를
+/// 남긴다(AG-18).
+class HomeGrid extends StatelessWidget {
+  const HomeGrid({super.key, required this.children});
+  final List<Widget> children;
+
+  static const _minWidth = 320.0;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          final cols =
+              ((box.maxWidth + Gap.lg) / (_minWidth + Gap.lg)).floor().clamp(1, 3);
+          return Column(
+            children: [
+              for (var i = 0; i < children.length; i += cols) ...[
+                if (i > 0) const SizedBox(height: Gap.lg),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var k = 0; k < cols; k++) ...[
+                        if (k > 0) const SizedBox(width: Gap.lg),
+                        Expanded(
+                          child: i + k < children.length
+                              ? children[i + k]
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      );
+}
+
 class HomeEyebrow extends StatelessWidget {
   const HomeEyebrow(this.text, {super.key});
   final String text;
@@ -162,12 +201,15 @@ class HomeButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(Radii.sm),
         border: Border.all(color: primary ? c.accent : c.borderStrong),
       ),
-      alignment: Alignment.center,
-      child: Text(label,
-          style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700, fontVariations: Wght.w700,
-              color: primary ? c.onAccent : c.text)),
+      // alignment 를 주면 남는 폭을 다 먹어 버튼이 전폭이 된다 — 글자 폭만 쓴다.
+      child: Center(
+        widthFactor: 1,
+        child: Text(label,
+            style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700, fontVariations: Wght.w700,
+                color: primary ? c.onAccent : c.text)),
+      ),
     );
     // 도색 44 그대로, 탭 영역만 48(A6-1). 장식 상태(onTap null)도 함께 감싸
     // 한 행에 섰을 때 활성 버튼과 높이가 어긋나지 않게 한다.
