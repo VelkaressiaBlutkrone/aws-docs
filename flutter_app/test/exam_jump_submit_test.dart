@@ -134,7 +134,9 @@ void main() {
       await _teardown(tester);
     });
 
-    testWidgets('상단 제출로 바로 채점된다 — 플래그가 없으면 확인 없이', (tester) async {
+    // 2026-11-30 판정 역전: 예전에는 플래그만 없으면 미답이 65개여도 한 번의 탭으로
+    // 끝났다. 상시 제출 버튼은 오탭하기 쉬워 130분 시험이 그대로 사라진다.
+    testWidgets('미답이 있으면 플래그가 없어도 확인을 묻고, 취소하면 이어서 푼다', (tester) async {
       _wide(tester);
       dynamic finished;
       await tester.pumpWidget(
@@ -143,10 +145,50 @@ void main() {
 
       await tester.tap(find.descendant(
           of: find.byType(SecondaryButton), matching: find.text('제출')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('제출할까요?'), findsOneWidget);
+      expect(find.textContaining('미답 65개'), findsOneWidget);
+      expect(finished, isNull);
+      await tester.tap(find.text('계속 풀기'));
+      await tester.pumpAndSettle();
+      expect(finished, isNull);
+      expect(find.text('문항 1 지문'), findsOneWidget);
+      await _teardown(tester);
+    });
+
+    testWidgets('확인하면 미답이 있어도 채점한다', (tester) async {
+      _wide(tester);
+      dynamic finished;
+      await tester.pumpWidget(
+          _exam(_bank(65), onFinished: (r) => finished = r));
       await tester.pump();
+
+      await tester.tap(find.descendant(
+          of: find.byType(SecondaryButton), matching: find.text('제출')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('제출하기'));
+      await tester.pumpAndSettle();
 
       expect(finished, isNotNull);
       expect(find.text('결과'), findsOneWidget);
+      await _teardown(tester);
+    });
+
+    testWidgets('「미답 문항으로」는 첫 미답을 연다', (tester) async {
+      _wide(tester);
+      dynamic finished;
+      await tester.pumpWidget(_exam(_bank(3),
+          initialIndex: 2, onFinished: (r) => finished = r));
+      await tester.pump();
+
+      await tester.tap(find.text('제출'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('미답 문항으로'));
+      await tester.pumpAndSettle();
+
+      expect(finished, isNull);
+      expect(find.text('문항 1 지문'), findsOneWidget);
       await _teardown(tester);
     });
 

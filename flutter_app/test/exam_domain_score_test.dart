@@ -193,7 +193,9 @@ void main() {
       ),
     )));
     await tester.tap(find.text('제출'));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('제출하기')); // 미답 확인
+    await tester.pumpAndSettle();
 
     expect(find.text('결과'), findsOneWidget);
     expect(find.text('도메인별 정답률'), findsNothing);
@@ -225,6 +227,8 @@ void main() {
     await tester.tap(find.text('보기 하나')); // 1번(도메인 1) 정답
     await tester.pump();
     await tester.tap(find.text('제출'));
+    await _settle(tester);
+    await tester.tap(find.text('제출하기')); // 미답 확인
     await _settle(tester);
 
     expect(find.text('도메인별 정답률'), findsOneWidget);

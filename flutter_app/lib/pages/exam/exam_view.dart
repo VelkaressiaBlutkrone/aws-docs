@@ -96,6 +96,9 @@ class ExamView extends StatefulWidget {
   State<ExamView> createState() => _ExamViewState();
 }
 
+/// 제출 확인 창의 답. 닫거나 「계속 풀기」면 null이다.
+enum _SubmitChoice { submit, unanswered }
+
 class _ExamViewState extends State<ExamView> {
   late int _index = widget.bank.questions.isEmpty
       ? 0
@@ -202,31 +205,55 @@ class _ExamViewState extends State<ExamView> {
   }
 
   Future<void> _onSubmitPressed() async {
-    if (_flagged.isEmpty) {
+    final unanswered = [
+      for (var i = 0; i < _qs.length; i++)
+        if (!_picked.containsKey(i)) i,
+    ];
+    if (unanswered.isEmpty && _flagged.isEmpty) {
       _submit(auto: false);
       return;
     }
+    final left = [
+      if (unanswered.isNotEmpty) '미답 ${unanswered.length}개',
+      if (_flagged.isNotEmpty) '플래그한 문항 ${_flagged.length}개',
+    ].join(', ');
     _dialogOpen = true;
-    final ok = await showDialog<bool>(
+    final choice = await showDialog<_SubmitChoice>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('제출할까요?'),
-        content: Text('플래그한 문항 ${_flagged.length}개가 남아 있습니다. 그래도 제출할까요?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('계속 풀기'),
+      builder: (ctx) {
+        final c = ctx.c;
+        return AlertDialog(
+          backgroundColor: c.surface,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Radii.md),
+            side: BorderSide(color: c.border),
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('제출하기'),
-          ),
-        ],
-      ),
+          title: const Text('제출할까요?'),
+          content: Text('전체 ${_qs.length}문항 중 $left가 남아 있습니다. '
+              '제출하면 다시 풀 수 없습니다.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('계속 풀기'),
+            ),
+            if (unanswered.isNotEmpty)
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, _SubmitChoice.unanswered),
+                child: const Text('미답 문항으로'),
+              ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, _SubmitChoice.submit),
+              child: const Text('제출하기'),
+            ),
+          ],
+        );
+      },
     );
     _dialogOpen = false;
     if (!mounted || _submitted) return;
-    if (ok == true) _submit(auto: false);
+    if (choice == _SubmitChoice.submit) _submit(auto: false);
+    if (choice == _SubmitChoice.unanswered) _go(unanswered.first);
   }
 
   /// 문항 번호 그리드 본체. 좁은 화면에서는 [_gridExpanded]일 때만 그린다(UX-1).
