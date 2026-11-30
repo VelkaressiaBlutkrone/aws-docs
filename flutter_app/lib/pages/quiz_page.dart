@@ -131,7 +131,11 @@ class QuizView extends StatefulWidget {
     this.mode = 'practice',
     this.examId,
     this.onFinished,
+    this.resultsExtra,
   });
+
+  /// 결과 화면의 점수 아래에 붙일 것. [onFinished] 뒤에 불린다.
+  final WidgetBuilder? resultsExtra;
 
   final QuestionBank bank;
   final String certId;
@@ -193,12 +197,14 @@ class _QuizViewState extends State<QuizView> {
   Widget build(BuildContext context) {
     if (_finished) {
       return SingleChildScrollView(
+        key: const ValueKey('results'),
         padding: EdgeInsets.all(Gap.xl).copyWith(
             top: headerScrollInset(context),
             bottom: scrollBottomInset(context)),
         child: ResultsView(
           bank: widget.bank,
           picked: _picked,
+          summaryExtra: widget.resultsExtra?.call(context),
           // D2 — 문항 오류 신고. 뱅크가 `certCode` 를 들고 있어 이 뷰가 바로
           // 보낸다. ⚠️ `q.options` 는 이미 셔플이 적용된 보기다(설계 §7-2).
           onReport: (q, picked) => context.push(
@@ -224,6 +230,9 @@ class _QuizViewState extends State<QuizView> {
     final picked = _picked[_index];
 
     return SingleChildScrollView(
+      // 문항마다 새 스크롤이다 — 같은 자리의 스크롤 뷰라 키가 없으면 앞 문항의
+      // 위치를 물려받아 다음 지문의 위쪽과 결과의 점수가 가려진다.
+      key: ValueKey(_index),
       padding: EdgeInsets.all(Gap.xl).copyWith(
           top: headerScrollInset(context),
           bottom: scrollBottomInset(context)),

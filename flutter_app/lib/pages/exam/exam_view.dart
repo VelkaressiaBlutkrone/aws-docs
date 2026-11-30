@@ -320,6 +320,9 @@ class _ExamViewState extends State<ExamView> {
     final q = _qs[_index];
 
     return SingleChildScrollView(
+      // 문항마다 새 스크롤이다 — 같은 자리의 스크롤 뷰라 키가 없으면 앞 문항의
+      // 위치를 물려받아 다음 지문의 위쪽과 결과의 점수가 가려진다.
+      key: ValueKey(_index),
       padding: EdgeInsets.all(Gap.xl).copyWith(
           top: headerScrollInset(context),
           bottom: scrollBottomInset(context)),
@@ -455,6 +458,7 @@ class _ExamViewState extends State<ExamView> {
   Widget _results(BuildContext context) {
     final pass = widget.passingScore;
     return SingleChildScrollView(
+      key: const ValueKey('results'),
       padding: EdgeInsets.all(Gap.xl).copyWith(
           top: headerScrollInset(context),
           bottom: scrollBottomInset(context)),
