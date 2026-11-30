@@ -258,7 +258,7 @@ void main() {
   // 메뉴 콜백이 갈 곳이 없다.
   test('라우터에 /notices 라우트가 있다', () {
     final src = File('lib/app_router.dart').readAsStringSync();
-    expect(src, contains("path: '/notices'"));
+    expect(src, contains("path: 'notices'"));
     expect(src, contains('NoticesPage'));
   });
 }

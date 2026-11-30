@@ -62,7 +62,7 @@ class _CertAudioPageState extends State<CertAudioPage> {
                   entry: tracks[i],
                   current: pl.index == i,
                   onPlay: () => pl.select(i),
-                  onOpenDoc: () => context.go(
+                  onOpenDoc: () => context.push(
                       '/cert/${widget.cert.code}/study/${tracks[i].taskId}'),
                 ),
               ),

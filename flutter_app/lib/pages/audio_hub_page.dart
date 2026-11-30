@@ -28,7 +28,7 @@ class AudioHubPage extends StatelessWidget {
               title: certByCode(code)?.title ?? code,
               code: code,
               count: approvedAudioEntries(code).length,
-              onTap: () => context.go('/cert/$code/audio'),
+              onTap: () => context.push('/cert/$code/audio'),
             ),
         ],
       ),

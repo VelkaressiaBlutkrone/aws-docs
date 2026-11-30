@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:aws_docs/app_router.dart';
 import 'package:aws_docs/pages/cert_detail_page.dart';
 import 'package:aws_docs/pages/home_page.dart';
@@ -28,6 +31,34 @@ Widget _app(String location) {
 // 동작만 검증한다. 유효 딥링크의 엔티티 해석은 cert_lookup_test가, 실제 페이지 렌더는
 // 수동 검증(계획 Task 8)이 커버한다.
 void main() {
+  // 2026-11-30: 루트의 형제 라우트라 주소로 바로 열면 뒤로가기가 없는 막다른
+  // 화면이었다. `/` 의 하위로 두면 주소만으로도 홈이 스택에 깔린다.
+  for (final location in const ['/notices', '/feedback']) {
+    testWidgets('$location 를 주소로 바로 열어도 뒤로가기로 홈에 간다', (tester) async {
+      await tester.pumpWidget(_app(location));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('뒤로'), findsOneWidget);
+      await tester.tap(find.byTooltip('뒤로'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HomePage), findsOneWidget);
+    });
+  }
+
+  test('오디오 허브도 홈의 하위 라우트다(플래그가 꺼진 환경이라 구조로 본다)', () {
+    final home = createRouter().configuration.routes.whereType<GoRoute>().single;
+    expect(home.path, '/');
+    expect(home.routes.whereType<GoRoute>().map((r) => r.path),
+        containsAll(['cert/:code', 'notices', 'feedback', 'audio']));
+  });
+
+  test('오디오 화면 사이의 이동은 돌아올 곳을 남긴다', () {
+    for (final f in const ['audio_hub_page', 'cert_audio_page']) {
+      final s = File('lib/pages/$f.dart').readAsStringSync();
+      expect(s, contains('context.push('), reason: f);
+      expect(s, isNot(contains('context.go(')), reason: f);
+    }
+  });
+
   testWidgets('"/" → HomePage 렌더', (tester) async {
     await tester.pumpWidget(_app('/'));
     await tester.pump();
