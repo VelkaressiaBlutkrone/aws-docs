@@ -349,7 +349,7 @@ void main() {
 
   test('라우터에 /feedback 라우트가 있고 extra 를 쪼개 넘긴다', () {
     final src = File('lib/app_router.dart').readAsStringSync();
-    expect(src, contains("path: '/feedback'"));
+    expect(src, contains("path: 'feedback'"));
     expect(src, contains('FeedbackPage'));
     // `extra` 가 FeedbackLaunch 가 아니거나 null 이면 빈 폼으로 연다.
     expect(src, contains('FeedbackLaunch'));

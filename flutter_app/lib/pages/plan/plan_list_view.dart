@@ -108,10 +108,14 @@ class PlanListView extends StatelessWidget {
               Text('${plan.startIso} ~ ${plan.endIso} · 항목 $total · 진행 $pct%',
                   style: t.bodySmall?.copyWith(color: c.textMuted)),
               const SizedBox(height: Gap.sm),
-              LinearProgressIndicator(
-                value: total == 0 ? 0 : doneN / total,
-                backgroundColor: c.surface2,
-                color: c.accent,
+              // 진행률은 위 문구가 읽어 준다. 막대를 남기면 그 역할이 카드 노드에
+              // 합쳐져 웹에서 카드가 버튼으로 나오지 않는다(CL-01).
+              ExcludeSemantics(
+                child: LinearProgressIndicator(
+                  value: total == 0 ? 0 : doneN / total,
+                  backgroundColor: c.surface2,
+                  color: c.accent,
+                ),
               ),
             ],
           ),

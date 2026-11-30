@@ -7,6 +7,7 @@ import 'audio_progress_bar.dart';
 import 'focus_ring.dart';
 import 'study_audio_player.dart' show PlayPauseButton;
 import 'text.dart';
+import 'touch_target.dart';
 
 /// 자격증 오디오 페이지 하단 고정 트랜스포트(A안). 좌→우: 처음·이전·재생/정지·
 /// 다음·마지막 + 현재 트랙 제목·상태. 경계(첫/끝)에선 해당 버튼 muted+no-op.
@@ -153,7 +154,8 @@ class _ModeToggle extends StatelessWidget {
       PlayMode.repeatOne => (Icons.repeat_one, '한 개 반복'),
       PlayMode.single => (Icons.looks_one_outlined, '한 개만 재생'),
     };
-    return FocusRing(
+    return TouchTarget(
+        child: FocusRing(
       borderRadius: BorderRadius.circular(Radii.full),
       child: Tooltip(
         message: label,
@@ -171,7 +173,7 @@ class _ModeToggle extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -192,7 +194,8 @@ class _StepButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return FocusRing(
+    return TouchTarget(
+        child: FocusRing(
       borderRadius: BorderRadius.circular(Radii.full),
       child: Tooltip(
         message: semantic,
@@ -215,6 +218,6 @@ class _StepButton extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

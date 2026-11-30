@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../content/prescription_hub.dart';
 import '../content/study_deep_link.dart';
 import '../content/quiz_widgets.dart';
+import '../content/reset_dialog.dart';
 import '../data/content_index.dart';
 import '../data/exam_session_store.dart';
 import '../data/history_store.dart';
@@ -24,6 +25,8 @@ import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
 import '../widgets/state_views.dart';
 import 'exam_page.dart'; // ExamView
+import '../widgets/focus_ring.dart';
+import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
 
 /// 통합 모의고사 진입점. 자격증 전체 검증 문항 풀을 병합해 도메인 가중으로
@@ -169,6 +172,20 @@ class _CertExamPageState extends State<CertExamPage> {
 
   int _targetN(ExamOverview? o) =>
       (o?.scoredQuestions ?? 50) + (o?.unscoredQuestions ?? 15);
+
+  /// 풀던 시험이 있을 때의 「새로 시작」. 저장된 답과 남은 시간이 사라지므로 확인받는다.
+  Future<void> _confirmStartFresh(_MockLoad d) async {
+    final ok = await confirmReset(
+      context,
+      title: '새로 시작',
+      message: '진행 중인 ${widget.weighted ? '약점 집중 모의고사' : '통합 모의고사'}의 '
+          '선택한 답과 남은 시간이 삭제됩니다.',
+      confirmLabel: '새로 시작',
+      signedIn: true, // 진행 중 시험은 동기 대상이 아니라 클라우드 안내가 필요 없다
+    );
+    if (!ok || !mounted) return;
+    _startFresh(d);
+  }
 
   void _startFresh(_MockLoad d) {
     _store.clear(_examId); // 구포맷 단일 키
@@ -363,7 +380,8 @@ class _CertExamPageState extends State<CertExamPage> {
     int? passingScore,
     Map<int, String> domainNames,
   ) {
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Layout.exam),
         child: ExamView(
@@ -496,9 +514,10 @@ class _CertExamPageState extends State<CertExamPage> {
                   ),
                 ),
                 const SizedBox(height: Gap.sm),
-                InkWell(
-                  onTap: () => _startFresh(d),
-                  borderRadius: BorderRadius.circular(Radii.sm),
+                TouchTarget(
+                    child: FocusTap(
+                  onTap: () => _confirmStartFresh(d),
+                  radius: Radii.sm,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       vertical: Gap.sm,
@@ -513,7 +532,7 @@ class _CertExamPageState extends State<CertExamPage> {
                       ),
                     ),
                   ),
-                ),
+                )),
               ] else
                 SizedBox(
                   width: 220,

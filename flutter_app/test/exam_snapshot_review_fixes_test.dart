@@ -114,9 +114,33 @@ void main() {
     await _pumpCert(tester, 'CLF-C02', b);
     await tester.tap(find.text('새로 시작'));
     await _settle(tester);
+    await tester.tap(find.widgetWithText(TextButton, '새로 시작')); // 확인 창
+    await _settle(tester);
 
     expect(ExamSessionStore(backend: b).loadRun('exam:CLF-C02-mock'), isNull,
         reason: '새 시험을 시작했으면 옛 런은 남아 있으면 안 된다');
+  });
+
+  testWidgets('「새로 시작」은 확인을 받고, 취소하면 풀던 시험이 남는다', (tester) async {
+    final b = MemoryBackend();
+    ExamSessionStore(backend: b).saveSnapshot(_snapshot('exam:CLF-C02-mock'));
+
+    await _pumpCert(tester, 'CLF-C02', b);
+    await tester.tap(find.text('새로 시작'));
+    await _settle(tester);
+
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, '취소'));
+    await _settle(tester);
+    expect(
+        ExamSessionStore(backend: b)
+            .loadRun('exam:CLF-C02-mock')
+            ?.snapshot
+            .questions
+            .first
+            .stem,
+        '스냅샷 전용 문항');
+    expect(find.text('이어서 풀기'), findsOneWidget);
   });
 
   test('I-4: 퇴화 스냅샷(문항 0개)은 복원 후보가 아니다', () {

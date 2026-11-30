@@ -101,8 +101,8 @@ class _ReviewListPageState extends State<ReviewListPage> {
     final ok = await confirmReset(
       context,
       title: '${widget.cert.code} 학습 기록 초기화',
-      message: '이 자격증의 응시 기록 $attempts회와 오답노트·약점 리포트·진행률·약점 모의고사 '
-          '잠금 해제 상태가 모두 삭제됩니다. 다른 자격증은 그대로입니다.',
+      message: '이 자격증의 응시 기록 $attempts회와 오답노트·약점 리포트·학습 일정·열람 기록·'
+          '진행 중인 시험·약점 모의고사 잠금 해제 상태가 모두 삭제됩니다. 다른 자격증은 그대로입니다.',
     );
     if (!ok || !mounted) return;
     resetCert(widget.cert.code);
@@ -159,7 +159,8 @@ class _ReviewListPageState extends State<ReviewListPage> {
   }
 
   Widget _runner(_ReviewLoad d, _ReviewRun run) {
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Layout.exam),
         child: QuizView(
@@ -187,7 +188,8 @@ class _ReviewListPageState extends State<ReviewListPage> {
       for (final taskId in d.taskOrder)
         if (d.index.weakEntries(taskId).isNotEmpty) taskId,
     ];
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
         child: SingleChildScrollView(

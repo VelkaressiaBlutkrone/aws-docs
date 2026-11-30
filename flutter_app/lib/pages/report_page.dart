@@ -41,8 +41,8 @@ class _ReportPageState extends State<ReportPage> {
     final ok = await confirmReset(
       context,
       title: '${widget.cert.code} 학습 기록 초기화',
-      message: '이 자격증의 응시 기록 $attempts회와 오답노트·약점 리포트·진행률·약점 모의고사 '
-          '잠금 해제 상태가 모두 삭제됩니다. 다른 자격증은 그대로입니다.',
+      message: '이 자격증의 응시 기록 $attempts회와 오답노트·약점 리포트·학습 일정·열람 기록·'
+          '진행 중인 시험·약점 모의고사 잠금 해제 상태가 모두 삭제됩니다. 다른 자격증은 그대로입니다.',
     );
     if (!ok || !mounted) return;
     resetCert(widget.cert.code);
@@ -197,7 +197,7 @@ class _ReportPageState extends State<ReportPage> {
               style: t.titleLarge
                   ?.copyWith(color: c.accentStrong, fontFamily: AppTheme.monoFamily)),
           const Spacer(),
-          Text('응시 ${r.correctTotal}/${r.attemptedTotal} 문항',
+          Text('정답 ${r.correctTotal} / 응시 ${r.attemptedTotal}문항',
               style: t.labelLarge?.copyWith(color: c.textMuted)),
         ],
       ),
@@ -257,7 +257,8 @@ class _ReportPageState extends State<ReportPage> {
                   // A6-6: 패딩이 없어 탭 영역이 텍스트 크기(21.7dp)였다.
                   // 도색은 그대로 두고 탭 영역만 48dp로 넓힌다.
                   TouchTarget(
-                    child: InkWell(
+                    child: FocusTap(
+                      radius: Radii.sm,
                       onTap: () => context
                           .push('/cert/${widget.cert.code}/study/${s.taskId}'),
                       child: Text('학습문서 →',

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/history_store.dart';
+import '../content/reset_dialog.dart';
 import '../data/plan_progress_store.dart';
 import '../data/study_plan_store.dart';
 import '../models/certification.dart';
@@ -55,6 +56,11 @@ class _PlanPageState extends State<PlanPage> {
   void _reload() => _plans = _store.plansFor(widget.cert.code);
 
   void _onSaved(StudyPlan p) {
+    final old = _selected;
+    if (old != null) {
+      _rebuildPlan(old, p);
+      return;
+    }
     _store.add(p);
     setState(() {
       _reload();
@@ -62,7 +68,45 @@ class _PlanPageState extends State<PlanPage> {
     });
   }
 
-  void _delete(StudyPlan p) {
+  /// 「다시 만들기」 — 일정을 늘리지 않고 교체한다. 같은 문서·연습 항목의 완료 체크는
+  /// 새 항목으로 옮긴다(모의고사류는 대상이 없어 이어 붙일 수 없다).
+  void _rebuildPlan(StudyPlan old, StudyPlan p) {
+    final done = _progress.donePlan(old.id);
+    final doneRefs = {
+      for (final it in old.items)
+        if (it.refId != null && done.contains(it.id)) (it.type, it.refId),
+    };
+    final next = _store.replace(old, p);
+    _progress.setPlan(old.id, {
+      for (final it in next.items)
+        if (doneRefs.contains((it.type, it.refId))) it.id,
+    });
+    setState(() {
+      _reload();
+      _selected = next;
+      _creating = false;
+    });
+  }
+
+  /// 뒤로 — 폼이면 들어오기 전 화면, 어젠다면 목록으로.
+  void _backInside() => setState(() {
+        if (_creating) {
+          _creating = false;
+        } else {
+          _selected = null;
+        }
+      });
+
+  Future<void> _delete(StudyPlan p) async {
+    final label = p.label.isNotEmpty ? p.label : '학습 일정';
+    final ok = await confirmReset(
+      context,
+      title: '학습 일정 삭제',
+      message: '‘$label’ 일정과 이 일정의 완료 체크가 모두 삭제됩니다. '
+          '응시 기록과 문서 열람 기록은 그대로입니다.',
+      confirmLabel: '삭제',
+    );
+    if (!ok || !mounted) return;
     _store.removePlan(widget.cert.code, p.id);
     _progress.clearPlan(p.id);
     setState(() {
@@ -77,7 +121,11 @@ class _PlanPageState extends State<PlanPage> {
     final Widget body;
     if (_creating) {
       body =
-          PlanCreateForm(cert: widget.cert, today: _today, onSaved: _onSaved);
+          PlanCreateForm(
+              cert: widget.cert,
+              today: _today,
+              rebuilding: _selected != null,
+              onSaved: _onSaved);
     } else if (_selected != null) {
       body = PlanAgenda(
         cert: widget.cert,
@@ -108,13 +156,21 @@ class _PlanPageState extends State<PlanPage> {
         onCreate: () => setState(() => _creating = true),
       );
     }
-    return Scaffold(
-      backgroundColor: c.bg,
-      appBar: AppHeader.document(
-        sectionLabel: widget.cert.code,
-        title: '학습 일정',
+    // 목록·어젠다·폼이 한 라우트 안의 상태라, 막지 않으면 뒤로가기가 곧바로
+    // 자격증 화면으로 나간다(헤더 ‹ 와 Android 시스템 뒤로 모두 여기를 지난다).
+    return PopScope(
+      canPop: !_creating && _selected == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _backInside();
+      },
+      child: Scaffold(
+        backgroundColor: c.bg,
+        appBar: AppHeader.document(
+          sectionLabel: widget.cert.code,
+          title: '학습 일정',
+        ),
+        body: body,
       ),
-      body: body,
     );
   }
 }

@@ -23,10 +23,14 @@ class PlanCreateForm extends StatefulWidget {
       {super.key,
       required this.cert,
       required this.today,
-      required this.onSaved});
+      required this.onSaved,
+      this.rebuilding = false});
   final Certification cert;
   final String today;
   final ValueChanged<StudyPlan> onSaved;
+
+  /// 기존 일정을 다시 만드는 중인지 — 저장하면 새로 더하지 않고 교체된다.
+  final bool rebuilding;
 
   @override
   State<PlanCreateForm> createState() => _PlanCreateFormState();
@@ -116,7 +120,8 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
         child: ListView(
           padding: const EdgeInsets.all(Gap.xl),
           children: [
-            Text('학습 일정 만들기', style: t.headlineSmall),
+            Text(widget.rebuilding ? '학습 일정 다시 만들기' : '학습 일정 만들기',
+                style: t.headlineSmall),
             const SizedBox(height: Gap.lg),
             SegmentedButton<bool>(
               segments: const [
@@ -224,7 +229,7 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
             Text('미리보기 · $summary', style: t.titleMedium),
             for (final w in warnings) ...[
               const SizedBox(height: Gap.xs),
-              Text('⚠ $w', style: t.bodySmall?.copyWith(color: c.wrong)),
+              Text('⚠ $w', style: t.bodySmall?.copyWith(color: c.warningText)),
             ],
           ],
         ),

@@ -85,7 +85,8 @@ class _QuizPageState extends State<QuizPage> {
               ),
             );
           }
-          return Center(
+          return Align(
+            alignment: Alignment.topCenter,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: Layout.exam),
               child: QuizView(

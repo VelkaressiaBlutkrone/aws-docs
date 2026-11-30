@@ -2,14 +2,63 @@ import 'dart:convert';
 
 import '../models/study_plan.dart';
 import 'local_kv.dart';
+import 'plan_progress_store.dart' show PlanProgressStore;
 
 export 'local_kv.dart' show KvBackend, MemoryBackend, defaultBackend;
 
 /// 자격증별 학습 플랜 '리스트'를 영속한다(v2). v1(단일 plan)을 1회 자동 이관한다.
 /// 손상 데이터는 빈 리스트(기존 store 관례).
 class StudyPlanStore {
-  StudyPlanStore({KvBackend? backend}) : _b = backend ?? defaultBackend() {
+  StudyPlanStore({KvBackend? backend, int Function()? nowUs})
+      : _b = backend ?? defaultBackend(),
+        _nowUs = nowUs ?? (() => DateTime.now().microsecondsSinceEpoch) {
     _migrateV1IfNeeded();
+    _repairDuplicateIds();
+  }
+
+  final int Function() _nowUs;
+
+  /// 새 일정 id. 순번은 생성 시각이다 — 목록 길이를 쓰면 지운 자리의 id 가 다시
+  /// 나와 남은 일정과 겹치거나 삭제 표식에 걸린다(2026-11-30). 다른 기기에서 같은
+  /// 날 만든 일정과도 겹치지 않는다.
+  String _newId(String certCode, String createdIso, Set<Object?> taken) {
+    var seq = _nowUs();
+    while (taken.contains(planIdOf(certCode, createdIso, seq))) {
+      seq++;
+    }
+    return planIdOf(certCode, createdIso, seq);
+  }
+
+  /// 예전 순번 규칙으로 이미 겹친 id 를 푼다. 앞엣것이 id 를 지키고 뒤엣것이 새 id 를
+  /// 받으며, 나눠 쓰던 완료 체크는 양쪽에 남긴다.
+  void _repairDuplicateIds() {
+    final m = _read();
+    var changed = false;
+    for (final list in m.values.whereType<List>()) {
+      final taken = <Object?>{};
+      for (final j in list.whereType<Map<String, dynamic>>()) {
+        final id = j['id'];
+        if (id is! String || id.isEmpty || taken.add(id)) continue;
+        final next = _newId('${j['certCode']}', '${j['createdIso']}', {
+          ...taken,
+          for (final o in list.whereType<Map>()) o['id'],
+        });
+        final progress = PlanProgressStore(backend: _b);
+        final done = progress.donePlan(id);
+        final moved = <String>{};
+        for (final it in (j['items'] as List? ?? const []).whereType<Map>()) {
+          final old = '${it['id']}';
+          if (!old.startsWith('$id#')) continue;
+          it['id'] = '$next${old.substring(id.length)}';
+          if (done.contains(old)) moved.add('${it['id']}');
+        }
+        j['id'] = next;
+        taken.add(next);
+        if (moved.isNotEmpty) progress.setPlan(next, moved);
+        changed = true;
+      }
+    }
+    if (changed) _write(m);
   }
 
   final KvBackend _b;
@@ -72,7 +121,8 @@ class StudyPlanStore {
         : <dynamic>[];
     final id = plan.id.isNotEmpty
         ? plan.id
-        : planIdOf(plan.certCode, plan.createdIso, list.length);
+        : _newId(plan.certCode, plan.createdIso,
+            {for (final j in list.whereType<Map>()) j['id']});
     // items의 itemId를 최종 planId 기반으로 재매핑(자동·수동 일정 정합).
     final reindexed = [
       for (var i = 0; i < plan.items.length; i++)
@@ -116,6 +166,35 @@ class StudyPlanStore {
     }
     m[plan.certCode] = list;
     _write(m);
+  }
+
+  /// [old] 일정을 [plan]의 내용으로 바꾼다. id·생성일은 유지해 동기에는 편집으로
+  /// 보이고, 항목 id 는 [add]와 같은 규칙으로 다시 매긴다. 저장한 일정을 돌려준다.
+  StudyPlan replace(StudyPlan old, StudyPlan plan) {
+    final next = StudyPlan(
+      id: old.id,
+      label: plan.label,
+      certCode: old.certCode,
+      startIso: plan.startIso,
+      endIso: plan.endIso,
+      mode: plan.mode,
+      createdIso: old.createdIso,
+      source: plan.source,
+      planType: plan.planType,
+      taskIds: plan.taskIds,
+      items: [
+        for (final (i, it) in plan.items.indexed)
+          PlanItem(
+            id: planItemId(old.id, it.type, it.refId, i),
+            dateIso: it.dateIso,
+            type: it.type,
+            phase: it.phase,
+            refId: it.refId,
+          ),
+      ],
+    );
+    update(next);
+    return next;
   }
 
   void removePlan(String certCode, String planId) {

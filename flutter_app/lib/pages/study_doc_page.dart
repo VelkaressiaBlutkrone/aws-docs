@@ -13,7 +13,7 @@ import '../data/audio_controller.dart' show PlaybackState;
 import '../data/audio_runtime.dart';
 import '../data/content_index.dart';
 import '../data/viewed_docs_store.dart';
-import '../models/exam_session.dart';
+import '../data/mock_exam.dart';
 import '../models/study_content.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
@@ -21,6 +21,7 @@ import '../widgets/badges.dart';
 import '../widgets/focus_ring.dart';
 import '../widgets/state_views.dart';
 import '../widgets/study_audio_player.dart';
+import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
 
 class StudyDocPage extends StatefulWidget {
@@ -308,7 +309,8 @@ class _HeadingSeekButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return FocusRing(
+    return TouchTarget(
+        child: FocusRing(
       borderRadius: BorderRadius.circular(Radii.full),
       child: Tooltip(
         message: '이 위치부터 듣기',
@@ -322,7 +324,7 @@ class _HeadingSeekButton extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -333,21 +335,14 @@ class _StartQuizButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (entry.questionCount <= 0) return const SizedBox.shrink();
-    // 시험 시간(라벨용 추정): CLF-C02 공식 페이스(90분 / 50채점+15비채점).
-    // 실제 시간은 ExamPage가 cert 메타로 계산. 비-CLF 자격증 추가 시 per-cert 조회로 교체.
-    final mins = (examDurationSec(
-                durationMinutes: 90,
-                scored: 50,
-                unscored: 15,
-                count: entry.questionCount) /
-            60)
-        .round();
+    // 분은 적지 않는다 — 시간은 자격증마다 다르고 ExamPage가 가이드 메타로 계산한다.
+    final count = taskSampleLabel(entry.questionCount);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _cta(
           context,
-          label: '연습 문제 풀기 (${entry.questionCount}문항)',
+          label: '연습 문제 풀기 ($count)',
           filled: true,
           onTap: () => context.push(
               '/cert/${entry.certCode}/study/${entry.taskId}/quiz'),
@@ -355,7 +350,7 @@ class _StartQuizButton extends StatelessWidget {
         const SizedBox(height: Gap.sm),
         _cta(
           context,
-          label: '시험처럼 풀기 (${entry.questionCount}문항 · ~$mins분)',
+          label: '시험처럼 풀기 ($count · 시간 제한)',
           filled: false,
           onTap: () => context.push(
               '/cert/${entry.certCode}/study/${entry.taskId}/exam'),
