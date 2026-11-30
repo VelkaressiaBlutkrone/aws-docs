@@ -50,7 +50,7 @@ class _CertAudioPageState extends State<CertAudioPage> {
       bottomNavigationBar: pl == null ? null : LectureTransportBar(playlist: pl),
       body: pl == null
           ? Center(
-              child: Text('오디오는 웹에서만 재생할 수 있습니다.',
+              child: Text('이 환경에서는 오디오를 재생할 수 없습니다.',
                   style: TextStyle(color: c.textMuted)))
           : ListenableBuilder(
               listenable: pl,

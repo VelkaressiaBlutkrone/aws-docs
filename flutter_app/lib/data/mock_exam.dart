@@ -68,6 +68,11 @@ Map<String, Question> indexById(Iterable<Question> questions) => {
 /// Task 연습/시험 차출 수(스펙 §2). 풀이 이보다 작으면 전부 출제.
 const taskSampleCount = 5;
 
+/// Task 연습·시험 버튼의 문항 수. 풀 크기가 아니라 **실제 출제 수**를 약속한다.
+String taskSampleLabel(int pool) => pool > taskSampleCount
+    ? '$pool문항 중 $taskSampleCount문항'
+    : '$pool문항';
+
 /// 풀에서 n개 무작위 차출. 풀 ≤ n이면 전부. 반환 순서도 섞인다. [rng] 주입으로 결정적.
 List<Question> samplePool(List<Question> pool, int n, Random rng) {
   final copy = [...pool]..shuffle(rng);

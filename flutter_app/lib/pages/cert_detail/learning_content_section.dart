@@ -69,7 +69,7 @@ class LearningContentSection extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Task ${e.taskId.replaceAll('clf-t', '').replaceAll('-', '.')} · ${e.title}',
+                              'Task ${taskNumberLabel(e.taskId)} · ${e.title}',
                               style: t.titleMedium,
                             ),
                             const SizedBox(height: Gap.xs),
