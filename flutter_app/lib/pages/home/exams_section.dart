@@ -34,9 +34,7 @@ class ExamsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            spacing: Gap.lg,
-            runSpacing: Gap.lg,
+          HomeGrid(
             children: [
               for (final cert in examCerts)
                 () {
@@ -57,19 +55,11 @@ class ExamsSection extends StatelessWidget {
           if (weakCerts.isNotEmpty) ...[
             const SizedBox(height: Gap.lg),
             for (final cert in weakCerts)
-              () {
-                final hasCapacity = certExamHasWeightedCapacity(cert.code);
-                final unlocked = certWeightedExamUnlocked(cert.code, history);
-                final attempts = nonReviewAttemptCount(cert.code, history);
-                final lockedLabel = hasCapacity
-                    ? '${cert.title} · 약점 집중 모의고사 (응시 기록 $attempts/$kWeightedExamMinAttempts)'
-                    : '${cert.title} · 약점 집중 모의고사 (검증 문항 준비 중)';
-                return Padding(
+              if (certWeightedExamUnlocked(cert.code, history))
+                Padding(
                   padding: const EdgeInsets.only(bottom: Gap.sm),
                   child: FocusTap(
-                    onTap: unlocked
-                        ? () => context.push('/cert/${cert.code}/exam/weak')
-                        : null,
+                    onTap: () => context.push('/cert/${cert.code}/exam/weak'),
                     child: Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(Gap.lg),
@@ -80,41 +70,39 @@ class ExamsSection extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Icon(
-                            unlocked ? Icons.bolt_outlined : Icons.lock_outline,
-                            size: 18,
-                            color: unlocked ? c.accent : c.textFaint,
-                          ),
+                          Icon(Icons.bolt_outlined, size: 18, color: c.accent),
                           const SizedBox(width: Gap.sm),
                           Expanded(
                             child: Text(
-                              unlocked
-                                  ? '${cert.title} · 약점 집중 모의고사'
-                                  : lockedLabel,
+                              '${cert.title} · 약점 집중 모의고사',
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 fontVariations: Wght.w700,
-                                color: unlocked ? c.text : c.textMuted,
+                                color: c.text,
                               ),
                             ),
                           ),
-                          if (unlocked)
-                            Text(
-                              '약점 모의고사 →',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                fontVariations: Wght.w700,
-                                color: c.accent,
-                              ),
+                          Text(
+                            '약점 모의고사 →',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              fontVariations: Wght.w700,
+                              color: c.accent,
                             ),
+                          ),
                         ],
                       ),
                     ),
                   ),
-                );
-              }(),
+                ),
+            // 잠긴 자격증을 한 줄씩 늘어놓으면 폰에서 두 화면을 먹는다(AG-11a).
+            // 남은 횟수는 자격증 상세의 학습 도구가 알려 준다.
+            Text(
+              '약점 집중 모의고사는 자격증마다 응시 기록이 $kWeightedExamMinAttempts회 쌓이면 열립니다.',
+              style: TextStyle(fontSize: 14, color: c.textMuted),
+            ),
           ],
           if (pending.isNotEmpty) ...[
             const SizedBox(height: Gap.lg),

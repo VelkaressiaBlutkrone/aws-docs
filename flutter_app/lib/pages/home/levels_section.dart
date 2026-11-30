@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 
 import '../../data/cert_lifecycle.dart';
+import '../../data/content_index.dart' show certHasContent;
 import '../../data/site_data.dart';
 import '../../models/certification.dart';
 import '../../theme/app_theme.dart';
@@ -24,9 +25,7 @@ class LevelsSection extends StatelessWidget {
             title: level.heading,
             meta:
                 '${certifications.where((cert) => cert.level == level).length}개 자격증',
-            child: Wrap(
-              spacing: Gap.lg,
-              runSpacing: Gap.lg,
+            child: HomeGrid(
               children: [
                 for (final cert
                     in certifications.where((cert) => cert.level == level))
@@ -50,7 +49,6 @@ class _CertCard extends StatelessWidget {
     return FocusTap(
       onTap: () => context.push('/cert/${cert.code}'),
       child: Container(
-        width: 320,
         padding: const EdgeInsets.all(Gap.lg),
         decoration: BoxDecoration(
           color: c.surface,
@@ -81,7 +79,10 @@ class _CertCard extends StatelessWidget {
               children: [for (final f in cert.focus) HomeChip(label: f)],
             ),
             const SizedBox(height: Gap.md),
-            const HomeLinkText(label: '공식 가이드 보기 →'),
+            HomeLinkText(
+                label: certHasContent(cert.code)
+                    ? '학습 시작 →'
+                    : '시험 가이드 보기 →'),
           ],
         ),
       ),

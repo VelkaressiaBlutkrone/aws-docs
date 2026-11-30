@@ -11,18 +11,24 @@ import '../../widgets/text.dart';
 /// 히어로 + 공식 출처 스트립(PR4 분해 — home_page.dart에서 이동).
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key, this.onGotoPaths, this.onGotoExams});
+  const HeroSection(
+      {super.key, this.onGotoPaths, this.onGotoExams, this.compact = false});
 
   /// 히어로 CTA 배선 — home_page의 섹션 앵커로 스크롤(_goto). null이면 무동작.
   final VoidCallback? onGotoPaths;
   final VoidCallback? onGotoExams;
+
+  /// 돌아온 학습자에게는 여백을 줄여 하던 공부가 첫 화면에 들어오게 한다.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final t = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.only(top: Gap.xl4, bottom: Gap.xl3),
+      padding: compact
+          ? const EdgeInsets.only(top: Gap.xl, bottom: Gap.xl)
+          : const EdgeInsets.only(top: Gap.xl4, bottom: Gap.xl3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -71,7 +77,7 @@ class SourcesRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Gap.xl2),
+      padding: const EdgeInsets.only(top: Gap.xl3),
       child: Wrap(
         spacing: Gap.sm,
         runSpacing: Gap.sm,
