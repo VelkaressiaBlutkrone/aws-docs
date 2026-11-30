@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/history_store.dart';
+import '../content/reset_dialog.dart';
 import '../data/plan_progress_store.dart';
 import '../data/study_plan_store.dart';
 import '../models/certification.dart';
@@ -62,7 +63,16 @@ class _PlanPageState extends State<PlanPage> {
     });
   }
 
-  void _delete(StudyPlan p) {
+  Future<void> _delete(StudyPlan p) async {
+    final label = p.label.isNotEmpty ? p.label : '학습 일정';
+    final ok = await confirmReset(
+      context,
+      title: '학습 일정 삭제',
+      message: '‘$label’ 일정과 이 일정의 완료 체크가 모두 삭제됩니다. '
+          '응시 기록과 문서 열람 기록은 그대로입니다.',
+      confirmLabel: '삭제',
+    );
+    if (!ok || !mounted) return;
     _store.removePlan(widget.cert.code, p.id);
     _progress.clearPlan(p.id);
     setState(() {

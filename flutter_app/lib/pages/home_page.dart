@@ -107,7 +107,7 @@ class _HomePageState extends State<HomePage> {
     final ok = await confirmReset(
       context,
       title: '모든 학습 기록 초기화',
-      message: '모든 자격증의 응시 이력·오답노트·약점 리포트·진행률·열람 기록이 '
+      message: '모든 자격증의 응시 이력·오답노트·약점 리포트·학습 일정·열람 기록이 '
           '전부 삭제됩니다. 진행 중인 시험 세션도 사라집니다.',
       confirmLabel: '모두 초기화',
     );

@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../content/prescription_hub.dart';
 import '../content/study_deep_link.dart';
 import '../content/quiz_widgets.dart';
+import '../content/reset_dialog.dart';
 import '../data/content_index.dart';
 import '../data/exam_session_store.dart';
 import '../data/history_store.dart';
@@ -169,6 +170,20 @@ class _CertExamPageState extends State<CertExamPage> {
 
   int _targetN(ExamOverview? o) =>
       (o?.scoredQuestions ?? 50) + (o?.unscoredQuestions ?? 15);
+
+  /// 풀던 시험이 있을 때의 「새로 시작」. 저장된 답과 남은 시간이 사라지므로 확인받는다.
+  Future<void> _confirmStartFresh(_MockLoad d) async {
+    final ok = await confirmReset(
+      context,
+      title: '새로 시작',
+      message: '진행 중인 ${widget.weighted ? '약점 집중 모의고사' : '통합 모의고사'}의 '
+          '선택한 답과 남은 시간이 삭제됩니다.',
+      confirmLabel: '새로 시작',
+      signedIn: true, // 진행 중 시험은 동기 대상이 아니라 클라우드 안내가 필요 없다
+    );
+    if (!ok || !mounted) return;
+    _startFresh(d);
+  }
 
   void _startFresh(_MockLoad d) {
     _store.clear(_examId); // 구포맷 단일 키
@@ -497,7 +512,7 @@ class _CertExamPageState extends State<CertExamPage> {
                 ),
                 const SizedBox(height: Gap.sm),
                 InkWell(
-                  onTap: () => _startFresh(d),
+                  onTap: () => _confirmStartFresh(d),
                   borderRadius: BorderRadius.circular(Radii.sm),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
