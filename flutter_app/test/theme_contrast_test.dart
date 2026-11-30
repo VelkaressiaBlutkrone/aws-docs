@@ -131,7 +131,7 @@ void main() {
     // 쓰는 것은 잡지 못한다. 그 경우는 위 AA 단정이 아니라 리뷰가 잡아야 한다.
     const allowed = {
       'lib/content/quiz_widgets.dart': '비활성 버튼 라벨',
-      'lib/pages/cert_detail/learning_content_section.dart': '잠긴 Task',
+      'lib/pages/cert_detail/cert_tools_section.dart': '잠긴 도구의 아이콘',
       'lib/pages/home/exams_section.dart': '잠긴 모의고사',
       'lib/pages/plan/plan_agenda.dart': '플랜 범위 밖 날짜',
       'lib/widgets/app_header.dart': '브레드크럼 구분 슬래시(장식)',

@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/content_index.dart';
 import '../../data/study_progress.dart';
-import '../../data/weighted_exam.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/badges.dart';
 import '../../widgets/focus_ring.dart';
@@ -17,18 +16,15 @@ class LearningContentSection extends StatelessWidget {
     required this.entries,
     required this.weakByTask,
     this.progress,
-    required this.attemptCount,
   });
   final List<ContentEntry> entries;
   final Map<String, int> weakByTask;
   final StudyProgress? progress;
-  final int attemptCount;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final t = Theme.of(context).textTheme;
-    final hasQuestions = entries.any((e) => e.questionCount > 0);
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: Gap.xl2),
@@ -103,175 +99,6 @@ class LearningContentSection extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           fontVariations: Wght.w700,
                           color: c.accent,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          Padding(
-            padding: const EdgeInsets.only(top: Gap.xs),
-            child: FocusTap(
-              onTap: () => context.push('/cert/${entries.first.certCode}/plan'),
-              child: Container(
-                padding: const EdgeInsets.all(Gap.lg),
-                decoration: BoxDecoration(
-                  color: c.surface,
-                  borderRadius: BorderRadius.circular(Radii.md),
-                  border: Border.all(color: c.border),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.event_note_outlined,
-                      size: 18,
-                      color: c.textMuted,
-                    ),
-                    const SizedBox(width: Gap.sm),
-                    Expanded(
-                      child: Text(
-                        '학습 일정 · 시험일까지 무엇을 언제 공부할지',
-                        style: t.titleMedium?.copyWith(color: c.text),
-                      ),
-                    ),
-                    Text(
-                      '일정 →',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        fontVariations: Wght.w700,
-                        color: c.accent,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          if (hasQuestions)
-            Padding(
-              padding: const EdgeInsets.only(top: Gap.xs),
-              child: FocusTap(
-                onTap: () =>
-                    context.push('/cert/${entries.first.certCode}/report'),
-                child: Container(
-                  padding: const EdgeInsets.all(Gap.lg),
-                  decoration: BoxDecoration(
-                    color: c.surface,
-                    borderRadius: BorderRadius.circular(Radii.md),
-                    border: Border.all(color: c.border),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.insights_outlined, size: 18, color: c.accent),
-                      const SizedBox(width: Gap.sm),
-                      Expanded(
-                        child: Text(
-                          '약점 리포트 · Task별 정답률 보기',
-                          style: t.titleMedium?.copyWith(color: c.text),
-                        ),
-                      ),
-                      Text(
-                        '리포트 →',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          fontVariations: Wght.w700,
-                          color: c.accent,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          if (hasQuestions)
-            Padding(
-              padding: const EdgeInsets.only(top: Gap.xs),
-              child: () {
-                final certCode = entries.first.certCode;
-                final hasCapacity = certExamHasWeightedCapacity(certCode);
-                final hasAttempts = attemptCount >= kWeightedExamMinAttempts;
-                final unlocked = hasCapacity && hasAttempts;
-                final lockedLabel = hasCapacity
-                    ? '약점 집중 모의고사 · 응시 기록이 3회 쌓이면 열립니다 ($attemptCount/$kWeightedExamMinAttempts)'
-                    : '약점 집중 모의고사 · 공식 도메인 비중을 적용할 검증 문항이 더 필요합니다';
-                return FocusTap(
-                  onTap: unlocked
-                      ? () => context.push('/cert/$certCode/exam/weak')
-                      : null,
-                  child: Container(
-                    padding: const EdgeInsets.all(Gap.lg),
-                    decoration: BoxDecoration(
-                      color: c.surface,
-                      borderRadius: BorderRadius.circular(Radii.md),
-                      border: Border.all(color: c.border),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          unlocked ? Icons.bolt_outlined : Icons.lock_outline,
-                          size: 18,
-                          color: unlocked ? c.accent : c.textFaint,
-                        ),
-                        const SizedBox(width: Gap.sm),
-                        Expanded(
-                          child: Text(
-                            unlocked
-                                ? '약점 집중 모의고사 · 자주 틀린 Task 가중 출제'
-                                : lockedLabel,
-                            style: t.titleMedium?.copyWith(
-                              color: unlocked ? c.text : c.textMuted,
-                            ),
-                          ),
-                        ),
-                        if (unlocked)
-                          Text(
-                            '시작 →',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              fontVariations: Wght.w700,
-                              color: c.accent,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                );
-              }(),
-            ),
-          if (weakByTask.values.fold(0, (a, b) => a + b) > 0)
-            Padding(
-              padding: const EdgeInsets.only(top: Gap.xs),
-              child: FocusTap(
-                onTap: () =>
-                    context.push('/cert/${entries.first.certCode}/review'),
-                child: Container(
-                  padding: const EdgeInsets.all(Gap.lg),
-                  decoration: BoxDecoration(
-                    color: c.wrongWeak,
-                    borderRadius: BorderRadius.circular(Radii.md),
-                    border: Border.all(color: c.wrong.withValues(alpha: 0.35)),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.refresh, size: 18, color: c.wrong),
-                      const SizedBox(width: Gap.sm),
-                      Expanded(
-                        child: Text(
-                          '오답노트 · 틀린 ${weakByTask.values.fold(0, (a, b) => a + b)}문항 다시 풀기',
-                          style: t.titleMedium?.copyWith(color: c.text),
-                        ),
-                      ),
-                      Text(
-                        '복습 →',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          fontVariations: Wght.w700,
-                          color: c.wrong,
                         ),
                       ),
                     ],

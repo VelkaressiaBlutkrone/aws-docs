@@ -1,7 +1,12 @@
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart' hide Text;
 
 import '../models/study_content.dart';
 import '../theme/app_theme.dart';
+import '../util/keep_all.dart';
+import '../util/open_link.dart';
 import '../widgets/text.dart';
 
 enum _Kind { why, pitfalls, plain }
@@ -271,36 +276,20 @@ class StudyMarkdownView extends StatelessWidget {
         ),
       );
 
-  Widget _spans(BuildContext context, List<MdSpan> spans, TextStyle base) {
-    final c = context.c;
-    return Text.rich(
-      TextSpan(children: [
-        for (final s in spans)
-          TextSpan(
-            text: s.text,
-            style: s.code
-                ? base.copyWith(
-                    fontFamily: AppTheme.monoFamily,
-                    fontSize: (base.fontSize ?? 15) - 1,
-                    color: c.accentStrong,
-                    // 굵게 안의 코드는 굵기를 유지한다(JetBrainsMono 700 번들).
-                    fontWeight: s.bold ? FontWeight.w700 : null,
-                    fontVariations: s.bold ? Wght.w700 : null)
-                : s.bold
-                    ? base.copyWith(fontWeight: FontWeight.w700, fontVariations: Wght.w700, color: c.text)
-                    : s.url != null
-                        ? base.copyWith(color: c.accent)
-                        : base,
-          ),
-      ]),
-      style: base,
-    );
-  }
+  Widget _spans(BuildContext context, List<MdSpan> spans, TextStyle base) =>
+      spans.any((s) => s.url != null)
+          ? _LinkedSpans(spans: spans, base: base)
+          : Text.rich(_spanTree(context, spans, base), style: base);
 
   Widget _table(BuildContext context, List<List<MdSpan>> headers,
       List<List<List<MdSpan>>> rows) {
+    if (headers.isEmpty) return const SizedBox.shrink();
     final c = context.c;
     final t = Theme.of(context).textTheme;
+    final headStyle = t.labelLarge!;
+    final bodyStyle = t.bodyMedium!.copyWith(color: c.text);
+    List<MdSpan> cell(List<List<MdSpan>> cells, int k) =>
+        k < cells.length ? cells[k] : const [MdSpan('')];
     TableRow buildRow(List<List<MdSpan>> cells, {required bool header}) =>
         TableRow(
           decoration: BoxDecoration(color: header ? c.surface2 : null),
@@ -309,44 +298,210 @@ class StudyMarkdownView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(Gap.sm),
                 child: _spans(
-                    context,
-                    k < cells.length ? cells[k] : const [MdSpan('')],
-                    header
-                        ? t.labelLarge!
-                        : t.bodyMedium!.copyWith(color: c.text)),
+                    context, cell(cells, k), header ? headStyle : bodyStyle),
               ),
           ],
         );
+    Widget box(Map<int, TableColumnWidth>? widths) => Container(
+          margin: const EdgeInsets.only(bottom: Gap.md),
+          decoration: BoxDecoration(
+              border: Border.all(color: c.border),
+              borderRadius: BorderRadius.circular(Radii.sm)),
+          child: Table(
+            columnWidths: widths,
+            border: TableBorder.symmetric(inside: BorderSide(color: c.border)),
+            defaultVerticalAlignment: TableCellVerticalAlignment.top,
+            children: [
+              buildRow(headers, header: true),
+              for (final r in rows) buildRow(r, header: false),
+            ],
+          ),
+        );
     return LayoutBuilder(
       builder: (context, constraints) {
-        const minCol = 140.0;
-        final tableWidth = headers.isEmpty
-            ? constraints.maxWidth
-            : (constraints.maxWidth > headers.length * minCol
-                ? constraints.maxWidth
-                : headers.length * minCol);
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: SizedBox(
-            width: tableWidth,
-            child: Container(
-              margin: const EdgeInsets.only(bottom: Gap.md),
-              decoration: BoxDecoration(
-                  border: Border.all(color: c.border),
-                  borderRadius: BorderRadius.circular(Radii.sm)),
-              child: Table(
-                border:
-                    TableBorder.symmetric(inside: BorderSide(color: c.border)),
-                defaultVerticalAlignment: TableCellVerticalAlignment.top,
-                children: [
-                  buildRow(headers, header: true),
-                  for (final r in rows) buildRow(r, header: false),
-                ],
-              ),
-            ),
-          ),
+        final n = headers.length;
+        final width = constraints.maxWidth;
+        // 넓은 화면은 균등 폭 — 한 열에 140 이 돌아가면 읽기에 충분하다.
+        if (width >= 600 && width >= n * 140) return box(null);
+
+        // 좁은 화면은 열마다 가장 긴 낱말(min)과 줄바꿈 없는 폭(max)을 재서 정한다.
+        final scaler = MediaQuery.textScalerOf(context);
+        final inherited = DefaultTextStyle.of(context).style;
+        final mins = List.filled(n, 0.0);
+        final maxes = List.filled(n, 0.0);
+        for (final (r, cells) in [headers, ...rows].indexed) {
+          for (var k = 0; k < n; k++) {
+            final style = inherited.merge(r == 0 ? headStyle : bodyStyle);
+            final p = TextPainter(
+              text: keepAllSpan(
+                  TextSpan(
+                      style: style,
+                      children: [_spanTree(context, cell(cells, k), style)]),
+                  inherited: style),
+              textDirection: TextDirection.ltr,
+              textScaler: scaler,
+            )..layout();
+            const pad = Gap.sm * 2 + 1; // 좌우 패딩 + 구분선
+            mins[k] = math.max(mins[k], p.minIntrinsicWidth + pad);
+            maxes[k] = math.max(maxes[k], p.maxIntrinsicWidth + pad);
+            p.dispose();
+          }
+        }
+        final avail = width - 2; // 바깥 테두리
+        final fitted = fitTableColumns(mins, maxes, avail);
+        if (fitted != null) {
+          return box({
+            for (var k = 0; k < n; k++) k: FixedColumnWidth(fitted[k]),
+          });
+        }
+        final widths = [
+          for (var k = 0; k < n; k++)
+            mins[k] > 240 ? 240.0 : math.max(mins[k], math.min(maxes[k], 160.0)),
+        ];
+        return _ScrollableTable(
+          width: widths.reduce((a, b) => a + b) + 2,
+          child: box({
+            for (var k = 0; k < n; k++) k: FixedColumnWidth(widths[k]),
+          }),
         );
       },
     );
   }
+}
+
+/// 열 폭을 [available] 안에 맞춘다. 모든 열의 가장 긴 낱말이 들어가지 않으면 null —
+/// 그때는 낱말을 쪼개는 대신 가로로 스크롤한다. 남는 폭은 글이 많은 열에 더 준다.
+@visibleForTesting
+List<double>? fitTableColumns(
+    List<double> mins, List<double> maxes, double available) {
+  final need = mins.fold(0.0, (a, b) => a + b);
+  if (need > available) return null;
+  final extra = available - need;
+  final wants = [
+    for (var k = 0; k < mins.length; k++) math.sqrt(maxes[k] - mins[k] + 1)
+  ];
+  final total = wants.fold(0.0, (a, b) => a + b);
+  return [
+    for (var k = 0; k < mins.length; k++) mins[k] + extra * wants[k] / total
+  ];
+}
+
+TextSpan _spanTree(BuildContext context, List<MdSpan> spans, TextStyle base,
+    {Map<int, GestureRecognizer> links = const {}}) {
+  final c = context.c;
+  return TextSpan(children: [
+    for (final (i, s) in spans.indexed)
+      TextSpan(
+        text: s.text,
+        recognizer: links[i],
+        style: s.code
+            ? base.copyWith(
+                fontFamily: AppTheme.monoFamily,
+                fontSize: (base.fontSize ?? 15) - 1,
+                color: c.accentStrong,
+                // 굵게 안의 코드는 굵기를 유지한다(JetBrainsMono 700 번들).
+                fontWeight: s.bold ? FontWeight.w700 : null,
+                fontVariations: s.bold ? Wght.w700 : null)
+            : s.bold
+                ? base.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontVariations: Wght.w700,
+                    color: c.text)
+                : s.url != null
+                    ? base.copyWith(
+                        color: c.accent,
+                        decoration: TextDecoration.underline,
+                        decorationColor: c.accent)
+                    : base,
+      ),
+  ]);
+}
+
+/// URL 조각이 있는 문단. 누름 인식기는 수명을 관리해야 해서 State 가 든다.
+class _LinkedSpans extends StatefulWidget {
+  const _LinkedSpans({required this.spans, required this.base});
+
+  final List<MdSpan> spans;
+  final TextStyle base;
+
+  @override
+  State<_LinkedSpans> createState() => _LinkedSpansState();
+}
+
+class _LinkedSpansState extends State<_LinkedSpans> {
+  final _links = <int, TapGestureRecognizer>{};
+
+  void _clear() {
+    for (final r in _links.values) {
+      r.dispose();
+    }
+    _links.clear();
+  }
+
+  @override
+  void didUpdateWidget(_LinkedSpans old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.spans, widget.spans)) _clear();
+  }
+
+  @override
+  void dispose() {
+    _clear();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    for (final (i, s) in widget.spans.indexed) {
+      final url = s.url;
+      if (url != null) {
+        _links.putIfAbsent(
+            i, () => TapGestureRecognizer()..onTap = () => openLink(url));
+      }
+    }
+    return Text.rich(
+        _spanTree(context, widget.spans, widget.base, links: _links),
+        style: widget.base);
+  }
+}
+
+/// 좁은 화면에 들어가지 않는 표. 옆으로 더 있다는 것을 글과 스크롤바로 알린다.
+class _ScrollableTable extends StatefulWidget {
+  const _ScrollableTable({required this.width, required this.child});
+
+  final double width;
+  final Widget child;
+
+  @override
+  State<_ScrollableTable> createState() => _ScrollableTableState();
+}
+
+class _ScrollableTableState extends State<_ScrollableTable> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('표를 좌우로 밀어 볼 수 있습니다.',
+              style: TextStyle(fontSize: 12, color: context.c.textMuted)),
+          const SizedBox(height: Gap.xs),
+          Scrollbar(
+            controller: _controller,
+            thumbVisibility: true,
+            child: SingleChildScrollView(
+              controller: _controller,
+              scrollDirection: Axis.horizontal,
+              child: SizedBox(width: widget.width, child: widget.child),
+            ),
+          ),
+          const SizedBox(height: Gap.sm),
+        ],
+      );
 }
