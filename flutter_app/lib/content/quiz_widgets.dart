@@ -195,17 +195,20 @@ class _FilterChip extends StatelessWidget {
           child: Container(
             height: 36,
             padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
-            alignment: Alignment.center,
             decoration: BoxDecoration(
               color: selected ? c.accentWeak : c.surface,
               borderRadius: BorderRadius.circular(Radii.full),
               border: Border.all(color: selected ? c.accent : c.border),
             ),
-            child: Text(label,
-                style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700, fontVariations: Wght.w700,
-                    color: selected ? c.accentStrong : c.textMuted)),
+            // alignment 를 주면 남는 폭을 다 먹어 칩이 한 줄에 하나씩 쌓인다.
+            child: Center(
+              widthFactor: 1,
+              child: Text(label,
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700, fontVariations: Wght.w700,
+                      color: selected ? c.accentStrong : c.textMuted)),
+            ),
           ),
         ),
       ),
@@ -224,10 +227,14 @@ class ResultsView extends StatefulWidget {
     this.onOpenStudy,
     this.onReport,
     this.domainScores = const [],
+    this.summaryExtra,
   });
   final QuestionBank bank;
   final Map<int, int> picked;
   final Set<int> flagged;
+
+  /// 점수 바로 아래에 붙는 요약(복습의 졸업 현황 등). 문항 카드보다 먼저 보인다.
+  final Widget? summaryExtra;
   final String? subtitle;
 
   /// 오답 카드의 개념 라벨 → 해당 Task 학습문서의 섹션 이동. null이면 링크 숨김.
@@ -279,6 +286,10 @@ class _ResultsViewState extends State<ResultsView> {
         if (widget.subtitle != null) ...[
           const SizedBox(height: Gap.xs),
           Text(widget.subtitle!, style: t.bodyMedium),
+        ],
+        if (widget.summaryExtra case final extra?) ...[
+          const SizedBox(height: Gap.md),
+          extra,
         ],
         if (widget.domainScores.isNotEmpty) ...[
           const SizedBox(height: Gap.lg),

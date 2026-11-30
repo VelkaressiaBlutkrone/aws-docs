@@ -77,7 +77,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
       for (final e in d.index.weakEntries(taskId))
         if (d.byId[e.questionId] != null) d.byId[e.questionId]!,
     ];
-    _start(taskId, queue);
+    _start(d, taskId, queue);
   }
 
   /// 한 번에 복습하는 최대 문항 수. 넘으면 오래된 오답부터 끊는다.
@@ -87,7 +87,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
   void _startAll(_ReviewLoad d) {
     final entries = d.index.weakEntries()
       ..sort((a, b) => a.lastSeen.compareTo(b.lastSeen));
-    _start(_allTasks, [
+    _start(d, _allTasks, [
       for (final e in entries.take(_allMax))
         if (d.byId[e.questionId] != null) d.byId[e.questionId]!,
     ]);
@@ -95,28 +95,67 @@ class _ReviewListPageState extends State<ReviewListPage> {
 
   static const _allTasks = 'all';
 
-  void _start(String taskId, List<Question> queue) {
+  void _start(_ReviewLoad d, String taskId, List<Question> queue) {
     if (queue.isEmpty) return;
     final rng = Random();
     // 차출 없이 weak 전부 + 선택지만 셔플(스펙 §3.2). 세션 저장 없음 → 매 회차 자유 셔플.
     final shuffled = applyOptionOrders(queue, randomOptionOrders(queue, rng));
-    setState(() => _running = _ReviewRun(taskId, shuffled));
+    setState(() => _running = _ReviewRun(taskId, shuffled, {
+          for (final q in d.byId.values) q.id: q.examGuideTaskId,
+        }));
   }
 
+  /// 저장에 실패하면 여기서 던져 outcome 이 비어 있는 채로 남는다 — 결과 화면은
+  /// 열리되([QuizView] 의 계약) 졸업을 지어내지 않는다. 목록은 돌아갈 때 다시 계산한다.
   void _onFinished(AttemptRecord rec) {
-    try {
-      recordPracticeAttempt(rec,
-          history: _history,
-          onSaveFailure: (_) => notifyAttemptSaveFailure(context));
-    } finally {
-      // 저장이 실패해도 복습 런은 닫고 목록을 재계산한다 — 예외는 전파.
-      if (mounted) {
-        setState(() {
-          _running = null;
-          _future = _load(); // 졸업 문항 반영해 목록 재계산
-        });
-      }
-    }
+    recordPracticeAttempt(rec,
+        history: _history,
+        onSaveFailure: (_) => notifyAttemptSaveFailure(context));
+    final run = _running;
+    if (run == null) return;
+    run.outcome = ReviewOutcome.of(
+      WrongAnswerIndex.build(
+        certId: widget.cert.code,
+        history: _history.all(),
+        taskByQuestionId: run.taskByQuestionId,
+      ),
+      {for (final q in run.queue) q.id},
+    );
+  }
+
+  /// 복습을 닫고 졸업을 반영한 목록으로.
+  void _backToList() => setState(() {
+        _running = null;
+        _future = _load();
+      });
+
+  /// 결과 화면의 점수 아래 — 이 화면의 관심사는 점수보다 무엇이 졸업했는가다.
+  Widget _outcome(BuildContext context, _ReviewRun run) {
+    final c = context.c;
+    final t = Theme.of(context).textTheme;
+    final o = run.outcome;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (o == null)
+          Text('기록을 저장하지 못해 졸업을 반영하지 못했습니다.',
+              style: t.bodyMedium?.copyWith(color: c.warningText))
+        else ...[
+          Text('졸업 ${o.graduated}문항 · 남은 오답 ${o.remaining}문항',
+              style: t.titleMedium),
+          if (o.oneMore > 0) ...[
+            const SizedBox(height: Gap.xs),
+            Text('${o.oneMore}문항은 다음 회차에 한 번 더 맞히면 졸업합니다.',
+                style: t.bodyMedium),
+          ],
+        ],
+        const SizedBox(height: Gap.md),
+        SizedBox(
+          width: 220,
+          child: PrimaryButton(label: '오답노트로', onTap: _backToList),
+        ),
+      ],
+    );
   }
 
   Future<void> _resetCert() async {
@@ -144,7 +183,13 @@ class _ReviewListPageState extends State<ReviewListPage> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return Scaffold(
+    // 복습은 이 라우트 안의 상태라, 막지 않으면 뒤로가기가 목록을 건너뛴다.
+    return PopScope(
+      canPop: _running == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _backToList();
+      },
+      child: Scaffold(
       backgroundColor: c.bg,
       extendBodyBehindAppBar: true, // 글래스 헤더 — 인벤토리 §5
       appBar: AppHeader.document(
@@ -179,7 +224,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
           return _list(context, data);
         },
       ),
-    );
+    ));
   }
 
   Widget _runner(_ReviewLoad d, _ReviewRun run) {
@@ -199,6 +244,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
           mode: 'review',
           examId: 'review:${run.taskId}',
           onFinished: _onFinished,
+          resultsExtra: (context) => _outcome(context, run),
         ),
       ),
     );
@@ -339,7 +385,11 @@ class _ReviewLoad {
 
 /// 진행 중 복습(선택한 Task의 weak 큐).
 class _ReviewRun {
-  const _ReviewRun(this.taskId, this.queue);
+  _ReviewRun(this.taskId, this.queue, this.taskByQuestionId);
+  final Map<String, String> taskByQuestionId;
+
+  /// 저장한 뒤의 졸업 현황. 저장에 실패하면 null 로 남는다.
+  ReviewOutcome? outcome;
   final String taskId;
   final List<Question> queue;
 }
