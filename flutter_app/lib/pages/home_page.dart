@@ -28,6 +28,8 @@ import 'home/levels_section.dart';
 import 'home/paths_section.dart';
 import 'home/roadmap_section.dart';
 import 'home/schedule_section.dart';
+import 'home/learning_section.dart';
+import '../data/learning_certs.dart';
 import 'home/study_docs_section.dart';
 import '../widgets/text.dart';
 
@@ -81,8 +83,29 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  /// 다른 화면에 다녀오면 다시 그린다 — 홈은 라우터가 다시 만들지 않아, 문서를 읽고
+  /// 돌아와도 진행·일정·이어서 풀기가 떠날 때 그대로였다.
+  GoRouterDelegate? _delegate;
+
+  void _onRoute() {
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = GoRouter.maybeOf(context)?.routerDelegate;
+    if (identical(next, _delegate)) return;
+    _delegate?.removeListener(_onRoute);
+    _delegate = next?..addListener(_onRoute);
+  }
+
   @override
   void dispose() {
+    _delegate?.removeListener(_onRoute);
     _scroll.dispose();
     super.dispose();
   }
@@ -274,7 +297,7 @@ class _HomePageState extends State<HomePage> {
           if (shouldShowAudioMenu(
               enabled: audioLectureEnabled,
               hasAudio: certsWithApprovedAudio().isNotEmpty))
-            '오디오': () => context.go('/audio'),
+            '오디오': () => context.push('/audio'),
         },
       ),
       // Builder: body MediaQuery(padding.top = 헤더 높이)를 읽으려면
@@ -298,6 +321,12 @@ class _HomePageState extends State<HomePage> {
                     child: Builder(
                       builder: (context) {
                         final dueBanner = _dueBanner(context);
+                        final learning = learningCerts(
+                          backend: widget.backend,
+                          todayIso: DateTime.now()
+                              .toIso8601String()
+                              .substring(0, 10),
+                        );
                         final resumable =
                             resumableExamsAll(backend: widget.backend);
                         // 배너는 하나만 — 진행 중 시험 > 오늘 할 일 > 공지.
@@ -309,6 +338,7 @@ class _HomePageState extends State<HomePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             HeroSection(
+                              compact: learning.isNotEmpty,
                               onGotoPaths: () => _goto(_paths),
                               onGotoExams: () => _goto(_exams),
                             ),
@@ -320,13 +350,17 @@ class _HomePageState extends State<HomePage> {
                             ),
                             ?dueBanner,
                             ?noticeBanner,
-                            const SourcesRow(),
+                            LearningSection(
+                              items: learning,
+                              onOpen: (route) => context.push(route),
+                            ),
                             LevelsSection(key: _levels),
                             PathsSection(key: _paths),
                             RoadmapSection(key: _roadmaps),
                             StudyDocsSection(key: _docs),
                             ExamsSection(key: _exams),
                             ScheduleSection(key: _schedule),
+                            const SourcesRow(),
                             const HomeFooter(),
                           ],
                         );

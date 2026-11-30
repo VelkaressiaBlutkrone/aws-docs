@@ -33,7 +33,6 @@ class ContentCertCard extends StatelessWidget {
     return FocusTap(
       onTap: onTap,
       child: Container(
-        width: 380,
         padding: const EdgeInsets.all(Gap.lg),
         decoration: BoxDecoration(
           color: c.surface,

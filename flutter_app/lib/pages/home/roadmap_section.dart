@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart' hide Text;
+import 'package:go_router/go_router.dart';
 
 import '../../data/site_data.dart';
 import '../../models/certification.dart';
 import '../../theme/app_theme.dart';
 import 'home_bits.dart';
+import '../../widgets/focus_ring.dart';
 import '../../widgets/text.dart';
+import '../../widgets/touch_target.dart';
 
 /// 자격증별 학습 로드맵(수직 단계 카드, PR4 분해 — home_page.dart에서 이동).
 class RoadmapSection extends StatelessWidget {
@@ -55,6 +58,13 @@ class _RoadmapCard extends StatelessWidget {
           const SizedBox(height: Gap.lg),
           for (var i = 0; i < cert.roadmap.length; i++)
             _Step(index: i + 1, text: cert.roadmap[i]),
+          TouchTarget(
+            child: FocusTap(
+              radius: Radii.sm,
+              onTap: () => context.push('/cert/${cert.code}'),
+              child: const HomeLinkText(label: '자격증 보기 →'),
+            ),
+          ),
         ],
       ),
     );

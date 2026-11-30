@@ -9,7 +9,6 @@ import '../../data/plan_scheduler.dart';
 import '../../data/site_data.dart';
 import '../../data/study_plan_store.dart';
 import '../../models/attempt_record.dart';
-import '../../theme/app_theme.dart';
 import 'content_cert_card.dart';
 import 'home_bits.dart';
 
@@ -29,9 +28,7 @@ class ScheduleSection extends StatelessWidget {
     return HomeBand(
       title: '학습 일정',
       meta: '시험일까지 단계별 계획',
-      child: Wrap(
-        spacing: Gap.lg,
-        runSpacing: Gap.lg,
+      child: HomeGrid(
         children: [
           for (final cert in certs)
             ContentCertCard(

@@ -28,9 +28,7 @@ class StudyDocsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            spacing: Gap.lg,
-            runSpacing: Gap.lg,
+          HomeGrid(
             children: [
               for (final cert in withContent)
                 ContentCertCard(
