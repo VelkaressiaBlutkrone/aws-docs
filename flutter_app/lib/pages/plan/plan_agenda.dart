@@ -494,7 +494,7 @@ class _PlanAgendaState extends State<PlanAgenda> {
                     fontSize: 10,
                     fontWeight: FontWeight.w700, fontVariations: Wght.w700,
                     color: accent
-                        ? c.accent
+                        ? c.accentStrong // accent/surface2 는 라이트 4.21
                         : (day.inRange ? c.text : c.textFaint))),
             const Spacer(),
             if (day.total > 0)

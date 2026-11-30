@@ -3,6 +3,8 @@ import 'package:flutter/material.dart' hide Text;
 import '../data/weighted_exam.dart' show kWeightedExamMinAttempts;
 import '../theme/app_theme.dart';
 import 'quiz_widgets.dart' show PrimaryButton;
+import '../widgets/focus_ring.dart';
+import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
 
 /// 시험 제출 직후 결과 화면의 "처방 허브".
@@ -111,10 +113,8 @@ class _HubLink extends StatelessWidget {
       ),
     );
     if (!enabled) return child;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(Radii.sm),
-      child: child,
+    return TouchTarget(
+      child: FocusTap(onTap: onTap, radius: Radii.sm, child: child),
     );
   }
 }

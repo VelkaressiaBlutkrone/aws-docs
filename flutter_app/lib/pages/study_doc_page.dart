@@ -21,6 +21,7 @@ import '../widgets/badges.dart';
 import '../widgets/focus_ring.dart';
 import '../widgets/state_views.dart';
 import '../widgets/study_audio_player.dart';
+import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
 
 class StudyDocPage extends StatefulWidget {
@@ -308,7 +309,8 @@ class _HeadingSeekButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return FocusRing(
+    return TouchTarget(
+        child: FocusRing(
       borderRadius: BorderRadius.circular(Radii.full),
       child: Tooltip(
         message: '이 위치부터 듣기',
@@ -322,7 +324,7 @@ class _HeadingSeekButton extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

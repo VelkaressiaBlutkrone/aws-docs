@@ -25,6 +25,8 @@ import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
 import '../widgets/state_views.dart';
 import 'exam_page.dart'; // ExamView
+import '../widgets/focus_ring.dart';
+import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
 
 /// 통합 모의고사 진입점. 자격증 전체 검증 문항 풀을 병합해 도메인 가중으로
@@ -511,9 +513,10 @@ class _CertExamPageState extends State<CertExamPage> {
                   ),
                 ),
                 const SizedBox(height: Gap.sm),
-                InkWell(
+                TouchTarget(
+                    child: FocusTap(
                   onTap: () => _confirmStartFresh(d),
-                  borderRadius: BorderRadius.circular(Radii.sm),
+                  radius: Radii.sm,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       vertical: Gap.sm,
@@ -528,7 +531,7 @@ class _CertExamPageState extends State<CertExamPage> {
                       ),
                     ),
                   ),
-                ),
+                )),
               ] else
                 SizedBox(
                   width: 220,

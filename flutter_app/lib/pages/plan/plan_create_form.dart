@@ -229,7 +229,7 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
             Text('미리보기 · $summary', style: t.titleMedium),
             for (final w in warnings) ...[
               const SizedBox(height: Gap.xs),
-              Text('⚠ $w', style: t.bodySmall?.copyWith(color: c.wrong)),
+              Text('⚠ $w', style: t.bodySmall?.copyWith(color: c.warningText)),
             ],
           ],
         ),
