@@ -19,20 +19,25 @@ import '../widgets/app_header.dart';
 import '../widgets/badges.dart';
 import '../widgets/state_views.dart';
 import 'quiz_page.dart'; // QuizView
+import '../widgets/focus_ring.dart';
+import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
 
 /// 오답노트: cert의 weak 문항을 Task별로 모아 보여주고 연습형으로 재응시.
 /// 로더 → 시작 목록 / 복습 러너(QuizView, mode:'review')를 같은 페이지에서 전환.
 class ReviewListPage extends StatefulWidget {
-  const ReviewListPage({super.key, required this.cert});
+  const ReviewListPage({super.key, required this.cert, this.backend});
   final Certification cert;
+
+  /// 테스트 주입구(`ReportPage.backend` 와 같은 사정).
+  final KvBackend? backend;
 
   @override
   State<ReviewListPage> createState() => _ReviewListPageState();
 }
 
 class _ReviewListPageState extends State<ReviewListPage> {
-  final _history = HistoryStore();
+  late final _history = HistoryStore(backend: widget.backend);
   late Future<_ReviewLoad> _future = _load();
   _ReviewRun? _running;
 
@@ -72,6 +77,25 @@ class _ReviewListPageState extends State<ReviewListPage> {
       for (final e in d.index.weakEntries(taskId))
         if (d.byId[e.questionId] != null) d.byId[e.questionId]!,
     ];
+    _start(taskId, queue);
+  }
+
+  /// 한 번에 복습하는 최대 문항 수. 넘으면 오래된 오답부터 끊는다.
+  static const _allMax = 20;
+
+  /// Task 를 가리지 않고 복습한다(AG-22). 본 지 오래된 문항부터 담는다.
+  void _startAll(_ReviewLoad d) {
+    final entries = d.index.weakEntries()
+      ..sort((a, b) => a.lastSeen.compareTo(b.lastSeen));
+    _start(_allTasks, [
+      for (final e in entries.take(_allMax))
+        if (d.byId[e.questionId] != null) d.byId[e.questionId]!,
+    ]);
+  }
+
+  static const _allTasks = 'all';
+
+  void _start(String taskId, List<Question> queue) {
     if (queue.isEmpty) return;
     final rng = Random();
     // 차출 없이 weak 전부 + 선택지만 셔플(스펙 §3.2). 세션 저장 없음 → 매 회차 자유 셔플.
@@ -218,7 +242,16 @@ class _ReviewListPageState extends State<ReviewListPage> {
                   ),
                 )
               else
-                for (final taskId in weakTasks) _taskRow(c, t, d, taskId),
+                ...[
+                  if (weakTasks.length > 1) ...[
+                    PrimaryButton(
+                        label: _allLabel(d.index.weakEntries().length),
+                        onTap: () => _startAll(d)),
+                    const SizedBox(height: Gap.lg),
+                  ],
+                  for (final taskId in weakTasks)
+                    _taskRow(c, t, d, taskId, only: weakTasks.length == 1),
+                ],
             ],
           ),
         ),
@@ -226,7 +259,13 @@ class _ReviewListPageState extends State<ReviewListPage> {
     );
   }
 
-  Widget _taskRow(AppColors c, TextTheme t, _ReviewLoad d, String taskId) {
+  static String _allLabel(int n) =>
+      n > _allMax ? '오답 $n문항 중 $_allMax문항 복습' : '오답 $n문항 모두 복습';
+
+  /// [only]면 이 줄이 화면의 주 동작이다. 여럿이면 위의 전체 복습이 주 동작이라
+  /// 줄마다 채운 버튼을 반복하지 않는다.
+  Widget _taskRow(AppColors c, TextTheme t, _ReviewLoad d, String taskId,
+      {required bool only}) {
     final count = d.index.weakEntries(taskId).length;
     final title = d.taskTitleById[taskId] ?? taskId;
     return Padding(
@@ -255,11 +294,28 @@ class _ReviewListPageState extends State<ReviewListPage> {
               ),
             ),
             const SizedBox(width: Gap.md),
-            SizedBox(
-              width: 120,
-              child: PrimaryButton(
-                  label: '복습 시작', onTap: () => _startTask(d, taskId)),
-            ),
+            if (only)
+              SizedBox(
+                width: 120,
+                child: PrimaryButton(
+                    label: '복습 시작', onTap: () => _startTask(d, taskId)),
+              )
+            else
+              TouchTarget(
+                child: FocusTap(
+                  radius: Radii.sm,
+                  onTap: () => _startTask(d, taskId),
+                  child: Padding(
+                    padding: const EdgeInsets.all(Gap.xs),
+                    child: Text('복습 →',
+                        style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            fontVariations: Wght.w700,
+                            color: c.accent)),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
