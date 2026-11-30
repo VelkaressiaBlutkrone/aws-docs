@@ -90,9 +90,12 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final scaler = MediaQuery.textScalerOf(context);
+          // 실제 Text 와 같은 상속 스타일(글꼴 가족·자간)을 합쳐 잰다 — 빠뜨리면
+          // 실제보다 좁게 재서 섹션 라벨이 제목을 0px 로 밀어낸다.
+          final inherited = DefaultTextStyle.of(context).style;
           double textW(String s, TextStyle style) {
             final p = TextPainter(
-              text: TextSpan(text: s, style: style),
+              text: TextSpan(text: s, style: inherited.merge(style)),
               textDirection: TextDirection.ltr,
               textScaler: scaler,
               maxLines: 1,
