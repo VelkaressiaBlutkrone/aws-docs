@@ -231,6 +231,9 @@ abstract final class Layout {
   static const double content = 1180;
   static const double measure = 1080; // reading measure for study docs (web)
   static const double exam = 768;
+
+  /// 입력 폼과 시작 화면처럼 한 덩어리만 있는 화면.
+  static const double form = 640;
 }
 
 const String _sans = 'Pretendard';

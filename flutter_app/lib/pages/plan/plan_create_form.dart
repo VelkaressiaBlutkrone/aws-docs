@@ -116,7 +116,7 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
     final t = Theme.of(context).textTheme;
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 640),
+        constraints: const BoxConstraints(maxWidth: Layout.form),
         child: ListView(
           padding: const EdgeInsets.all(Gap.xl),
           children: [
