@@ -23,6 +23,8 @@ import 'cert_detail/cert_header_section.dart';
 import 'cert_detail/learning_content_section.dart';
 import 'cert_detail/official_guide_section.dart';
 import 'cert_detail/summary_section.dart';
+import 'cert_detail/cert_tools_section.dart';
+import '../data/audio_runtime.dart' show audioLectureEnabled;
 
 typedef _Loaded = ({
   ExamGuide? guide,
@@ -156,13 +158,23 @@ class _CertDetailPageState extends State<CertDetailPage> {
                                 backend: widget.backend),
                             onOpen: (route) => context.push(route),
                           ),
+                          if (contentFor(cert.code).isNotEmpty)
+                            CertToolsSection(
+                              entries: contentFor(cert.code),
+                              wrongCount: (snap.data?.weakByTask ?? const {})
+                                  .values
+                                  .fold(0, (a, b) => a + b),
+                              attemptCount: snap.data?.attemptCount ?? 0,
+                              audioCount: audioLectureEnabled
+                                  ? approvedAudioEntries(cert.code).length
+                                  : 0,
+                            ),
                           if (summary != null) SummaryBlock(summary: summary),
                           if (contentFor(cert.code).isNotEmpty)
                             LearningContentSection(
                               entries: contentFor(cert.code),
                               weakByTask: snap.data?.weakByTask ?? const {},
                               progress: snap.data?.progress,
-                              attemptCount: snap.data?.attemptCount ?? 0,
                             ),
                           if (guide != null)
                             OfficialGuideSection(guide: guide)
