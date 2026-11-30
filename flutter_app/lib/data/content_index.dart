@@ -985,3 +985,7 @@ bool certExamHasWeightedCapacity(String certCode) =>
 // 함수를 공개 조건으로 적어 둔 탓에 "도메인 일괄 flip" 같은 틀린 절차가
 // 문서에 남아 있었다. 편향 방지는 이제 도메인별 필요 수량이 담당한다 —
 // `certExamHasWeightedCapacity`. 경위: HANDOFF.md §0-2026-10-20.
+
+/// 'saa-t3-5' → '3.5'. 학습문서를 쪼갠 단위의 번호라 자격증 접두사는 화면에 내지 않는다.
+String taskNumberLabel(String taskId) =>
+    taskId.replaceFirst(RegExp(r'^[a-z]+-t'), '').replaceAll('-', '.');
