@@ -6,6 +6,7 @@ import '../data/question_banks.dart' show AssetStringLoader;
 import '../models/notice.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
+import '../widgets/badges.dart';
 import '../widgets/state_views.dart';
 import '../widgets/text.dart';
 
@@ -125,20 +126,11 @@ class NoticeCard extends StatelessWidget {
                     style: TextStyle(fontSize: 12, color: c.textMuted)),
                 if (isNew) ...[
                   const SizedBox(width: Gap.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: Gap.xs, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: c.accentWeak,
-                      borderRadius: BorderRadius.circular(Radii.sm),
-                    ),
-                    child: Text('새 공지',
-                        style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            fontVariations: Wght.w700,
-                            color: c.accentStrong)),
-                  ),
+                  AppBadge(
+                      label: '새 공지',
+                      bg: c.accentWeak,
+                      fg: c.accentStrong,
+                      vPad: 3),
                 ],
               ],
             ),

@@ -423,13 +423,14 @@ class _ExamViewState extends State<ExamView> {
           const SizedBox(height: Gap.lg),
           Row(
             children: [
-              if (_index > 0)
+              if (_index > 0) ...[
                 SecondaryButton(
                   icon: Icons.chevron_left,
                   label: '이전',
                   onTap: () => _go(_index - 1),
                 ),
-              const SizedBox(width: Gap.sm),
+                const SizedBox(width: Gap.sm),
+              ],
               SecondaryButton(
                 icon: _flagged.contains(_index)
                     ? Icons.flag

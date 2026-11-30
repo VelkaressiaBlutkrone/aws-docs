@@ -212,6 +212,7 @@ class _NavMenuButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(Radii.full),
       child: PopupMenuButton<String>(
         tooltip: '메뉴',
+        position: PopupMenuPosition.under,
         color: c.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
@@ -315,7 +316,7 @@ class _NavMenuButton extends StatelessWidget {
               value: _resetKey,
               child: Row(
                 children: [
-                  Icon(Icons.delete_outline, size: 18, color: c.wrong),
+                  Icon(Icons.delete_outline, size: 18, color: c.textMuted),
                   const SizedBox(width: Gap.sm),
                   Text('모든 학습 기록 초기화',
                       style: TextStyle(
@@ -399,6 +400,8 @@ class _SettingsButton extends StatelessWidget {
       child: PopupMenuButton<String>(
         tooltip: '설정',
         position: PopupMenuPosition.under,
+        color: c.surface,
+        surfaceTintColor: Colors.transparent,
         onSelected: (v) {
           if (v == 'reset') onResetAll();
           if (v == 'sync') openSyncSheet(context);
@@ -458,7 +461,7 @@ class _SettingsButton extends StatelessWidget {
             value: 'reset',
             child: Row(
               children: [
-                Icon(Icons.delete_outline, size: 18, color: c.wrong),
+                Icon(Icons.delete_outline, size: 18, color: c.textMuted),
                 const SizedBox(width: Gap.sm),
                 const Text('모든 학습 기록 초기화'),
               ],

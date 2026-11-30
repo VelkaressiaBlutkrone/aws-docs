@@ -201,8 +201,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
         children: [
           _notice(c, '의견을 보내려면 Google 로그인이 필요합니다.',
               '보낸 의견을 다시 볼 수 있고, 계정을 지우면 함께 지워집니다.'),
+          if (widget.initialContext?.questionId case final qid?) ...[
+            const SizedBox(height: Gap.sm),
+            Text('대상 문항: $qid — 로그인하면 이 문항의 신고로 이어집니다.',
+                style: TextStyle(fontSize: 13, color: c.textMuted)),
+          ],
           const SizedBox(height: Gap.lg),
           FilledButton(
+            style: _buttonStyle,
             onPressed: _signingIn ? null : () => unawaited(_signIn(svc)),
             child: Text(_signingIn ? '로그인하고 있습니다…' : 'Google로 로그인'),
           ),
@@ -237,6 +243,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
         ),
         const SizedBox(height: Gap.md),
         FilledButton(
+          style: _buttonStyle,
           onPressed:
               _sending || _body.text.trim().isEmpty ? null : () => unawaited(_send()),
           child: Text(_sending ? '보내는 중입니다…' : '보내기'),
@@ -256,6 +263,12 @@ class _FeedbackPageState extends State<FeedbackPage> {
       ],
     );
   }
+
+  /// 버튼은 작은 반경이고 칩·배지만 full 이다(DESIGN.md).
+  static final _buttonStyle = FilledButton.styleFrom(
+    shape:
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.sm)),
+  );
 
   /// 유형·컨텍스트에 따른 안내. 이번 범위에 학습문서 진입점이 없으므로
   /// 그 유형은 폼 문구가 메운다(설계 §7-2).
