@@ -215,7 +215,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
+        constraints: const BoxConstraints(maxWidth: Layout.exam),
         child: SingleChildScrollView(
           padding: EdgeInsets.all(Gap.xl).copyWith(
               top: headerScrollInset(context),

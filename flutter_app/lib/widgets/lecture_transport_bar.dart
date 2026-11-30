@@ -39,7 +39,12 @@ class LectureTransportBar extends StatelessWidget {
         child: Padding(
           padding:
               const EdgeInsets.symmetric(horizontal: Gap.lg, vertical: Gap.md),
-          child: ListenableBuilder(
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              key: const Key('audio-bar-body'),
+              constraints: const BoxConstraints(maxWidth: Layout.measure),
+              child: ListenableBuilder(
             listenable: playlist,
             builder: (context, _) {
               final isPlaying = playlist.state == PlaybackState.playing;
@@ -132,6 +137,8 @@ class LectureTransportBar extends StatelessWidget {
                 ],
               );
             },
+          ),
+            ),
           ),
         ),
       ),

@@ -107,7 +107,7 @@ class EmptyView extends StatelessWidget {
         if (description != null) ...[
           const SizedBox(height: Gap.sm),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 240),
+            constraints: const BoxConstraints(maxWidth: 360),
             child: Text(description!,
                 textAlign: TextAlign.center, style: t.bodyMedium),
           ),
@@ -168,7 +168,7 @@ class ErrorView extends StatelessWidget {
         Text(message, textAlign: TextAlign.center, style: t.titleMedium),
         const SizedBox(height: Gap.sm),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 240),
+          constraints: const BoxConstraints(maxWidth: 360),
           child: Text(description,
               textAlign: TextAlign.center, style: t.bodyMedium),
         ),
