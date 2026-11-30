@@ -128,7 +128,7 @@ class _TrackRow extends StatelessWidget {
                       Expanded(
                         child: Text(
                           entry.title,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 15,

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:go_router/go_router.dart';
 
 import '../content/quiz_widgets.dart';
+import '../content/study_deep_link.dart';
 import '../data/cloud/feedback_service.dart';
 import '../data/content_index.dart';
 import '../data/history_store.dart';
@@ -17,6 +18,7 @@ import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
 import '../widgets/state_views.dart';
 import '../widgets/text.dart';
+import 'exam/exam_bits.dart' show SecondaryButton;
 
 /// 얇은 로더: 자산에서 QuestionBank를 읽어 5문항 차출+선택지 셔플 후 QuizView에 주입.
 class QuizPage extends StatefulWidget {
@@ -90,8 +92,17 @@ class _QuizPageState extends State<QuizPage> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: Layout.exam),
               child: QuizView(
+                key: ObjectKey(bank), // 다시 풀기는 새 러너다
                 bank: bank,
                 certId: widget.entry.certForHistory,
+                // 화살표로 쓰면 setState 가 Future 를 받아 디버그에서 막힌다.
+                onRetry: () => setState(() {
+                  _future = _load();
+                }),
+                onOpenStudy: (taskId, section) => context.push(
+                    studyDeepLink(widget.entry.certCode, taskId, section)),
+                onExit: () => context.go(studyDeepLink(
+                    widget.entry.certCode, widget.entry.taskId, '')),
                 onFinished: (rec) => recordPracticeAttempt(
                   rec,
                   history: _store,
@@ -132,7 +143,19 @@ class QuizView extends StatefulWidget {
     this.examId,
     this.onFinished,
     this.resultsExtra,
+    this.onRetry,
+    this.onOpenStudy,
+    this.onExit,
   });
+
+  /// 결과의 「다시 풀기」 — 소유자가 새 문항을 차출한다. null 이면 숨긴다.
+  final VoidCallback? onRetry;
+
+  /// 오답 카드의 개념 → 학습문서 절.
+  final void Function(String taskId, String section)? onOpenStudy;
+
+  /// 결과의 「학습문서로」. null 이면 숨긴다.
+  final VoidCallback? onExit;
 
   /// 결과 화면의 점수 아래에 붙일 것. [onFinished] 뒤에 불린다.
   final WidgetBuilder? resultsExtra;
@@ -193,6 +216,24 @@ class _QuizViewState extends State<QuizView> {
     }
   }
 
+  /// 연습을 마친 뒤 갈 곳. 점수 바로 아래에 둔다 — 카드 목록 끝이면 못 찾는다.
+  Widget? _afterActions() {
+    final retry = widget.onRetry, exit = widget.onExit;
+    if (retry == null && exit == null) return null;
+    return Wrap(
+      spacing: Gap.sm,
+      runSpacing: Gap.sm,
+      children: [
+        if (retry != null)
+          SecondaryButton(
+              icon: Icons.refresh, label: '다시 풀기', onTap: retry),
+        if (exit != null)
+          SecondaryButton(
+              icon: Icons.menu_book_outlined, label: '학습문서로', onTap: exit),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_finished) {
@@ -204,7 +245,9 @@ class _QuizViewState extends State<QuizView> {
         child: ResultsView(
           bank: widget.bank,
           picked: _picked,
-          summaryExtra: widget.resultsExtra?.call(context),
+          summaryExtra:
+              widget.resultsExtra?.call(context) ?? _afterActions(),
+          onOpenStudy: widget.onOpenStudy,
           // D2 — 문항 오류 신고. 뱅크가 `certCode` 를 들고 있어 이 뷰가 바로
           // 보낸다. ⚠️ `q.options` 는 이미 셔플이 적용된 보기다(설계 §7-2).
           onReport: (q, picked) => context.push(
