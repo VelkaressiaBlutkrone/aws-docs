@@ -201,6 +201,72 @@ void main() {
     expect(PlanProgressStore(backend: b).readAll(), isEmpty);
   });
 
+  testWidgets('생성 폼·어젠다에서 뒤로 가면 목록으로 돌아온다(화면을 벗어나지 않는다)',
+      (tester) async {
+    final b = MemoryBackend();
+    StudyPlanStore(backend: b).add(_plan(label: '1주차'));
+    await tester.pumpWidget(_host(b, 'CLF-C02'));
+    await tester.pump();
+
+    Future<void> back() async {
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.text('+ 일정 추가'));
+    await tester.pumpAndSettle();
+    await back();
+    expect(find.text('+ 일정 추가'), findsOneWidget);
+
+    await tester.tap(find.text('1주차'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('다시 만들기'));
+    await tester.pumpAndSettle();
+    expect(find.text('학습 일정 다시 만들기'), findsOneWidget);
+    await back();
+    expect(find.text('재분배'), findsOneWidget, reason: '폼 → 원래 어젠다');
+    await back();
+    expect(find.text('+ 일정 추가'), findsOneWidget, reason: '어젠다 → 목록');
+  });
+
+  testWidgets('「다시 만들기」는 일정을 늘리지 않고 교체하며 같은 항목의 완료를 잇는다',
+      (tester) async {
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final b = MemoryBackend();
+    StudyPlanStore(backend: b).add(_plan(label: '1주차', items: const [
+      PlanItem(
+          id: 'i0',
+          dateIso: '2026-06-15',
+          type: PlanItemType.doc,
+          phase: PlanPhase.learn,
+          refId: 'clf-t1-1'),
+    ]));
+    final old = StudyPlanStore(backend: b).plansFor('CLF-C02').single;
+    PlanProgressStore(backend: b).setDone(old.id, old.items.single.id, true);
+    await tester.pumpWidget(_host(b, 'CLF-C02'));
+    await tester.pump();
+    await tester.tap(find.text('1주차'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('다시 만들기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('일정 저장'));
+    await tester.pumpAndSettle();
+
+    final now = StudyPlanStore(backend: b).plansFor('CLF-C02').single;
+    expect(now.id, old.id);
+    expect(now.items.length, greaterThan(1), reason: '새로 만든 항목으로 바뀌었다');
+    expect(now.items.map((i) => i.id).toSet().length, now.items.length);
+    final kept = now.items
+        .where((i) => i.type == PlanItemType.doc && i.refId == 'clf-t1-1')
+        .single;
+    expect(PlanProgressStore(backend: b).readAll(), {
+      old.id: {kept.id}
+    });
+    expect(find.text('재분배'), findsOneWidget, reason: '새 일정의 어젠다를 연다');
+  });
+
   testWidgets('월 셀 탭 → 해당 날짜로 스크롤 (PlanAgenda 회귀 가드)',
       (tester) async {
     final backend = MemoryBackend();

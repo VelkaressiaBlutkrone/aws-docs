@@ -172,6 +172,33 @@ void main() {
     });
   });
 
+  testWidgets('제목 폭은 실제로 그려지는 글꼴로 잰다 — 섹션 라벨이 제목을 밀어내지 않는다',
+      (tester) async {
+    // 2026-11-30: 폭을 재는 스타일에 글꼴 가족이 빠져 실제보다 좁게 재고, 모바일
+    // 퀴즈·시험 헤더가 「IAM — … / 」만 남기고 제목을 0px 로 만들었다. 테스트
+    // 글꼴에는 폭 차이가 없으므로 상속되는 자간으로 같은 조건을 만든다.
+    _setWidth(tester, 390);
+    final theme = AppTheme.light;
+    await tester.pumpWidget(ThemeScope(
+      isDark: false,
+      toggle: () {},
+      child: MaterialApp(
+        theme: theme.copyWith(
+            textTheme: theme.textTheme.copyWith(
+                bodyMedium:
+                    theme.textTheme.bodyMedium!.copyWith(letterSpacing: 14))),
+        home: const Scaffold(
+          appBar: AppHeader.document(sectionLabel: '자격증명권한', title: '연습 문제'),
+          body: SizedBox(),
+        ),
+      ),
+    ));
+    expect(tester.takeException(), isNull);
+    expect(find.text('자격증명권한'), findsNothing,
+        reason: '제목이 들어갈 자리가 없으면 섹션 라벨이 먼저 빠진다');
+    expect(tester.getSize(find.text('연습 문제')).width, greaterThan(100));
+  });
+
   group('AppHeader.document — back', () {
     testWidgets('스택이 있으면 ‹+라벨 표시, 탭하면 pop (AppBar 기본과 동일 메커니즘)',
         (tester) async {

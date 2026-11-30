@@ -3,6 +3,7 @@ import 'package:flutter/material.dart' hide Text;
 import '../data/domain_score.dart';
 import '../models/question.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_icon.dart';
 import '../widgets/focus_ring.dart';
 import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
@@ -69,8 +70,25 @@ class OptionTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(Radii.md),
                 border: Border.all(color: border, width: selected ? 2 : 1),
               ),
-              child: Text(text,
-                  style: TextStyle(fontSize: 15, height: 1.5, color: c.text)),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(text,
+                        style: TextStyle(
+                            fontSize: 15, height: 1.5, color: c.text)),
+                  ),
+                  // 채점 결과를 색에만 기대지 않는다(AG-16).
+                  if (state != OptState.idle) ...[
+                    const SizedBox(width: Gap.sm),
+                    AppIcon(
+                      state == OptState.correct
+                          ? AppIcons.markCorrect
+                          : AppIcons.markWrong,
+                      color: border,
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ),

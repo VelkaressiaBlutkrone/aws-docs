@@ -10,6 +10,7 @@ import '../widgets/app_header.dart';
 import '../widgets/focus_ring.dart';
 import '../widgets/lecture_transport_bar.dart';
 import '../widgets/text.dart';
+import '../widgets/touch_target.dart';
 
 /// 자격증별 오디오 학습 페이지(A안) — 승인 오디오 강의 목록 + 하단 트랜스포트.
 /// 진입 시 전역 플레이리스트가 이 cert 큐가 아니면 setQueue(자동재생 안 함).
@@ -62,7 +63,7 @@ class _CertAudioPageState extends State<CertAudioPage> {
                   entry: tracks[i],
                   current: pl.index == i,
                   onPlay: () => pl.select(i),
-                  onOpenDoc: () => context.go(
+                  onOpenDoc: () => context.push(
                       '/cert/${widget.cert.code}/study/${tracks[i].taskId}'),
                 ),
               ),
@@ -126,7 +127,7 @@ class _TrackRow extends StatelessWidget {
                                 current ? FontWeight.w700 : FontWeight.w500,
                             fontVariations:
                                 current ? Wght.w700 : Wght.w500,
-                            color: current ? c.accent : c.text,
+                            color: current ? c.accentStrong : c.text,
                           ),
                         ),
                       ),
@@ -136,7 +137,8 @@ class _TrackRow extends StatelessWidget {
               ),
             ),
           ),
-          FocusRing(
+          TouchTarget(
+              child: FocusRing(
             borderRadius: BorderRadius.circular(Radii.sm),
             child: InkWell(
               onTap: onOpenDoc,
@@ -160,7 +162,7 @@ class _TrackRow extends StatelessWidget {
                 ),
               ),
             ),
-          ),
+          )),
         ],
       ),
     );

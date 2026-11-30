@@ -85,10 +85,14 @@ class FocusTap extends StatelessWidget {
   Widget build(BuildContext context) {
     return InsetFocusRing(
       borderRadius: BorderRadius.circular(radius),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(radius),
-        child: child,
+      // InkWell 은 탭 동작만 알리고 버튼이라고 말하지 않는다.
+      child: Semantics(
+        button: onTap != null,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(radius),
+          child: child,
+        ),
       ),
     );
   }

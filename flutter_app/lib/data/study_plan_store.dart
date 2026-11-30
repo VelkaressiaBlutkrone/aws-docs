@@ -118,6 +118,35 @@ class StudyPlanStore {
     _write(m);
   }
 
+  /// [old] 일정을 [plan]의 내용으로 바꾼다. id·생성일은 유지해 동기에는 편집으로
+  /// 보이고, 항목 id 는 [add]와 같은 규칙으로 다시 매긴다. 저장한 일정을 돌려준다.
+  StudyPlan replace(StudyPlan old, StudyPlan plan) {
+    final next = StudyPlan(
+      id: old.id,
+      label: plan.label,
+      certCode: old.certCode,
+      startIso: plan.startIso,
+      endIso: plan.endIso,
+      mode: plan.mode,
+      createdIso: old.createdIso,
+      source: plan.source,
+      planType: plan.planType,
+      taskIds: plan.taskIds,
+      items: [
+        for (final (i, it) in plan.items.indexed)
+          PlanItem(
+            id: planItemId(old.id, it.type, it.refId, i),
+            dateIso: it.dateIso,
+            type: it.type,
+            phase: it.phase,
+            refId: it.refId,
+          ),
+      ],
+    );
+    update(next);
+    return next;
+  }
+
   void removePlan(String certCode, String planId) {
     final m = _read();
     final list = (m[certCode] is List)
