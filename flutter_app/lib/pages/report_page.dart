@@ -9,6 +9,8 @@ import '../data/history_store.dart';
 import '../data/question_banks.dart';
 import '../data/study_reset.dart';
 import '../data/task_score_report.dart';
+import '../data/weighted_exam.dart' show certWeightedExamUnlocked;
+import '../data/wrong_answer_index.dart';
 import '../models/certification.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
@@ -89,7 +91,13 @@ class _ReportPageState extends State<ReportPage> {
     return _ReportLoad(
         report: report,
         taskTitleById: taskTitleById,
-        conceptByTask: conceptByTask);
+        conceptByTask: conceptByTask,
+        wrongCount: WrongAnswerIndex.build(
+          certId: widget.cert.code,
+          history: history,
+          taskByQuestionId: taskByQuestionId,
+        ).weakEntries().length,
+        weakExamOpen: certWeightedExamUnlocked(widget.cert.code, history));
   }
 
   @override
@@ -137,7 +145,8 @@ class _ReportPageState extends State<ReportPage> {
     final c = context.c;
     final t = Theme.of(context).textTheme;
     final r = d.report;
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
         child: SingleChildScrollView(
@@ -169,14 +178,75 @@ class _ReportPageState extends State<ReportPage> {
                 )
               else ...[
                 _summary(c, t, r),
+                _prescriptions(c, d),
                 const SizedBox(height: Gap.lg),
-                for (final s in r.tasks) _row(c, t, d, s),
+                ..._groups(c, t, d),
               ],
             ],
           ),
         ),
       ),
     );
+  }
+
+  /// 다음 행동. 열린 것만 보인다 — 잠긴 이유는 자격증 상세의 도구 목록이 말한다.
+  Widget _prescriptions(AppColors c, _ReportLoad d) {
+    final code = widget.cert.code;
+    Widget link(String label, String route) => TouchTarget(
+          child: FocusTap(
+            radius: Radii.sm,
+            onTap: () => context.push(route),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Gap.xs),
+              child: Text(label,
+                  style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      fontVariations: Wght.w700,
+                      color: c.accent)),
+            ),
+          ),
+        );
+    final links = [
+      if (d.weakExamOpen) link('약점 집중 모의고사 →', '/cert/$code/exam/weak'),
+      if (d.wrongCount > 0)
+        link('오답노트 ${d.wrongCount}문항 →', '/cert/$code/review'),
+    ];
+    if (links.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: Gap.sm),
+      child: Wrap(spacing: Gap.lg, children: links),
+    );
+  }
+
+  List<Widget> _groups(AppColors c, TextTheme t, _ReportLoad d) {
+    final g = groupTaskScores(d.report.tasks);
+    List<Widget> section(String title, List<TaskScore> list) => [
+          if (list.isNotEmpty) ...[
+            Text('$title ${list.length}개', style: t.titleMedium),
+            const SizedBox(height: Gap.sm),
+            for (final s in list) _row(c, t, d, s),
+            const SizedBox(height: Gap.lg),
+          ],
+        ];
+    return [
+      ...section('약점', g.weak),
+      ...section('잠정', g.provisional),
+      ...section('양호', g.ok),
+      // 미응시는 대개 가장 많아 펼쳐 두면 약점을 밀어낸다(AG-10).
+      if (g.unattempted.isNotEmpty)
+        Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: EdgeInsets.zero,
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            title: Text('미응시 Task ${g.unattempted.length}개',
+                style: t.titleMedium),
+            children: [for (final s in g.unattempted) _row(c, t, d, s)],
+          ),
+        ),
+    ];
   }
 
   Widget _summary(AppColors c, TextTheme t, TaskScoreReport r) {
@@ -253,7 +323,7 @@ class _ReportPageState extends State<ReportPage> {
                               '${isProvisional ? ' · 표본 적음 · 잠정' : ''}',
                       style: t.labelSmall),
                 ),
-                if (isWeak)
+                // 약점이 아니어도 문서로 돌아갈 수 있어야 한다(AG-10).
                   // A6-6: 패딩이 없어 탭 영역이 텍스트 크기(21.7dp)였다.
                   // 도색은 그대로 두고 탭 영역만 48dp로 넓힌다.
                   TouchTarget(
@@ -358,7 +428,11 @@ class _ReportLoad {
     required this.report,
     required this.taskTitleById,
     required this.conceptByTask,
+    required this.wrongCount,
+    required this.weakExamOpen,
   });
+  final int wrongCount;
+  final bool weakExamOpen;
   final TaskScoreReport report;
   final Map<String, String> taskTitleById;
   final Map<String, List<MissedConcept>> conceptByTask;
