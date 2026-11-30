@@ -257,7 +257,8 @@ class _ReportPageState extends State<ReportPage> {
                   // A6-6: 패딩이 없어 탭 영역이 텍스트 크기(21.7dp)였다.
                   // 도색은 그대로 두고 탭 영역만 48dp로 넓힌다.
                   TouchTarget(
-                    child: InkWell(
+                    child: FocusTap(
+                      radius: Radii.sm,
                       onTap: () => context
                           .push('/cert/${widget.cert.code}/study/${s.taskId}'),
                       child: Text('학습문서 →',
