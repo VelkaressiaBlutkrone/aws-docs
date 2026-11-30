@@ -196,7 +196,8 @@ class _ExamPageState extends State<ExamPage> {
             );
           }
           final examId = _examId;
-          return Center(
+          return Align(
+            alignment: Alignment.topCenter,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: Layout.exam),
               child: ExamView(

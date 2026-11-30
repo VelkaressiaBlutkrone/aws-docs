@@ -159,7 +159,8 @@ class _ReviewListPageState extends State<ReviewListPage> {
   }
 
   Widget _runner(_ReviewLoad d, _ReviewRun run) {
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Layout.exam),
         child: QuizView(
@@ -187,7 +188,8 @@ class _ReviewListPageState extends State<ReviewListPage> {
       for (final taskId in d.taskOrder)
         if (d.index.weakEntries(taskId).isNotEmpty) taskId,
     ];
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
         child: SingleChildScrollView(

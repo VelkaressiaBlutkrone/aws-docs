@@ -89,11 +89,51 @@ class _PlanAgendaState extends State<PlanAgenda> {
     return e?.title ?? '(삭제된 항목)';
   }
 
+  void _redistribute(BuildContext context) {
+    final messenger = ScaffoldMessenger.of(context);
+    final done = _done();
+    final doneIds = {
+      for (final e in done.entries)
+        if (e.value) e.key
+    };
+    final r = redistribute(widget.plan, widget.today, doneIds);
+    widget.onChanged(widget.plan.withItems(r.items));
+    if (r.warnings.isNotEmpty) {
+      messenger.showSnackBar(
+          SnackBar(content: Text(r.warnings.first)));
+    }
+  }
+
+  /// 좁은 화면에서 버튼 셋을 접는다 — 펼치면 진행 문구가 「진…」으로 잘린다(AG-09a).
+  Widget _moreMenu(BuildContext context, AppColors c) => TouchTarget(
+        child: PopupMenuButton<VoidCallback>(
+          tooltip: '일정 더보기',
+          position: PopupMenuPosition.under,
+          color: c.surface,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Radii.md),
+            side: BorderSide(color: c.border),
+          ),
+          icon: Icon(Icons.more_horiz, size: 20, color: c.textMuted),
+          onSelected: (run) => run(),
+          itemBuilder: (_) => [
+            PopupMenuItem(
+                value: () => _redistribute(context), child: const Text('재분배')),
+            PopupMenuItem(value: widget.onEdit, child: const Text('다시 만들기')),
+            if (widget.onDelete != null)
+              PopupMenuItem(
+                  value: widget.onDelete, child: const Text('일정 삭제')),
+          ],
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final t = Theme.of(context).textTheme;
     final done = _done();
+    final compact = MediaQuery.sizeOf(context).width < 480;
     final s = planSummary(widget.plan, done, widget.today);
 
     final byDate = <String, List<PlanItem>>{};
@@ -120,12 +160,11 @@ class _PlanAgendaState extends State<PlanAgenda> {
                 style: t.titleLarge?.copyWith(
                     color: c.accent, fontFamily: AppTheme.monoFamily)),
             const SizedBox(width: Gap.md),
-            Flexible(
+            Expanded(
               child: Text('진행 ${s.done}/${s.total} (${s.percent}%)',
                   overflow: TextOverflow.ellipsis,
                   style: t.bodyMedium?.copyWith(color: c.textMuted)),
             ),
-            const Spacer(),
             // A6-5: 도색(compact 40dp)은 그대로 두고 탭 영역만 48dp로 넓힌다.
             TouchTarget(
               child: IconButton(
@@ -140,6 +179,7 @@ class _PlanAgendaState extends State<PlanAgenda> {
                 onPressed: () => setState(() => _month = !_month),
               ),
             ),
+            if (compact) _moreMenu(context, c) else ...[
             TouchTarget(
                 child: TextButton(
               style: TextButton.styleFrom(
@@ -147,20 +187,7 @@ class _PlanAgendaState extends State<PlanAgenda> {
                 padding: const EdgeInsets.symmetric(horizontal: Gap.sm),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              onPressed: () {
-                final messenger = ScaffoldMessenger.of(context);
-                final done = _done();
-                final doneIds = {
-                  for (final e in done.entries)
-                    if (e.value) e.key
-                };
-                final r = redistribute(widget.plan, widget.today, doneIds);
-                widget.onChanged(widget.plan.withItems(r.items));
-                if (r.warnings.isNotEmpty) {
-                  messenger.showSnackBar(
-                      SnackBar(content: Text(r.warnings.first)));
-                }
-              },
+              onPressed: () => _redistribute(context),
               child: const Text('재분배'),
             )),
             TouchTarget(
@@ -183,6 +210,7 @@ class _PlanAgendaState extends State<PlanAgenda> {
                   onPressed: widget.onDelete,
                 ),
               ),
+            ],
           ],
         ),
         const SizedBox(height: Gap.sm),
