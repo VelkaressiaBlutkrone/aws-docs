@@ -35,7 +35,7 @@ class PlanListView extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
+        constraints: const BoxConstraints(maxWidth: Layout.exam),
         child: ListView(
           padding: EdgeInsets.all(Gap.xl)
               .copyWith(bottom: scrollBottomInset(context)),

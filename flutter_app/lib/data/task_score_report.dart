@@ -31,6 +31,32 @@ class TaskScore {
       attempted > 0 && attempted < kProvisionalMinAttempts;
 }
 
+/// 리포트 표시 순서. 급한 것부터 — 약점은 정답률이 낮은 순이고 나머지는 원래 순서다.
+({
+  List<TaskScore> weak,
+  List<TaskScore> provisional,
+  List<TaskScore> ok,
+  List<TaskScore> unattempted,
+}) groupTaskScores(List<TaskScore> tasks) {
+  final attempted = tasks.where((s) => s.status != TaskStatus.unattempted);
+  final sure = attempted.where((s) => !s.isProvisional);
+  final weak = [
+    for (final (i, s) in sure.indexed)
+      if (s.status == TaskStatus.weak) (i, s),
+  ]..sort((a, b) {
+      final byRate = a.$2.rate!.compareTo(b.$2.rate!);
+      return byRate != 0 ? byRate : a.$1 - b.$1; // 같은 값은 원래 순서
+    });
+  return (
+    weak: [for (final (_, s) in weak) s],
+    provisional: [...attempted.where((s) => s.isProvisional)],
+    ok: [...sure.where((s) => s.status == TaskStatus.ok)],
+    unattempted: [
+      ...tasks.where((s) => s.status == TaskStatus.unattempted),
+    ],
+  );
+}
+
 /// 응시 이력에서 Task별 정답률을 파생하는 순수 리포트. review 모드 제외.
 /// 자산 로드는 호출측 책임([taskByQuestionId]·[taskOrder]는 현재 뱅크에서 구성).
 class TaskScoreReport {

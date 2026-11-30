@@ -140,7 +140,7 @@ class _CertDetailPageState extends State<CertDetailPage> {
               child: SingleChildScrollView(
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 900),
+                    constraints: const BoxConstraints(maxWidth: Layout.measure),
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
                         Gap.xl,
