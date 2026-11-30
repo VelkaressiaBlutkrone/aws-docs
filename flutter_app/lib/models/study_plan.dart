@@ -86,6 +86,22 @@ class StudyPlan {
   final List<String> taskIds; // manual docs/practice 전용: 선택 Task
   final List<PlanItem> items;
 
+  /// 항목만 바꾼 사본. 나머지 필드를 손으로 옮기다 id 를 빠뜨린 적이 있어
+  /// (2026-11-30 재분배) 여기 한 곳에서 만든다.
+  StudyPlan withItems(List<PlanItem> items) => StudyPlan(
+        id: id,
+        label: label,
+        certCode: certCode,
+        startIso: startIso,
+        endIso: endIso,
+        mode: mode,
+        createdIso: createdIso,
+        source: source,
+        planType: planType,
+        taskIds: taskIds,
+        items: items,
+      );
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'label': label,
