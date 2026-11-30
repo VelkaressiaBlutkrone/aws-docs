@@ -18,10 +18,17 @@ class AudioHubPage extends StatelessWidget {
     final codes = certsWithApprovedAudio();
     return Scaffold(
       backgroundColor: c.bg,
+      extendBodyBehindAppBar: true, // 글래스 헤더
       appBar: const AppHeader.document(title: '오디오 강의'),
-      body: ListView(
-        padding: EdgeInsets.all(Gap.lg)
-            .copyWith(bottom: scrollBottomInset(context, gap: Gap.lg)),
+      body: Builder(
+        builder: (context) => Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: Layout.exam),
+            child: ListView(
+        padding: EdgeInsets.all(Gap.lg).copyWith(
+            top: headerScrollInset(context),
+            bottom: scrollBottomInset(context, gap: Gap.lg)),
         children: [
           for (final code in codes)
             AudioCertCard(
@@ -31,6 +38,9 @@ class AudioHubPage extends StatelessWidget {
               onTap: () => context.push('/cert/$code/audio'),
             ),
         ],
+            ),
+          ),
+        ),
       ),
     );
   }

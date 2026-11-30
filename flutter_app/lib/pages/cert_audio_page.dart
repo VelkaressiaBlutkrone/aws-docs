@@ -44,6 +44,7 @@ class _CertAudioPageState extends State<CertAudioPage> {
     final tracks = approvedAudioEntries(widget.cert.code);
     return Scaffold(
       backgroundColor: c.bg,
+      extendBodyBehindAppBar: true, // 글래스 헤더
       appBar: AppHeader.document(
         backLabel: widget.cert.code,
         title: '오디오 강의',
@@ -55,8 +56,14 @@ class _CertAudioPageState extends State<CertAudioPage> {
                   style: TextStyle(color: c.textMuted)))
           : ListenableBuilder(
               listenable: pl,
-              builder: (context, _) => ListView.builder(
-                padding: const EdgeInsets.symmetric(vertical: Gap.sm),
+              builder: (context, _) => Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: Layout.measure),
+                  child: ListView.builder(
+                padding: EdgeInsets.only(
+                    top: headerScrollInset(context, gap: Gap.sm),
+                    bottom: Gap.sm),
                 itemCount: tracks.length,
                 itemBuilder: (context, i) => _TrackRow(
                   index: i,
@@ -65,6 +72,8 @@ class _CertAudioPageState extends State<CertAudioPage> {
                   onPlay: () => pl.select(i),
                   onOpenDoc: () => context.push(
                       '/cert/${widget.cert.code}/study/${tracks[i].taskId}'),
+                ),
+                  ),
                 ),
               ),
             ),

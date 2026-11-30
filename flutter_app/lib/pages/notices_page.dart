@@ -54,6 +54,7 @@ class _NoticesPageState extends State<NoticesPage> {
     final c = context.c;
     return Scaffold(
       backgroundColor: c.bg,
+      extendBodyBehindAppBar: true, // 글래스 헤더
       appBar: const AppHeader.document(title: '공지'),
       body: FutureBuilder<List<Notice>>(
         future: _future,
@@ -71,13 +72,20 @@ class _NoticesPageState extends State<NoticesPage> {
               ),
             );
           }
-          return ListView(
-            padding: const EdgeInsets.all(Gap.lg)
-                .copyWith(bottom: scrollBottomInset(context, gap: Gap.lg)),
-            children: [
-              for (var i = 0; i < list.length; i++)
-                NoticeCard(notice: list[i], isNew: i < _unreadAtOpen),
-            ],
+          return Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: Layout.exam),
+              child: ListView(
+                padding: const EdgeInsets.all(Gap.lg).copyWith(
+                    top: headerScrollInset(context),
+                    bottom: scrollBottomInset(context, gap: Gap.lg)),
+                children: [
+                  for (var i = 0; i < list.length; i++)
+                    NoticeCard(notice: list[i], isNew: i < _unreadAtOpen),
+                ],
+              ),
+            ),
           );
         },
       ),

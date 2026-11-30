@@ -474,7 +474,7 @@ class _CertExamPageState extends State<CertExamPage> {
     return _scrollCenter(
       context,
       ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
+        constraints: const BoxConstraints(maxWidth: Layout.form),
         child: Padding(
           padding: const EdgeInsets.all(Gap.xl),
           child: Column(

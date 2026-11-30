@@ -165,11 +165,25 @@ class _FeedbackPageState extends State<FeedbackPage> {
     final c = context.c;
     return Scaffold(
       backgroundColor: c.bg,
+      extendBodyBehindAppBar: true, // 글래스 헤더
       appBar: const AppHeader.document(title: '의견 보내기'),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(Gap.lg)
-            .copyWith(bottom: scrollBottomInset(context, gap: Gap.lg)),
-        child: _body0(context),
+      body: Builder(
+        builder: (context) => Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            key: const Key('page-body'),
+            constraints: const BoxConstraints(maxWidth: Layout.exam),
+            child: SizedBox(
+              width: double.infinity,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(Gap.lg).copyWith(
+                    top: headerScrollInset(context),
+                    bottom: scrollBottomInset(context, gap: Gap.lg)),
+                child: _body0(context),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
