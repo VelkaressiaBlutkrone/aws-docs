@@ -388,6 +388,7 @@ TextTheme _textTheme(AppColors c) {
 
 abstract final class AppTheme {
   static const String monoFamily = _mono;
+  static const String sansFamily = _sans;
   static ThemeData get light => _build(AppColors.light, Brightness.light);
   static ThemeData get dark => _build(AppColors.dark, Brightness.dark);
 }
