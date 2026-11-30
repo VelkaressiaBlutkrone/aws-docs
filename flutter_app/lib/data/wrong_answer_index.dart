@@ -24,6 +24,33 @@ class WrongEntry {
   final WrongStatus status;
 }
 
+/// 복습 한 회차의 결과. 기록을 저장한 **뒤의** 인덱스로 센다.
+class ReviewOutcome {
+  const ReviewOutcome(
+      {required this.graduated, required this.oneMore, required this.remaining});
+
+  /// 이번에 푼 문항 중 졸업한 것.
+  final int graduated;
+
+  /// 이번에 푼 문항 중 다음 회차에 한 번 더 맞히면 졸업하는 것.
+  final int oneMore;
+
+  /// 오답노트에 남은 문항(이번에 풀지 않은 것 포함).
+  final int remaining;
+
+  factory ReviewOutcome.of(WrongAnswerIndex index, Set<String> played) {
+    final mine = index.entries.where((e) => played.contains(e.questionId));
+    return ReviewOutcome(
+      graduated: mine.where((e) => e.status == WrongStatus.mastered).length,
+      oneMore: mine
+          .where((e) =>
+              e.status == WrongStatus.weak && e.consecutiveCorrect == 1)
+          .length,
+      remaining: index.weakEntries().length,
+    );
+  }
+}
+
 /// 응시 이력에서 "한 번이라도 틀린" 문항의 약점/졸업 상태를 파생하는 순수 인덱스.
 /// 자산 로드는 호출측 책임 — [taskByQuestionId]는 현재 뱅크의 (문항ID→TaskID) 맵.
 /// 이 맵에 없는 문항 = 개정으로 사라짐 → 결과에서 제외.
