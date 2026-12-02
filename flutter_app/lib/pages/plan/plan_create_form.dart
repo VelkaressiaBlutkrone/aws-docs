@@ -6,6 +6,7 @@ import '../../data/plan_scheduler.dart';
 import '../../models/certification.dart';
 import '../../models/study_plan.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/app_header.dart' show scrollBottomInset;
 import '../../widgets/focus_ring.dart';
 import '../../widgets/text.dart';
 
@@ -16,6 +17,13 @@ const _typeLabels = {
   PlanItemType.weakExam: '약점 보강',
   PlanItemType.finalReview: '최종 점검',
 };
+
+/// 미리보기의 유형별 개수 — 있는 유형만 「문서 학습 24 · 연습 문제 24」로.
+String planTypeCounts(List<PlanItem> items) => [
+      for (final e in _typeLabels.entries)
+        if (items.where((i) => i.type == e.key).length case final n && > 0)
+          '${e.value} $n',
+    ].join(' · ');
 
 /// 일정 생성 폼 — 추천 자동(기간→buildPlan) 또는 직접 만들기(유형+Task 범위).
 class PlanCreateForm extends StatefulWidget {
@@ -118,7 +126,8 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Layout.form),
         child: ListView(
-          padding: const EdgeInsets.all(Gap.xl),
+          padding: const EdgeInsets.all(Gap.xl)
+              .copyWith(bottom: scrollBottomInset(context)),
           children: [
             Text(widget.rebuilding ? '학습 일정 다시 만들기' : '학습 일정 만들기',
                 style: t.headlineSmall),
@@ -159,7 +168,7 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
       const SizedBox(height: Gap.sm),
       _dateRow(c, endLabel, _end, () => _pick(false)),
       const SizedBox(height: Gap.lg),
-      _previewBox(c, t, '총 ${r.items.length}개 항목', r.warnings),
+      _previewBox(c, t, r.items, r.warnings),
       const SizedBox(height: Gap.lg),
       PrimaryButton(label: '일정 저장', onTap: r.items.isEmpty ? null : _saveAuto),
     ];
@@ -208,14 +217,14 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
           ),
         const SizedBox(height: Gap.lg),
       ],
-      _previewBox(c, t, '총 ${items.length}개 항목', const []),
+      _previewBox(c, t, items, const []),
       const SizedBox(height: Gap.lg),
       PrimaryButton(label: '일정 저장', onTap: items.isEmpty ? null : _saveManual),
     ];
   }
 
   Widget _previewBox(
-          AppColors c, TextTheme t, String summary, List<String> warnings) =>
+          AppColors c, TextTheme t, List<PlanItem> items, List<String> warnings) =>
       Container(
         padding: const EdgeInsets.all(Gap.lg),
         decoration: BoxDecoration(
@@ -226,7 +235,12 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('미리보기 · $summary', style: t.titleMedium),
+            Text('미리보기 · 총 ${items.length}개 항목', style: t.titleMedium),
+            if (items.isNotEmpty) ...[
+              const SizedBox(height: Gap.xs),
+              Text(planTypeCounts(items),
+                  style: t.bodySmall?.copyWith(color: c.textMuted)),
+            ],
             for (final w in warnings) ...[
               const SizedBox(height: Gap.xs),
               Text('⚠ $w', style: t.bodySmall?.copyWith(color: c.warningText)),

@@ -196,7 +196,7 @@ class _HomePageState extends State<HomePage> {
                   TextSpan(children: [
                     if (hasToday)
                       TextSpan(
-                          text: '오늘 학습할 항목 $today개',
+                          text: dueBannerToday(today),
                           style: TextStyle(
                               fontWeight: FontWeight.w700,
                               fontVariations: Wght.w700,
@@ -207,7 +207,7 @@ class _HomePageState extends State<HomePage> {
                           style: TextStyle(color: c.textMuted)),
                     if (hasOverdue)
                       TextSpan(
-                          text: '지난 일정 $overdue개',
+                          text: dueBannerOverdue(overdue),
                           style: TextStyle(
                               fontWeight: FontWeight.w700,
                               fontVariations: Wght.w700,
@@ -376,3 +376,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
+/// 할 일 배너 문구 — 모바일에서 한 줄에 들어가게 짧게 쓴다.
+String dueBannerToday(int n) => '오늘 $n개';
+String dueBannerOverdue(int n) => '밀림 $n개';

@@ -215,7 +215,7 @@ void main() {
 
       // 전제 — 두 패널이 실제로 그려졌는지 먼저 확인한다(안 그려지면 거짓 통과).
       expect(find.textContaining('이어서 풀기'), findsOneWidget);
-      expect(find.textContaining('오늘 학습할 항목'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'오늘 \d+개')), findsOneWidget);
       expectClean(tester, '홈(배너+카드)');
     });
 

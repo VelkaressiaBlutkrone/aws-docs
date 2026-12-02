@@ -22,7 +22,7 @@ class LectureTransportBar extends StatelessWidget {
         PlaybackState.error => '오디오를 재생하지 못했습니다.',
         PlaybackState.playing => '재생 중입니다.',
         PlaybackState.paused => '일시정지했습니다.',
-        PlaybackState.ended => '재생을 마쳤습니다. 다음 강의를 들어 보세요.',
+        PlaybackState.ended => '재생을 마쳤습니다. 다음 강의로 이어서 들을 수 있습니다.',
         PlaybackState.idle => null,
       };
 
@@ -62,14 +62,14 @@ class LectureTransportBar extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       _StepButton(
-                        icon: Icons.skip_previous,
+                        icon: Icons.first_page,
                         semantic: '처음 강의',
                         enabled: playlist.hasPrev,
                         onTap: playlist.first,
                       ),
                       const SizedBox(width: Gap.sm),
                       _StepButton(
-                        icon: Icons.fast_rewind,
+                        icon: Icons.skip_previous,
                         semantic: '이전 강의',
                         enabled: playlist.hasPrev,
                         onTap: playlist.prev,
@@ -79,14 +79,14 @@ class LectureTransportBar extends StatelessWidget {
                           isPlaying: isPlaying, onTap: playlist.playPause),
                       const SizedBox(width: Gap.md),
                       _StepButton(
-                        icon: Icons.fast_forward,
+                        icon: Icons.skip_next,
                         semantic: '다음 강의',
                         enabled: playlist.hasNext,
                         onTap: playlist.next,
                       ),
                       const SizedBox(width: Gap.sm),
                       _StepButton(
-                        icon: Icons.skip_next,
+                        icon: Icons.last_page,
                         semantic: '마지막 강의',
                         enabled: playlist.hasNext,
                         onTap: playlist.last,
@@ -103,7 +103,7 @@ class LectureTransportBar extends StatelessWidget {
                           children: [
                             Text(
                               playlist.currentTitle ?? '오디오 강의',
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
