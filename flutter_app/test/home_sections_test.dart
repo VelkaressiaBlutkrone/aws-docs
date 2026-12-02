@@ -131,8 +131,8 @@ void main() {
   testWidgets('플랜 없으면 오늘-할-일 배너 미표시', (tester) async {
     await tester.pumpWidget(_home());
     await tester.pump();
-    expect(find.textContaining('오늘 학습할 항목'), findsNothing);
-    expect(find.textContaining('지난 일정'), findsNothing);
+    expect(find.textContaining(RegExp(r'오늘 \d+개')), findsNothing);
+    expect(find.textContaining(RegExp(r'밀림 \d+개')), findsNothing);
   });
 
   testWidgets('통합 모의고사 카드: 게이트 열린 cert는 검증 문항 수, 미달 cert는 준비 중 라벨',

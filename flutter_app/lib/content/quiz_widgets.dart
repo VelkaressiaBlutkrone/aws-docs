@@ -284,7 +284,10 @@ class _ResultsViewState extends State<ResultsView> {
         Text('결과', style: t.headlineSmall),
         const SizedBox(height: Gap.sm),
         Text('$correct / ${qs.length}  ·  $pct%',
-            style: t.displayMedium?.copyWith(color: c.accent)),
+            // 합불·성취를 색으로 말하지 않는다(Decisions 2026-11-22).
+            style: t.displayMedium?.copyWith(
+                color: c.text,
+                fontFeatures: const [FontFeature.tabularFigures()])),
         if (widget.subtitle != null) ...[
           const SizedBox(height: Gap.xs),
           Text(widget.subtitle!, style: t.bodyMedium),
@@ -446,6 +449,7 @@ class _ResultCardState extends State<ResultCard> {
     final isCorrect = pickedIndex == q.correct;
     final collapsible = isCorrect && widget.collapseWhenCorrect;
     final open = !collapsible || _expanded;
+    final showCue = !isCorrect && q.skill.isNotEmpty;
 
     final header = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -513,21 +517,30 @@ class _ResultCardState extends State<ResultCard> {
           ],
           // 처방(C-경량): 오답이고 개념 태그가 있으면 개념 라벨 + 학습문서 링크.
           // 정답 문항·무태그 문항은 표시하지 않는다.
-          if (!isCorrect && q.skill.isNotEmpty) ...[
-            const SizedBox(height: Gap.md),
-            _ConceptCue(
-              skill: q.skill,
-              onOpenStudy: onOpenStudy == null
-                  ? null
-                  : () => onOpenStudy(q.examGuideTaskId, q.section),
-            ),
-          ],
           // D2 — 문항 오류 신고. **정답 문항도** 신고할 수 있다(정답이 틀렸을
           // 수도 있다). 카드가 접혀 있으면 함께 숨는다 — 펼쳐서 읽은 뒤 신고하는
           // 순서가 자연스럽다.
-          if (onReport != null) ...[
+          // 처방과 한 줄에 둔다 — 줄을 따로 쓰면 65문항에서 빈 띠가 쌓인다.
+          if (showCue || onReport != null) ...[
             const SizedBox(height: Gap.sm),
-            _ReportLink(onTap: () => onReport(q, pickedIndex)),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: showCue
+                      ? _ConceptCue(
+                          skill: q.skill,
+                          onOpenStudy: onOpenStudy == null
+                              ? null
+                              : () =>
+                                  onOpenStudy(q.examGuideTaskId, q.section),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                if (onReport != null)
+                  _ReportLink(onTap: () => onReport(q, pickedIndex)),
+              ],
+            ),
           ],
           ],
         ],
