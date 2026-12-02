@@ -8,6 +8,7 @@ import '../../models/study_plan.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_header.dart';
 import '../../widgets/focus_ring.dart';
+import '../../widgets/state_views.dart';
 import '../../widgets/text.dart';
 
 /// 자격증의 학습 일정 목록 — 카드 탭으로 어젠다 진입, 하단 "일정 추가".
@@ -32,7 +33,6 @@ class PlanListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final t = Theme.of(context).textTheme;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Layout.exam),
@@ -41,10 +41,13 @@ class PlanListView extends StatelessWidget {
               .copyWith(bottom: scrollBottomInset(context)),
           children: [
             if (plans.isEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: Gap.lg),
-                child: Text('아직 일정이 없습니다. 아래에서 첫 일정을 만들어 보세요.',
-                    style: t.bodyMedium?.copyWith(color: c.textMuted)),
+              // 만들기는 아래 버튼 하나다 — 같은 CTA 를 두 번 두지 않는다.
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: Gap.xl2),
+                child: EmptyView(
+                  title: '아직 일정이 없습니다',
+                  description: '시험일이나 기간을 정하면 문서·연습·모의고사를 날짜별로 나눕니다.',
+                ),
               ),
             for (final plan in plans) _card(context, plan),
             const SizedBox(height: Gap.sm),

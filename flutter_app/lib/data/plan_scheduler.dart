@@ -126,7 +126,7 @@ PlanBuildResult buildPlan({
 
   if (items.length > windowDays) {
     final perDay = (items.length / windowDays).ceil();
-    warnings.add('하루 평균 약 $perDay개 — 일정이 빡빡합니다. 기간을 늘리거나 항목을 줄이세요.');
+    warnings.add('하루 평균 약 $perDay개 — 일정이 빡빡합니다. 기간을 늘리거나 항목을 줄이면 여유가 생깁니다.');
   }
   return PlanBuildResult(items: items, warnings: warnings);
 }

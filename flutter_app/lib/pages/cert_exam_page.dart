@@ -9,6 +9,7 @@ import '../content/prescription_hub.dart';
 import '../content/study_deep_link.dart';
 import '../content/quiz_widgets.dart';
 import '../content/reset_dialog.dart';
+import '../data/cert_lookup.dart';
 import '../data/content_index.dart';
 import '../data/exam_session_store.dart';
 import '../data/history_store.dart';
@@ -502,12 +503,24 @@ class _CertExamPageState extends State<CertExamPage> {
                 '출제 방식',
                 widget.weighted
                     ? '약점 Task 가중(자주 틀린 Task 우선)'
-                    : _weightLabel(d.weights),
+                    : _weightLabel(d),
               ),
+              if (widget.weighted)
+                if (topWeakTaskIds(d.taskWeights, floor: kWeightFloor)
+                    case final weak when weak.isNotEmpty)
+                  _infoRow(
+                    c,
+                    t,
+                    '약점 Task',
+                    [
+                      for (final id in weak)
+                        entryByTask(widget.cert.code, id)?.title ?? id,
+                    ].join('\n'),
+                  ),
               const SizedBox(height: Gap.xl),
               if (restorable != null) ...[
                 SizedBox(
-                  width: 220,
+                  width: _ctaWidth(context),
                   child: PrimaryButton(
                     label: '이어서 풀기',
                     onTap: () => _resume(restorable),
@@ -535,7 +548,7 @@ class _CertExamPageState extends State<CertExamPage> {
                 )),
               ] else
                 SizedBox(
-                  width: 220,
+                  width: _ctaWidth(context),
                   child: PrimaryButton(
                     label: '시작',
                     onTap: () => _startFresh(d),
@@ -566,10 +579,29 @@ class _CertExamPageState extends State<CertExamPage> {
         ),
       );
 
-  String _weightLabel(Map<int, int> w) {
-    final keys = w.keys.toList()..sort();
-    return '${keys.map((k) => 'D$k ${w[k]}').join(' · ')}%';
+  /// 도메인 이름과 비중. 가이드를 못 읽어 이름이 없으면 번호로 적는다.
+  String _weightLabel(_MockLoad d) {
+    final keys = d.weights.keys.toList()..sort();
+    return [
+      for (final k in keys)
+        '${d.domainNames[k] ?? '도메인 $k'} ${d.weights[k]}%',
+    ].join('\n');
   }
+
+  /// 시작 화면의 주 버튼 폭 — 좁은 화면은 전폭.
+  double _ctaWidth(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 600 ? double.infinity : 220;
+}
+
+/// 약점 모의고사에서 더 많이 나올 Task — 기본 가중보다 높은 것만 높은 순으로.
+/// 미응시·만점 Task 는 기본 가중이라 들지 않는다.
+List<String> topWeakTaskIds(Map<String, int> weights,
+    {required int floor, int max = 3}) {
+  final ids = [
+    for (final e in weights.entries)
+      if (e.value > floor) e.key,
+  ]..sort((a, b) => weights[b]!.compareTo(weights[a]!));
+  return ids.take(max).toList();
 }
 
 /// 복원 가능한 진행 세션(스냅샷 체제) — 스냅샷과 그 세대의 진행은 항상 함께 존재한다.

@@ -110,7 +110,7 @@ class _CertDetailPageState extends State<CertDetailPage> {
       extendBodyBehindAppBar: true, // 글래스 헤더 — 인벤토리 §5
       appBar: AppHeader.document(
         titleLeading: CodePill(cert.code),
-        title: cert.title,
+        title: certHeaderTitle(cert.title, MediaQuery.sizeOf(context).width),
       ),
       body: SelectionArea(
         child: FutureBuilder<_Loaded>(
@@ -193,3 +193,7 @@ class _CertDetailPageState extends State<CertDetailPage> {
     );
   }
 }
+
+/// 헤더 제목 — 좁은 폭에서는 공통 접두사를 빼야 자격증 이름이 보인다.
+String certHeaderTitle(String title, double width) =>
+    width < 600 ? title.replaceFirst('AWS Certified ', '') : title;

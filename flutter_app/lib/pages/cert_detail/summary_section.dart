@@ -54,7 +54,7 @@ class SummaryBlock extends StatelessWidget {
           _MiniList(label: '활용 방법', items: ExamSummary.howToUse),
           const SizedBox(height: Gap.md),
           Text(
-            '비공식 학습 요약본 · 최신 세부 항목은 공식 안내서를 확인하세요.',
+            '비공식 학습 요약본 · 최신 세부 항목은 공식 안내서가 기준입니다.',
             style: TextStyle(fontSize: 12, color: c.textMuted),
           ),
         ],

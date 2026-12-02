@@ -13,6 +13,7 @@ import '../../data/plan_scheduler.dart';
 import '../../models/certification.dart';
 import '../../models/study_plan.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/app_header.dart' show scrollBottomInset;
 import '../../widgets/focus_ring.dart';
 import '../../widgets/touch_target.dart';
 import 'plan_summary.dart';
@@ -262,7 +263,8 @@ class _PlanAgendaState extends State<PlanAgenda> {
                       NestedScrollView.sliverOverlapAbsorberHandleFor(context),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.all(Gap.xl),
+                  padding: const EdgeInsets.all(Gap.xl)
+                      .copyWith(bottom: scrollBottomInset(context)),
                   sliver: _month
                       ? SliverToBoxAdapter(child: _monthView(c, t, done))
                       : SliverList(
@@ -279,7 +281,7 @@ class _PlanAgendaState extends State<PlanAgenda> {
                                   border: Border.all(color: c.border),
                                 ),
                                 child: Text(
-                                    '학습 기간이 종료됐습니다. "다시 만들기"로 새 일정을 만들거나 기간을 연장하세요.',
+                                    '학습 기간이 종료됐습니다. 「다시 만들기」로 새 일정을 만들 수 있습니다.',
                                     style: t.bodySmall
                                         ?.copyWith(color: c.textMuted)),
                               ),
@@ -393,10 +395,11 @@ class _PlanAgendaState extends State<PlanAgenda> {
         padding:
             const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
         decoration: BoxDecoration(
-          color: overdue ? c.wrongWeak : c.surface,
+          // 밀림은 주의색이다 — 빨강은 압박이라 쓰지 않는다(Decisions 2026-06-30).
+          color: overdue ? c.warningWeak : c.surface,
           borderRadius: BorderRadius.circular(Radii.md),
           border: Border.all(
-              color: overdue ? c.wrong.withValues(alpha: 0.35) : c.border),
+              color: overdue ? c.warning.withValues(alpha: 0.35) : c.border),
         ),
         child: Row(
           children: [
@@ -439,7 +442,7 @@ class _PlanAgendaState extends State<PlanAgenda> {
                             style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800, fontVariations: Wght.w800,
-                                color: c.wrong)),
+                                color: c.warningText)),
                     ],
                   ),
                 ),
