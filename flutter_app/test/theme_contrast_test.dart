@@ -52,6 +52,8 @@ List<(String, Color, Color)> _textPairs(AppColors c) => [
       ('warningText / surface', c.warningText, c.surface),
       ('warningText / surface2', c.warningText, c.surface2),
       ('warningText / warningWeak', c.warningText, c.warningWeak),
+      ('text / warningWeak', c.text, c.warningWeak),
+      ('textMuted / warningWeak', c.textMuted, c.warningWeak),
       ('onInk / ink', c.onInk, c.ink),
     ];
 
