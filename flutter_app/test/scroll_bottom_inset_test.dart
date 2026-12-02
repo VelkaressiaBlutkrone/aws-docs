@@ -2,9 +2,16 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:aws_docs/data/cert_lookup.dart';
+import 'package:aws_docs/data/local_kv.dart';
 import 'package:aws_docs/models/question.dart';
+import 'package:aws_docs/models/study_plan.dart';
 import 'package:aws_docs/pages/exam_page.dart';
+import 'package:aws_docs/pages/home/home_header.dart';
+import 'package:aws_docs/pages/plan/plan_agenda.dart';
+import 'package:aws_docs/pages/plan/plan_create_form.dart';
 import 'package:aws_docs/theme/app_theme.dart';
+import 'package:aws_docs/theme/theme_scope.dart';
 import 'package:aws_docs/widgets/app_header.dart';
 
 /// A6-2 — 스크롤 끝에서 마지막 요소가 시스템 바에 가리지 않게.
@@ -105,6 +112,67 @@ void main() {
     });
   });
 
+  // AG-23 — 일정 화면. 끝까지 내렸을 때 실제 위치를 잰다(3버튼 내비 48dp · 웹 0).
+  group('일정 화면 — 스크롤 끝의 마지막 요소', () {
+    for (final bottom in [48.0, 0.0]) {
+      testWidgets('어젠다 목록(인셋 $bottom)', (tester) async {
+        await tester.pumpWidget(_host(_agenda(), bottom: bottom));
+        await tester.pumpAndSettle();
+        final scroll = find.byKey(const Key('plan-agenda-scroll'));
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(scroll, const Offset(0, -600));
+          await tester.pumpAndSettle();
+        }
+        final last = tester.getBottomLeft(find.byType(Checkbox).last).dy;
+        expect(last, lessThanOrEqualTo(600 - bottom - Gap.xl));
+        // 대조군: 실제로 바닥까지 내려왔다.
+        expect(last, greaterThan(600 - bottom - 120));
+      });
+
+      testWidgets('어젠다 월 보기(인셋 $bottom)', (tester) async {
+        await tester.pumpWidget(_host(_agenda(), bottom: bottom));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('월 보기'));
+        await tester.pumpAndSettle();
+        _expectSliverBottom(tester, Gap.xl + bottom);
+      });
+
+      testWidgets('만들기 폼(인셋 $bottom)', (tester) async {
+        await tester.pumpWidget(_host(
+            PlanCreateForm(
+                cert: certByCode('CLF-C02')!,
+                today: '2026-06-10',
+                onSaved: (_) {}),
+            bottom: bottom));
+        final list = tester.widget<ListView>(find.byType(ListView));
+        expect(list.padding!.resolve(TextDirection.ltr).bottom, Gap.xl + bottom);
+      });
+
+      testWidgets('동기 시트(인셋 $bottom)', (tester) async {
+        tester.view.physicalSize = const Size(400, 800);
+        tester.view.devicePixelRatio = 1;
+        tester.view.padding = FakeViewPadding(bottom: bottom);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(ThemeScope(
+          isDark: false,
+          toggle: () {},
+          child: MaterialApp(
+            theme: AppTheme.light,
+            home: Scaffold(
+                appBar: HomeHeader(onNav: {'자격증': () {}}, onResetAll: () {})),
+          ),
+        ));
+        await tester.tap(find.byTooltip('메뉴'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('기기 간 동기').last);
+        await tester.pumpAndSettle();
+        expect(
+            tester.getBottomLeft(find.textContaining('동기를 켜면')).dy,
+            closeTo(800 - bottom - Gap.xl2, 0.5));
+      });
+    }
+  });
+
   group('적용 전수 — 스크롤 뷰를 가진 라우트', () {
     // 파일 -> 그 파일에서 기대하는 scrollBottomInset 호출 수.
     // ⚠️ 스크롤 뷰를 새로 만들면 이 표에 더한다. 빠뜨리면 그 라우트만 조용히
@@ -118,6 +186,8 @@ void main() {
       'lib/pages/report_page.dart': 1,
       'lib/pages/exam/exam_view.dart': 2,
       'lib/pages/plan/plan_list_view.dart': 1,
+      'lib/pages/plan/plan_agenda.dart': 1,
+      'lib/pages/plan/plan_create_form.dart': 1,
       'lib/pages/audio_hub_page.dart': 1,
       'lib/pages/cert_exam_page.dart': 1,
       'lib/pages/notices_page.dart': 1,
@@ -192,6 +262,38 @@ void _expectBottom(WidgetTester tester, double expected) {
       reason: '스크롤 뷰의 하단 패딩이 $expected 이어야 한다 — 실제: '
           '${views.map((v) => v.padding?.resolve(TextDirection.ltr).bottom).toList()}');
 }
+
+void _expectSliverBottom(WidgetTester tester, double expected) {
+  final pads = tester.widgetList<SliverPadding>(find.byType(SliverPadding));
+  expect(pads, isNotEmpty);
+  expect(pads.map((p) => p.padding.resolve(TextDirection.ltr).bottom),
+      contains(expected));
+}
+
+Widget _agenda() => PlanAgenda(
+      cert: certByCode('CLF-C02')!,
+      plan: StudyPlan(
+        id: 'p1',
+        label: '1주차',
+        certCode: 'CLF-C02',
+        startIso: '2026-06-10',
+        endIso: '2026-06-24',
+        mode: PlanMode.period,
+        createdIso: '2026-06-10',
+        items: [
+          for (var d = 10; d < 25; d++)
+            PlanItem(
+                id: 'i$d',
+                dateIso: '2026-06-$d',
+                type: PlanItemType.mockExam,
+                phase: PlanPhase.learn),
+        ],
+      ),
+      today: '2026-06-10',
+      onEdit: () {},
+      onChanged: (_) {},
+      backend: MemoryBackend(),
+    );
 
 final DateTime _started = DateTime(2026, 6, 6);
 

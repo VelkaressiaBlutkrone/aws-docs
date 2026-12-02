@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:go_router/go_router.dart';
 
+import '../content/question_text.dart';
 import '../content/quiz_widgets.dart';
 import '../data/cloud/feedback_service.dart';
 import '../data/content_index.dart';
@@ -241,7 +242,7 @@ class _QuizViewState extends State<QuizView> {
         children: [
           Text('문항 ${_index + 1} / ${_qs.length}', style: t.labelSmall),
           const SizedBox(height: Gap.sm),
-          Text(q.stem, style: t.titleLarge),
+          QuestionText(q.stem, style: t.titleLarge),
           const SizedBox(height: Gap.lg),
           for (var k = 0; k < q.options.length; k++)
             OptionTile(

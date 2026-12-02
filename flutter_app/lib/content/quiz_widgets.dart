@@ -7,6 +7,7 @@ import '../widgets/app_icon.dart';
 import '../widgets/focus_ring.dart';
 import '../widgets/touch_target.dart';
 import '../widgets/text.dart';
+import 'question_text.dart';
 
 /// 보기 카드 상태(연습: 공개 후 correct/wrong / 시험: 항상 idle).
 enum OptState { idle, correct, wrong }
@@ -53,7 +54,7 @@ class OptionTile extends StatelessWidget {
       // 인셋 링(DT4): 선택지는 키보드(Tab→Enter/Space)로도 답할 수 있어야 한다.
       child: InsetFocusRing(
         child: Semantics(
-          label: '$text$stateSuffix',
+          label: '${stripInlineCode(text)}$stateSuffix',
           selected: selected,
           inMutuallyExclusiveGroup: true,
           button: onTap != null,
@@ -73,7 +74,7 @@ class OptionTile extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(text,
+                    child: QuestionText(text,
                         style: TextStyle(
                             fontSize: 15, height: 1.5, color: c.text)),
                   ),
@@ -128,7 +129,8 @@ class ExplainBox extends StatelessWidget {
               style: TextStyle(
                   fontSize: 12, fontWeight: FontWeight.w800, fontVariations: Wght.w800, color: bar)),
           const SizedBox(height: Gap.xs),
-          Text(text, style: TextStyle(fontSize: 15, height: 1.6, color: c.text)),
+          QuestionText(text,
+              style: TextStyle(fontSize: 15, height: 1.6, color: c.text)),
         ],
       ),
     );
@@ -456,7 +458,7 @@ class _ResultCardState extends State<ResultCard> {
             size: 18, color: isCorrect ? c.correct : c.wrong),
         const SizedBox(width: Gap.sm),
         Expanded(
-            child: Text('${index + 1}. ${q.stem}',
+            child: QuestionText('${index + 1}. ${q.stem}',
                 style: t.bodyLarge
                     ?.copyWith(fontSize: 15, fontWeight: FontWeight.w700, fontVariations: Wght.w700))),
         if (flagged)
@@ -504,13 +506,13 @@ class _ResultCardState extends State<ResultCard> {
             _answerLine(context, '내 답', q.options[pickedIndex], c.wrong),
           _answerLine(context, '정답', q.options[q.correct], c.correct),
           const SizedBox(height: Gap.xs),
-          Text(q.explanation,
+          QuestionText(q.explanation,
               style: t.bodyMedium?.copyWith(color: c.text, height: 1.6)),
           if (pickedIndex != null &&
               !isCorrect &&
               q.wrongExplanations[pickedIndex] != null) ...[
             const SizedBox(height: Gap.xs),
-            Text(q.wrongExplanations[pickedIndex]!,
+            QuestionText(q.wrongExplanations[pickedIndex]!,
                 style: t.bodyMedium?.copyWith(color: c.wrong, height: 1.6)),
           ],
           // 처방(C-경량): 오답이고 개념 태그가 있으면 개념 라벨 + 학습문서 링크.
@@ -557,7 +559,7 @@ class _ResultCardState extends State<ResultCard> {
             style: TextStyle(
                 fontSize: 12, fontWeight: FontWeight.w800, fontVariations: Wght.w800, color: color)),
         TextSpan(
-            text: text,
+            children: inlineCodeSpans(text),
             style: TextStyle(fontSize: 14, color: c.text, height: 1.5)),
       ])),
     );

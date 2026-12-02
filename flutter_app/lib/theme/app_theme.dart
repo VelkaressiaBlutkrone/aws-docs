@@ -314,7 +314,8 @@ ThemeData _build(AppColors c, Brightness brightness) {
     scaffoldBackgroundColor: c.bg,
     canvasColor: c.bg,
     extensions: <ThemeExtension<dynamic>>[c],
-    textTheme: _textTheme(c).apply(fontFamily: _sans),
+    // 우리가 정의하지 않은 칸도 채운다 — 비우면 글꼴이 없어 웹에서 한글이 네모로 보인다.
+    textTheme: base.textTheme.merge(_textTheme(c)).apply(fontFamily: _sans),
     dividerTheme: DividerThemeData(color: c.border, thickness: 1, space: 1),
     splashFactory: InkRipple.splashFactory,
     visualDensity: VisualDensity.standard,
@@ -370,6 +371,11 @@ TextTheme _textTheme(AppColors c) {
         height: 1.6,
         fontWeight: FontWeight.w400, fontVariations: Wght.w400,
         color: c.textMuted),
+    bodySmall: TextStyle(
+        fontSize: 13,
+        height: 1.5,
+        fontWeight: FontWeight.w400, fontVariations: Wght.w400,
+        color: c.textMuted),
     labelLarge: TextStyle(
         fontSize: 14,
         height: 1.4,
@@ -388,6 +394,7 @@ TextTheme _textTheme(AppColors c) {
 
 abstract final class AppTheme {
   static const String monoFamily = _mono;
+  static const String sansFamily = _sans;
   static ThemeData get light => _build(AppColors.light, Brightness.light);
   static ThemeData get dark => _build(AppColors.dark, Brightness.dark);
 }

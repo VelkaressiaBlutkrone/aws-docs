@@ -366,8 +366,10 @@ class _SettingsButton extends StatelessWidget {
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(Radii.lg)),
       ),
-      builder: (_) => Padding(
-        padding: const EdgeInsets.fromLTRB(Gap.xl, Gap.xl, Gap.xl, Gap.xl2),
+      // 시트 바닥이 시스템 바에 깔리지 않게 인셋을 더한다(AG-23).
+      builder: (context) => Padding(
+        padding: EdgeInsets.fromLTRB(Gap.xl, Gap.xl, Gap.xl,
+            scrollBottomInset(context, gap: Gap.xl2)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

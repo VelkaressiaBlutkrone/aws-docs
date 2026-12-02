@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 
+import '../../content/question_text.dart';
 import '../../content/quiz_widgets.dart';
 import '../../data/cloud/feedback_service.dart';
 import '../../data/domain_score.dart';
@@ -411,7 +412,7 @@ class _ExamViewState extends State<ExamView> {
             ],
           ],
           const SizedBox(height: Gap.lg),
-          Text(q.stem, style: t.titleLarge),
+          QuestionText(q.stem, style: t.titleLarge),
           const SizedBox(height: Gap.lg),
           for (var k = 0; k < q.options.length; k++)
             OptionTile(
