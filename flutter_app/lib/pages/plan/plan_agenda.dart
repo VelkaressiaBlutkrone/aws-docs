@@ -13,6 +13,7 @@ import '../../data/plan_scheduler.dart';
 import '../../models/certification.dart';
 import '../../models/study_plan.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/app_header.dart' show scrollBottomInset;
 import '../../widgets/focus_ring.dart';
 import '../../widgets/touch_target.dart';
 import 'plan_summary.dart';
@@ -262,7 +263,8 @@ class _PlanAgendaState extends State<PlanAgenda> {
                       NestedScrollView.sliverOverlapAbsorberHandleFor(context),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.all(Gap.xl),
+                  padding: const EdgeInsets.all(Gap.xl)
+                      .copyWith(bottom: scrollBottomInset(context)),
                   sliver: _month
                       ? SliverToBoxAdapter(child: _monthView(c, t, done))
                       : SliverList(

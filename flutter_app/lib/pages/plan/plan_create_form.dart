@@ -6,6 +6,7 @@ import '../../data/plan_scheduler.dart';
 import '../../models/certification.dart';
 import '../../models/study_plan.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/app_header.dart' show scrollBottomInset;
 import '../../widgets/focus_ring.dart';
 import '../../widgets/text.dart';
 
@@ -125,7 +126,8 @@ class _PlanCreateFormState extends State<PlanCreateForm> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Layout.form),
         child: ListView(
-          padding: const EdgeInsets.all(Gap.xl),
+          padding: const EdgeInsets.all(Gap.xl)
+              .copyWith(bottom: scrollBottomInset(context)),
           children: [
             Text(widget.rebuilding ? '학습 일정 다시 만들기' : '학습 일정 만들기',
                 style: t.headlineSmall),
