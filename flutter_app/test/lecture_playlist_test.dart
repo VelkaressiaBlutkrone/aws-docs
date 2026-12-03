@@ -243,4 +243,30 @@ void main() {
     pl.playPause();
     expect(fake.pauseCalls, 1);
   });
+
+  test('playPause: 아무것도 불러오지 않은 상태면 현재 트랙을 불러와 재생한다', () {
+    // ⚠️⚠️ 2026-12-03 에뮬레이터 실측: 자격증 오디오 페이지는 진입 때 setQueue 만 하고
+    // (자동재생 안 함) 소스를 불러오지 않는다. 그 상태에서 하단 재생 버튼을 누르면
+    // 소스 없는 play() 라 **아무 일도 일어나지 않았다** — just_audio 는 소스가 없으면
+    // 재생하지 않는다(가짜 백엔드는 play 를 세기만 해 위 테스트가 그것을 못 본다).
+    pl.setQueue('CLF-C02', tracks);
+    expect(ctrl.state, PlaybackState.idle, reason: '대조군: 아직 불러오지 않았다');
+    pl.playPause();
+    expect(fake.loads, 1);
+    expect(fake.src, tracks[0].lectureAudioSrc);
+    expect(fake.playCalls, 1);
+  });
+
+  test('playPause: 일시정지에서는 다시 불러오지 않고 이어서 재생한다', () async {
+    pl.setQueue('CLF-C02', tracks);
+    pl.select(1);
+    fake.emit(AudioEvent.playing);
+    await Future<void>.delayed(Duration.zero);
+    fake.emit(AudioEvent.paused);
+    await Future<void>.delayed(Duration.zero);
+    final loadsBefore = fake.loads;
+    pl.playPause();
+    expect(fake.loads, loadsBefore, reason: '처음부터 다시 시작하면 안 된다');
+    expect(fake.playCalls, 2);
+  });
 }

@@ -106,6 +106,10 @@ class LecturePlaylist extends ChangeNotifier {
   void playPause() {
     if (_controller.state == PlaybackState.playing) {
       _controller.pause();
+    } else if (_controller.state == PlaybackState.idle) {
+      // 아직 아무것도 불러오지 않았다(자격증 오디오 페이지 진입 직후) — 소스 없는 play 는
+      // 아무 일도 하지 않으므로 현재 트랙을 불러와 재생한다(2026-12-03 에뮬레이터 실측).
+      select(_index);
     } else {
       _controller.play();
     }
