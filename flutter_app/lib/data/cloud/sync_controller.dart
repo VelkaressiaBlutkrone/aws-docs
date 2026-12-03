@@ -9,6 +9,7 @@ import '../study_reset.dart';
 import 'auth_service.dart';
 import 'auth_user.dart';
 import 'cloud_store.dart';
+import 'google_native_login.dart' show GoogleSignInNotCompleted, signInFailureReason;
 import 'sync_meta.dart';
 import 'sync_service.dart';
 import 'synced_collections.dart';
@@ -122,7 +123,12 @@ class SyncController extends ChangeNotifier {
       // error가 되고 화면은 아무 변화가 없어 버튼이 고장난 것처럼 보인다. Android에서는
       // 자격 증명 없음·설정 오류가 흔한 경로다(A4). 삼키지도 않는다 — 로그 + 화면 문구.
       appLog('Google 로그인 실패: $e\n$st');
-      _signInError = '로그인 실패 — 다시 시도해 주세요';
+      // 설정 오류도 취소로 오므로(2026-12-03) 완료되지 않은 로그인은 실패로 단정하지
+      // 않되 알린다. 실패에는 원인 코드를 붙여 캡처만으로 원인을 가를 수 있게 한다.
+      _signInError = e is GoogleSignInNotCompleted
+          ? '로그인이 완료되지 않았습니다. 계정을 골랐는데도 이 문구가 보이면 '
+              '화면을 캡처해 info@leva.ai.kr 로 알려 주세요.'
+          : '로그인 실패 — 다시 시도해 주세요 (원인: ${signInFailureReason(e)})';
       notifyListeners();
     } finally {
       _explicitTransition = false;

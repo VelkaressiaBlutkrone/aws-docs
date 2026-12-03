@@ -99,8 +99,10 @@ class FeedbackService {
   /// 이 같은 이유로 예외를 잡아 화면에 올리고, 설계 §4-5 가 그 선례를 반목표로
   /// 적는다(A4 에서 겪은 자리다).
   ///
-  /// ⚠️ **사용자가 취소한 경우는 true 다**(실패가 아니다 — A4 판정). 그때는
-  /// 로그인되지 않은 상태가 그대로 남아 화면이 안내를 계속 보인다.
+  /// ⚠️ Android 에서 로그인이 **완료되지 않으면** `signInWithGoogle` 이
+  /// `GoogleSignInNotCompleted` 를 던져 **false** 가 된다 — Credential Manager 가
+  /// 설정 오류도 취소로 돌려주므로(2026-12-03) 조용히 넘기지 않는다(웹 팝업을 닫아도
+  /// `FirebaseAuthException` 이라 false 다).
   Future<bool> signIn() async {
     try {
       await _auth.signInWithGoogle();
