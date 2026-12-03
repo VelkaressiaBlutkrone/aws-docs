@@ -41,7 +41,7 @@ class FirebaseAuthService implements AuthService {
       await _auth.signInWithPopup(GoogleAuthProvider());
       return;
     }
-    await runNativeGoogleLogin(
+    final signedIn = await runNativeGoogleLogin(
       ensureInitialized: initGoogleSignIn.call,
       authenticate: () async => (await GoogleSignInPlatform.instance
               .authenticate(const AuthenticateParameters()))
@@ -50,6 +50,8 @@ class FirebaseAuthService implements AuthService {
       signInWithIdToken: (idToken) => _auth.signInWithCredential(
           GoogleAuthProvider.credential(idToken: idToken)),
     );
+    // 취소로 돌아온 것에는 설정 오류가 섞인다 — 화면이 알릴 수 있게 던진다.
+    if (!signedIn) throw const GoogleSignInNotCompleted();
   }
 
   @override
