@@ -67,25 +67,11 @@ Future<void> initAudioSession() async {
   try {
     await svc.AudioService.init(
       builder: () => _handler,
-      config: const svc.AudioServiceConfig(
-        androidNotificationChannelId: kLectureNotificationChannelId,
-        androidNotificationChannelName: kLectureNotificationChannelName,
-        androidNotificationIcon: kLectureNotificationIcon,
-        // ⚠️⚠️ Android 12+ 는 백그라운드에서 포그라운드 서비스를 **재시작할** 권한이 없으면
-        // `ForegroundServiceStartNotAllowedException` 을 던진다. 일시정지 중에도 서비스를
-        // 포그라운드로 두면 그 재시작이 아예 필요 없다 — 공식 문서가 권하는 쪽이다.
-        //
-        // ⚠️ **양쪽을 다 실측했고 관측 가능한 차이가 없었다**(2026-11-21, API 36 에뮬레이터):
-        // `true`(패키지 기본값)로 바꿔도 일시정지·정지 뒤 `isForeground=true` 와
-        // `flags=NO_CLEAR|FOREGROUND_SERVICE` 가 그대로였다. 플러그인의 `stop()` 이
-        // `stopSelf()` 만 부르는데 **Flutter 엔진이 서비스에 바인딩돼 있어 `onDestroy()`(거기서
-        // `stopForeground` 한다)가 돌지 않기** 때문이다. 구별이 안 되므로 **문서 권장값**을
-        // 쓴다 — 재개 시점의 예외 위험이 없는 쪽이다.
-        androidStopForegroundOnPause: false,
-        // `androidNotificationOngoing` 은 건드리지 않는다 — 패키지가
-        // `androidStopForegroundOnPause == true` 를 전제로 assert 하므로 위 설정과 함께
-        // 켤 수 없다(기본 false).
-      ),
+      // ⚠️⚠️ 2026-11-21 에는 `androidStopForegroundOnPause: false` 를 골랐다 — 「양쪽을 실측해
+      // 차이가 없었다」는 근거였는데, 2026-12-03 **설치 시각을 확인한 A/B** 로 다시 재니 정지 뒤
+      // 포그라운드가 내려가는지가 바로 그 설정에 달려 있었다(상수의 주석 참조). 설정의 이유는
+      // 상수 한 곳에 둔다.
+      config: kLectureAudioServiceConfig,
     );
   } catch (e, st) {
     appLog('오디오 세션 init 실패 — 잠금화면 없이 재생만 동작: $e\n$st');

@@ -85,9 +85,8 @@ void main() {
     });
 
     test('모든 상태에 stop 버튼이 있거나 알림이 없다', () {
-      // ⚠️⚠️ `androidStopForegroundOnPause: false` 로 두면 일시정지 중에도 서비스가
-      // 포그라운드로 남아 **알림을 스와이프로 치울 수 없다.** 그래서 stop 버튼이 없으면
-      // 사용자가 알림을 없앨 방법이 사라진다 — 그 둘은 쌍으로 묶여 있다.
+      // ⚠️⚠️ 재생 중에는 서비스가 포그라운드라 **알림을 스와이프로 치울 수 없다.** 그래서
+      // stop 버튼이 없으면 재생 중인 사용자가 알림을 한 번에 없앨 방법이 사라진다.
       for (final st in MediaPlaybackState.values) {
         final s = mapSessionPlaybackState(st);
         expect(
@@ -380,6 +379,19 @@ void main() {
       expect(w.pushed.length, before);
     });
 
+    test('학습문서로 들어가면 그 문서 제목이 마지막에 실린다 (openDoc)', () {
+      // ⚠️ 2026-12-03 실기기: CLF Task 1.3 문서에서 재생했는데 알림이
+      // 「AWS 클라우드의 이점」(Task 1.1)을 보였다.
+      final w = wire();
+      final tracks = approvedAudioEntries('CLF-C02');
+      final doc = tracks.firstWhere((e) => e.taskId == 'clf-t1-3');
+      expect(tracks.indexOf(doc), greaterThan(0), reason: '대조군: 첫 트랙이 아니다');
+
+      w.playlist.openDoc('CLF-C02', doc.taskId);
+      expect(w.playlist.currentTitle, doc.title);
+      expect(w.pushed.last, doc.title);
+    });
+
     test('트랙 자동 전환도 제목을 갱신한다 (autoAll)', () {
       // 화면 쪽 한 번의 호출로는 다음 트랙 제목을 갱신할 수 없다 — 그래서 바인딩이
       // 플레이리스트 쪽에 있어야 한다.
@@ -420,6 +432,54 @@ void main() {
         shouldInitAudioSession(enabled: true, isAndroid: false, isIOS: true),
         isTrue,
       );
+    });
+  });
+
+  group('정지하면 포그라운드 서비스가 내려간다 (2026-12-03 실기기 결함)', () {
+    // ⚠️⚠️ 정지 뒤에도 포그라운드 서비스와 **지울 수 없는 알림**
+    // (`NO_CLEAR|FOREGROUND_SERVICE`)이 재생 버튼만 단 채 남았다(Z Fold6 Play 설치본 ·
+    // API 36 에뮬레이터 릴리스 빌드 둘 다 재현).
+    //
+    // audio_service 0.18.19 의 idle 전이는 `stop()` → 알림 `cancel` + `stopSelf()` 뿐이고,
+    // 포그라운드 서비스의 알림은 `cancel` 로 지워지지 않는다. `stopForeground` 를 부르는
+    // 곳은 둘이다 — `onDestroy`(Flutter 엔진이 서비스에 바인딩돼 있어 돌지 않는다)와
+    // **재생 → 멈춤 전이의 `exitPlayingState`**(이 설정이 true 일 때만). 그래서 이 설정이
+    // 정지 경로에서 포그라운드를 내리는 유일한 수단이다(플러그인 소스 실측).
+    test('androidStopForegroundOnPause 가 true 다', () {
+      expect(kLectureAudioServiceConfig.androidStopForegroundOnPause, isTrue);
+    });
+
+    test('알림 채널·아이콘은 그대로다', () {
+      // 설정을 상수로 옮기며 다른 값이 바뀌지 않았음을 대조한다.
+      expect(kLectureAudioServiceConfig.androidNotificationChannelId,
+          kLectureNotificationChannelId);
+      expect(kLectureAudioServiceConfig.androidNotificationChannelName,
+          kLectureNotificationChannelName);
+      expect(kLectureAudioServiceConfig.androidNotificationIcon,
+          kLectureNotificationIcon);
+      // `androidNotificationOngoing` 은 켜지 않는다 — 켜면 멈춘 알림도 치울 수 없다.
+      expect(kLectureAudioServiceConfig.androidNotificationOngoing, isFalse);
+    });
+
+    test('io 런타임이 이 상수로 세션을 연다', () {
+      // 상수만 고치고 init 이 다른 리터럴을 쓰면 위 두 테스트가 공허해진다.
+      final src = File('lib/data/audio_runtime_io.dart').readAsStringSync();
+      expect(src, contains('config: kLectureAudioServiceConfig'));
+      expect(src, isNot(contains('svc.AudioServiceConfig(')));
+    });
+
+    test('정지는 재생 중 상태에서 idle 로 한 번에 내려간다', () async {
+      // 플러그인은 한 `setState` 안에서 「재생 → 멈춤」(포그라운드 해제)을 먼저 처리하고
+      // 「→ idle」(알림 취소 + stopSelf)을 뒤에 처리한다. 사이에 paused 가 끼면 첫 처리가
+      // 그 이벤트에서 일어나 순서는 같지만, 끼지 않아도 되도록 idle 은 playing=false 다.
+      final h = LectureAudioHandler();
+      final backend = AudioServiceSessionBackend(h);
+      backend.setPlaybackState(MediaPlaybackState.playing);
+      expect(h.playbackState.value.playing, isTrue);
+      await h.stop();
+      expect(h.playbackState.value.processingState,
+          svc.AudioProcessingState.idle);
+      expect(h.playbackState.value.playing, isFalse);
     });
   });
 }

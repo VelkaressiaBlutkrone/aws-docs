@@ -44,12 +44,40 @@ const String kLectureNotificationChannelName = '강의 재생';
 /// 릴리스 빌드에서 지워지지 않는다.
 const String kLectureNotificationIcon = 'drawable/ic_stat_lecture';
 
+/// 강의 오디오 세션 설정 — `initAudioSession` 이 이 상수로 `AudioService.init` 을 부른다.
+///
+/// ⚠️⚠️ **`androidStopForegroundOnPause` 는 true 여야 정지가 알림을 내린다**(2026-12-03 Z Fold6
+/// Play 설치본·API 36 에뮬레이터 릴리스 빌드에서 재현하고 고쳤다). audio_service 0.18.19 의
+/// idle 전이는 `stop()` → 알림 `cancel` + `stopSelf()` 뿐인데, 포그라운드 서비스의 알림은
+/// `cancel` 로 지워지지 않는다. `stopForeground` 를 부르는 곳은 `onDestroy`(Flutter 엔진이
+/// 서비스에 바인딩돼 있어 돌지 않는다)와 **재생 → 멈춤 전이의 `exitPlayingState`**(이 설정이
+/// true 일 때만) 둘뿐이다. false 로 두면 정지 뒤에도 재생 버튼만 단 **치울 수 없는 알림**과
+/// 포그라운드 서비스가 남는다 — 「작업이 끝나면 서비스를 내린다」는 Play 정책 기대에 걸린다.
+///
+/// 대가: 일시정지 중에는 서비스가 포그라운드가 아니어서 알림을 스와이프로 치울 수 있고,
+/// 메모리가 부족하면 OS 가 서비스를 회수할 수 있다(공식 문서의 설명 그대로다). 다시 재생하면
+/// 플러그인이 포그라운드로 되돌린다 — **앱이 백그라운드일 때 미디어 버튼으로 재개해도**
+/// 예외 없이 포그라운드로 돌아온다(2026-12-03 API 36 에뮬레이터 실측).
+///
+/// ⚠️ 측정 함정: 에뮬레이터 저장 공간이 부족하면 `adb install -r` 가
+/// `INSUFFICIENT_STORAGE` 로 실패하고 **옛 설치본이 그대로 남는다.** 그 상태로 재면 어떤
+/// 설정이든 「차이가 없다」로 나온다 — A/B 전에 `dumpsys package` 의 `lastUpdateTime` 으로
+/// 설치를 확인한다.
+///
+/// `androidNotificationOngoing` 은 켜지 않는다(기본 false) — 켜면 멈춘 알림도 치울 수 없다.
+const svc.AudioServiceConfig kLectureAudioServiceConfig = svc.AudioServiceConfig(
+  androidNotificationChannelId: kLectureNotificationChannelId,
+  androidNotificationChannelName: kLectureNotificationChannelName,
+  androidNotificationIcon: kLectureNotificationIcon,
+  androidStopForegroundOnPause: true,
+);
+
 /// 레포의 3-상태 세션 모델을 audio_service `PlaybackState` 로 옮긴다.
 ///
 /// 버튼 구성이 상태마다 다른 이유:
-/// - **stop 을 항상 함께 둔다** — `androidStopForegroundOnPause: false` 로 두면 일시정지 중에도
-///   서비스가 포그라운드로 남아 **알림을 스와이프로 치울 수 없다.** stop 이 없으면 사용자가
-///   알림을 없앨 방법이 사라진다(그 설정과 이 버튼은 쌍이다).
+/// - **stop 을 항상 함께 둔다** — 재생 중에는 서비스가 포그라운드라 **알림을 스와이프로 치울 수
+///   없다.** stop 이 없으면 재생 중인 사용자가 알림을 한 번에 없앨 방법이 사라진다(일시정지
+///   뒤에는 [kLectureAudioServiceConfig] 덕분에 스와이프도 된다).
 /// - **none 에서는 버튼을 비운다** — `idle` 이 알림을 내리는 신호다(공식 문서: "setting the
 ///   processing state to idle ... disables the system notification").
 ///
