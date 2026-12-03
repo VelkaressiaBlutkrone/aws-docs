@@ -5,6 +5,7 @@ import '../../theme/app_theme.dart';
 import '../../util/legal_links.dart';
 import '../../util/open_link.dart';
 import '../../widgets/app_header.dart';
+import '../../widgets/cloud_ladder_mark.dart';
 import '../../widgets/focus_ring.dart';
 import '../../widgets/touch_target.dart';
 import '../sync_entry.dart';
@@ -115,19 +116,13 @@ class _Brand extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
+        // 브랜드 마크 — 런처·알림·스토어 아이콘과 같은 「구름사다리」 글리프다(2026-12-03).
+        // 도형 수치는 tool/make_app_icon.py 와 같아야 한다(cloud_ladder_mark_test).
+        SizedBox(
           width: 26,
           height: 26,
-          decoration: BoxDecoration(
-            color: c.accent,
-            borderRadius: BorderRadius.circular(7),
-          ),
-          alignment: Alignment.center,
-          child: Text('A',
-              style: TextStyle(
-                  color: c.onAccent,
-                  fontWeight: FontWeight.w800, fontVariations: Wght.w800,
-                  fontSize: 14)),
+          child: CloudLadderMark(
+              background: c.accent, foreground: c.onAccent, cornerRadius: 7),
         ),
         const SizedBox(width: Gap.sm),
         Flexible(

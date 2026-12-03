@@ -3,13 +3,13 @@
 | 파일 | 규격 | 만드는 법 |
 |---|---|---|
 | `icon-512.png` | 512×512 · 32-bit PNG(알파) · **모서리를 깎지 않은 정사각형** | `py tool/make_app_icon.py --store` |
-| `feature-graphic.png` | 1024×500 · 24-bit PNG(알파 없음) | 같은 명령. 문구는 생성기의 `FEATURE_LINE` |
+| `feature-graphic.png` | 1024×500 · 24-bit PNG(알파 없음) | 같은 명령. 원본은 `feature-graphic.svg`(글자 없음, 헤드리스 Chrome 으로 렌더링 — 설치된 Chrome 필요) |
 | `screenshots/*.png` | 1080×2400 · 24-bit PNG · 6장 | 아래 절차 |
 
 요건 정본과 가드는 `flutter_app/test/store_assets_test.dart` 머리말에 있다. 자산을 바꾸면 그 테스트를 돌린다.
 
 ⚠️ 아이콘을 웹 `Icon-512.png` 로 대신하면 안 된다 — 모서리를 미리 둥글게 그렸고, Play 는 그 위에 30% 마스크와 그림자를 또 씌운다.
-⚠️ 앱 이름(A0)이 정해져도 기능 그래픽에는 이름이 없다. 이름을 넣으려면 `FEATURE_LINE` 을 바꿔 다시 생성한다.
+⚠️ 기능 그래픽에는 글자가 없다(2026-12-03 「구름사다리」 마크로 교체). Play 의 제3자 상표 정책 때문에 「AWS」 글자·로고·배색을 넣지 않는다. 안의 마크 도형은 `cloud_ladder_mark_test.dart` 가 생성기와 맞댄다.
 
 ## 스크린샷 절차
 
