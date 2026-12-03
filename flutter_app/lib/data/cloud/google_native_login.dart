@@ -1,6 +1,7 @@
 // flutter_app/lib/data/cloud/google_native_login.dart
 import 'dart:async';
 
+import 'package:firebase_core/firebase_core.dart' show FirebaseException;
 import 'package:google_sign_in_platform_interface/google_sign_in_platform_interface.dart';
 
 import '../../app_errors.dart';
@@ -65,6 +66,26 @@ final OnceInitializer initGoogleSignIn = OnceInitializer(() =>
     GoogleSignInPlatform.instance
         .init(const InitParameters(serverClientId: googleServerClientId)));
 
+/// 네이티브 로그인이 **끝나지 않았다**(플러그인이 취소로 돌려줬다).
+///
+/// 사용자가 직접 닫은 경우와 **설정 오류**(서명 SHA-1 미등록 등)를 앱이 구별할 수
+/// 없다 — Credential Manager 가 둘 다 취소로 준다(2026-12-03 Play 설치본 실측).
+/// 그래서 실패로 단정하지 않되 조용히 넘기지도 않는다. 재인증은 이 예외를 쓰지
+/// 않는다 — 그쪽 「취소는 false」 계약이 계정 삭제를 멈추는 데 쓰인다.
+class GoogleSignInNotCompleted implements Exception {
+  const GoogleSignInNotCompleted();
+  @override
+  String toString() => 'GoogleSignInNotCompleted';
+}
+
+/// 화면에 붙일 실패 원인 이름. 테스터가 화면을 캡처해 보내면 원인을 가를 수 있게
+/// **코드 이름**을 준다(설명 문장은 길고 기기 언어마다 달라 화면에 싣지 않는다).
+String signInFailureReason(Object e) {
+  if (e is GoogleSignInException) return e.code.name;
+  if (e is FirebaseException) return e.code;
+  return e.runtimeType.toString();
+}
+
 /// 네이티브 Google 로그인의 **순서와 실패 처리**.
 ///
 /// 플러그인·Firebase 호출은 VM에 플랫폼 구현이 없어 돌지 않으므로 주입해 받는다 —
@@ -86,7 +107,10 @@ Future<bool> runNativeGoogleLogin({
     idToken = await authenticate();
   } on GoogleSignInException catch (e) {
     if (e.code == GoogleSignInExceptionCode.canceled) {
-      appLog('Google 로그인 취소');
+      // ⚠️ 설명을 남긴다 — Credential Manager 는 **설정 오류도 취소로** 돌려준다
+      // (2026-12-03: 서명 SHA-1 미등록이 "not registered to use OAuth2.0" 인데
+      // 앱에는 canceled 로 왔다). 둘을 가를 단서는 이 설명뿐이다.
+      appLog('Google 로그인 취소: ${e.description}');
       return false;
     }
     rethrow;

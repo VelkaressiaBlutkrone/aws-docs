@@ -339,4 +339,74 @@ void main() {
       expect(find.textContaining('로그인 실패'), findsOneWidget);
     });
   });
+
+  // 2026-12-03 Play 설치본에서 계정을 고른 뒤 로그인이 안 됐다. 원인은 Firebase 에
+  // 설치본의 서명 SHA-1 이 없던 설정 오류였는데(GMS: "not registered to use
+  // OAuth2.0"), Credential Manager 가 그것을 **취소**로 돌려줘 앱은 아무 말도
+  // 하지 않았다. 테스터가 같은 일을 겪으면 원인을 알 길이 없다.
+  group('로그인 실패 원인 노출', () {
+    SyncController make(_ScriptedAuth auth) => SyncController(
+          auth: auth,
+          cloud: _EmptyCloud(),
+          local: MemoryBackend(),
+        );
+
+    test('실패 문구에 원인 코드를 붙인다', () async {
+      _captureLogs();
+      final auth = _ScriptedAuth()
+        ..throwOnSignIn = const GoogleSignInException(
+            code: GoogleSignInExceptionCode.providerConfigurationError);
+      final ctrl = make(auth);
+      addTearDown(ctrl.dispose);
+
+      await ctrl.signIn();
+      expect(ctrl.signInError, contains('로그인 실패'));
+      expect(ctrl.signInError, contains('providerConfigurationError'));
+    });
+
+    test('완료되지 않은 로그인은 실패와 다른 문구로 알린다', () async {
+      _captureLogs();
+      final auth = _ScriptedAuth()
+        ..throwOnSignIn = const GoogleSignInNotCompleted();
+      final ctrl = make(auth);
+      addTearDown(ctrl.dispose);
+
+      await ctrl.signIn();
+      expect(ctrl.signInError, contains('완료되지 않았습니다'));
+      expect(ctrl.signInError, isNot(contains('로그인 실패')),
+          reason: '사용자가 직접 닫았을 수도 있으니 실패로 단정하지 않는다');
+      expect(ctrl.signInError, contains('info@leva.ai.kr'));
+    });
+
+    test('취소 로그에 플러그인이 준 설명을 남긴다', () async {
+      final logs = _captureLogs();
+      final ok = await runNativeGoogleLogin(
+        ensureInitialized: () async {},
+        authenticate: () async => throw const GoogleSignInException(
+            code: GoogleSignInExceptionCode.canceled, description: '설명-X'),
+        signInWithIdToken: (_) async {},
+      );
+      expect(ok, isFalse, reason: '재인증의 「취소는 false」 계약은 그대로다');
+      expect(logs.where((l) => l.contains('Google 로그인 취소') && l.contains('설명-X')),
+          isNotEmpty);
+    });
+
+    test('signInFailureReason 은 예외 종류마다 식별 가능한 이름을 준다', () {
+      expect(
+          signInFailureReason(const GoogleSignInException(
+              code: GoogleSignInExceptionCode.unknownError)),
+          'unknownError');
+      expect(signInFailureReason(StateError('x')), 'StateError');
+    });
+
+    test('네이티브 로그인이 완료되지 않으면 GoogleSignInNotCompleted 를 던진다(소스 가드)',
+        () {
+      final src =
+          File('lib/data/cloud/firebase_auth_service.dart').readAsStringSync();
+      expect(src, contains('class FirebaseAuthService'));
+      final body = src.substring(src.indexOf('Future<void> signInWithGoogle()'),
+          src.indexOf('Future<void> signOut()'));
+      expect(body, contains('throw const GoogleSignInNotCompleted()'));
+    });
+  });
 }
