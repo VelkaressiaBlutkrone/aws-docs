@@ -10,4 +10,4 @@
 ///
 /// 쓰이는 곳: 피드백 문서의 `app.version`(D2) — 어느 빌드에서 온 의견인지가
 /// 테스트 기간의 가장 중요한 단서다.
-const String kAppVersion = '1.0.0+4';
+const String kAppVersion = '1.0.0+5';
