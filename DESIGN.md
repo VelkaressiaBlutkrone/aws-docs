@@ -118,7 +118,7 @@
 - **최대 콘텐츠 폭:** `1180px` (`--content`)
 - **독서 측정 폭:** `67.5rem`(1080px, `Layout.measure`) — 학습 문서 본문(웹). 본문 좌우 여백 과다(720/1180) 개선·표/코드 혼재 가독을 위해 720→1080 확대(2026-06-18). 모바일은 화면폭이 상한이라 영향 없음
 - **모의고사 카드 폭:** `48rem`
-- **그리드:** 카드 `repeat(auto-fill, minmax(230px, 1fr))`, 컴포넌트 `repeat(auto-fit, minmax(280px, 1fr))`
+- **그리드:** 홈은 `HomeGrid`를 사용한다(최소 320px, 최대 3열, 좁은 화면은 1열). 그 외 일반 카드 예시는 `repeat(auto-fill, minmax(230px, 1fr))`, 컴포넌트 `repeat(auto-fit, minmax(280px, 1fr))`
 - **로드맵 뷰:** roadmap.sh식 수직 단계 경로 — 연결선 + 노드(done/current/locked). current 노드는 액센트 + 4px weak 글로우
 - **Border radius (계층):** sm `6px` · md `10px` · lg `16px` · full `999px` (모든 요소 동일 반경 금지 — 칩/배지만 full)
 - **헤더:** sticky, `backdrop-filter: blur(14px)`, 배경 88% 불투명, 하단 1px border — 상세 규약은 아래 Header 섹션
@@ -129,7 +129,9 @@
 - **문서형**(`AppHeader.document`, 나머지 8페이지): ‹뒤로[+맥락 라벨] + 브레드크럼 "섹션 라벨 / **제목**(w700·ellipsis)" + 우측 **메타 텍스트 → 페이지 액션 → 테마 토글**(슬롯 순서 고정). back은 `Navigator.maybePop`(AppBar 기본과 동일 — 스택 루트에선 숨김). 파괴적 액션(기록 초기화)은 muted 아이콘+확인 다이얼로그, wrong 색 상시 사용 금지.
 - **collapse 우선순위**(좁아질 때, TextPainter 실측 기반 — 제목 최소 가시 12자 확보까지 순서대로 드롭): 검수 날짜 → '✓ 검증됨' 배지 → 섹션 라벨 → 제목 ellipsis → (최후) back 맥락 라벨 텍스트(셰브론 유지). **햄버거 도입 금지.**
 - **글래스 실재 조건:** 페이지가 `extendBodyBehindAppBar: true` + 스크롤 상단 인셋(`headerScrollInset`)으로 콘텐츠를 헤더 밑에 흘릴 때. 예외: plan(본문 NestedScrollView의 내부 sticky 헤더와 겹침 충돌 — 불투명 폴백).
-- 검수 메타: study_doc 헤더 우측에 `✓ 검증됨 · 검수일`(textMuted/textFaint, 본문 검수 배지의 절제된 에코 — 로드 후 표시).
+- 자격증 상세의 문서 카드는 도메인별로 묶고 실제로 연 문서에만 보조색으로 「열람함」을 붙인다. 학습 완료나 정답 여부와 구분한다. 공식 Task를 여러 편으로 나누면 문서 수와 번호의 의미를 함께 적는다.
+- 학습문서 상단 목차는 앵커가 있는 제목으로 이동한다. 하단 이전·다음 문서는 같은 자격증의 학습 순서를 따르며 첫 문서와 마지막 문서에서는 가능한 방향만 제공한다.
+- 검수 메타: study_doc 헤더 우측에 `✓ 검증됨 · 검수일`(textMuted, 본문 검수 배지의 절제된 에코 — 로드 후 표시).
 
 ## Touch targets — 탭 영역 48dp (2026-11-19 A6-1)
 - **최소:** 모든 인터랙티브의 탭 영역은 **48dp 이상**(`Touch.min`, Material 권장). 간격 스케일에 48은 있고 **44는 없다**.
@@ -187,7 +189,7 @@
 - **단계 문구(합니다체, 3종):** "학습 환경을 준비하고 있습니다…" → "거의 다 됐습니다…" → "시작합니다…" — 부트스트랩 실제 이벤트(엔트리포인트 로드→엔진 초기화→앱 시작)에 매핑
 - **헤어라인 = 진짜 진행률:** 단계 이벤트에 33%→66%→100% fill 매핑, 전이 200ms ease-out. 가짜/시간 기반 진행바 금지. 트랙=border, fill=text
 - **테마 일치:** localStorage `awsdocs.theme.v1`을 읽어 다크 사용자에겐 다크 스플래시(#14181F), 키 없음/파손 시 웜 페이퍼(#FBFAF8) — 스플래시와 첫 프레임 색 항상 일치
-- **stall 워치독:** 단계 전이 후 20초 무진행 시 비차단 안내 한 줄 추가(진행 UI 유지, 실패 선언 아님): "로딩이 길어지고 있습니다 — <u>새로고침</u>하거나 잠시 기다려 주세요." (text-faint, 새로고침은 액센트 링크)
+- **stall 워치독:** 단계 전이 후 20초 무진행 시 비차단 안내 한 줄 추가(진행 UI 유지, 실패 선언 아님): "로딩이 길어지고 있습니다 — <u>새로고침</u>하거나 잠시 기다려 주세요." (text-muted, 새로고침은 액센트 링크)
 - **제거:** `flutter-first-frame` 이벤트(첫 프레임 렌더 — runApp 해소 시점 아님)에 페이드아웃 250ms ease-in 후 DOM 제거
 - **reduced-motion:** `prefers-reduced-motion: reduce`에서 펄스 정지, 페이드아웃은 즉시 제거로 대체
 - **검증:** `flutter_app/tool/verify_splash.mjs` — 존재→소멸 DOM 어서션 + 스크린샷 + 네트워크 타이밍 기록
@@ -212,7 +214,7 @@
 - 배지 체계: `검증 문항 N`(correct-weak/correct), `준비 중 · 검증 N`(surface-2/muted), 레벨(info-weak/info), 학습 중(accent-weak/accent)
 - 검증 문항 수가 임계치 미만이면 모의고사 시작 버튼 비활성 + 사유 표기 (가짜 자신감 방지)
 - 학습 문서엔 검수 메타 노출: `✓ 검증됨` 배지 + 최종 검수일 + 출처(공식 Exam Guide)
-- "이해 중심"의 시각적 구현: 학습 문서는 조판된 책처럼(42rem, line-height 1.8), 핵심 판단 기준은 액센트 콜아웃(`.why`), 오답해설은 wrong 시맨틱으로 "왜 아닌가"를 채움
+- "이해 중심"의 시각적 구현: 학습 문서는 조판된 책처럼(최대 1080px, Layout.measure, line-height 1.8), 핵심 판단 기준은 액센트 콜아웃(`.why`), 오답해설은 wrong 시맨틱으로 "왜 아닌가"를 채움
 
 ## Decisions Log
 | 날짜 | 결정 | 근거 |

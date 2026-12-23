@@ -35,7 +35,7 @@ class ReportPage extends StatefulWidget {
 
 class _ReportPageState extends State<ReportPage> {
   late final _history = HistoryStore(backend: widget.backend);
-  late Future<_ReportLoad> _future = _load();
+  Future<_ReportLoad>? _future;
 
   Future<void> _resetCert() async {
     final attempts =
@@ -48,7 +48,9 @@ class _ReportPageState extends State<ReportPage> {
     );
     if (!ok || !mounted) return;
     resetCert(widget.cert.code);
-    setState(() => _future = _load());
+    setState(() {
+      _future = null;
+    });
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${widget.cert.code} 학습 기록을 초기화했습니다.')),
@@ -69,7 +71,8 @@ class _ReportPageState extends State<ReportPage> {
       taskOrder.add(e.taskId);
     }
     // 뱅크는 공용 로더로 — 문항 0 Task 생략(404 방지) + 병렬 + 순서 보존(리뷰 M-4).
-    for (final l in await loadQuestionBanks(entries)) {
+    final loaded = await loadQuestionBanks(entries);
+    for (final l in loaded.completeBanks) {
       for (final q in l.bank.questions) {
         taskByQuestionId[q.id] = l.entry.taskId;
         questionMeta[q.id] =
@@ -118,7 +121,7 @@ class _ReportPageState extends State<ReportPage> {
         ],
       ),
       body: FutureBuilder<_ReportLoad>(
-        future: _future,
+        future: _future ??= _load(),
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
             return const Center(
@@ -129,7 +132,9 @@ class _ReportPageState extends State<ReportPage> {
             return Center(
               child: ErrorView(
                 message: '리포트를 불러오지 못했습니다.',
-                onRetry: () => setState(() => _future = _load()),
+                onRetry: () => setState(() {
+                  _future = null;
+                }),
                 onHome: () => context.go('/'),
               ),
             );

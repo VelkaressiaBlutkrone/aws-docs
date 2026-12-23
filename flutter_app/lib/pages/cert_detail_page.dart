@@ -29,7 +29,7 @@ import '../data/audio_runtime.dart' show audioLectureEnabled;
 typedef _Loaded = ({
   ExamGuide? guide,
   ExamSummary? summary,
-  Map<String, int> weakByTask,
+  Map<String, int>? weakByTask,
   StudyProgress progress,
   int attemptCount,
 });
@@ -72,12 +72,13 @@ class _CertDetailPageState extends State<CertDetailPage> {
     // 오답노트 배지: 뱅크 로드 → taskByQuestionId → 약점 인덱스.
     // 로드는 공용 로더가 한다(문항 0 Task 생략 + 병렬 + 순서 보존 — 리뷰 M-4).
     final taskByQuestionId = <String, String>{};
-    for (final l in await loadQuestionBanks(contentFor(cert.code))) {
+    final loaded = await loadQuestionBanks(contentFor(cert.code));
+    for (final l in loaded.banks) {
       for (final q in l.bank.questions) {
         taskByQuestionId[q.id] = l.entry.taskId;
       }
     }
-    final history = HistoryStore().all();
+    final history = HistoryStore(backend: widget.backend).all();
     final weakByTask = WrongAnswerIndex.build(
       certId: cert.code,
       history: history,
@@ -87,7 +88,7 @@ class _CertDetailPageState extends State<CertDetailPage> {
     final progress = StudyProgress.build(
       certId: cert.code,
       allTaskIds: [for (final e in contentFor(cert.code)) e.taskId],
-      viewedTaskIds: ViewedDocsStore().viewed(cert.code),
+      viewedTaskIds: ViewedDocsStore(backend: widget.backend).viewed(cert.code),
       history: history,
     );
 
@@ -96,7 +97,7 @@ class _CertDetailPageState extends State<CertDetailPage> {
     return (
       guide: guide,
       summary: summary,
-      weakByTask: weakByTask,
+      weakByTask: loaded.failed.isEmpty ? weakByTask : null,
       progress: progress,
       attemptCount: attemptCount,
     );
@@ -161,9 +162,8 @@ class _CertDetailPageState extends State<CertDetailPage> {
                           if (contentFor(cert.code).isNotEmpty)
                             CertToolsSection(
                               entries: contentFor(cert.code),
-                              wrongCount: (snap.data?.weakByTask ?? const {})
-                                  .values
-                                  .fold(0, (a, b) => a + b),
+                              wrongCount: snap.data?.weakByTask?.values
+                                  .fold<int>(0, (a, b) => a + b),
                               attemptCount: snap.data?.attemptCount ?? 0,
                               audioCount: audioLectureEnabled
                                   ? approvedAudioEntries(cert.code).length
@@ -173,6 +173,7 @@ class _CertDetailPageState extends State<CertDetailPage> {
                           if (contentFor(cert.code).isNotEmpty)
                             LearningContentSection(
                               entries: contentFor(cert.code),
+                              guideTaskCount: guide?.taskCount,
                               weakByTask: snap.data?.weakByTask ?? const {},
                               progress: snap.data?.progress,
                             ),

@@ -100,6 +100,19 @@ void main() {
     );
     expect(find.text('문서 열람'), findsOneWidget);
     expect(find.text('1/2'), findsOneWidget);
+    expect(find.text('열람함'), findsOneWidget);
+    expect(find.text('도메인 1'), findsOneWidget);
+  });
+
+  testWidgets('공식 Task를 나눈 SAA는 문서 번호와 도메인을 구분한다', (tester) async {
+    await tester.pumpWidget(_host(LearningContentSection(
+      entries: contentFor('SAA-C03'),
+      weakByTask: const {},
+      guideTaskCount: 14,
+    )));
+    expect(find.textContaining('Task 14개를 학습 문서 24편'), findsOneWidget);
+    expect(find.textContaining('문서 1.1 ·'), findsOneWidget);
+    expect(find.text('도메인 4'), findsOneWidget);
   });
 
   testWidgets('OfficialGuideSection: 도메인 카드 + 비중 필 렌더', (tester) async {

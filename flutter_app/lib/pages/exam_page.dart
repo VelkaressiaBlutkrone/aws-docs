@@ -40,7 +40,7 @@ class ExamPage extends StatefulWidget {
 }
 
 class _ExamPageState extends State<ExamPage> {
-  late Future<_ExamLoad> _future = _load(); // 재할당은 에러 재시도에서만
+  Future<_ExamLoad>? _future; // 재할당은 에러 재시도에서만
   late final _store = ExamSessionStore(backend: widget.backend);
   late final _history = HistoryStore(backend: widget.backend);
 
@@ -172,7 +172,7 @@ class _ExamPageState extends State<ExamPage> {
         title: '시험 모드',
       ),
       body: FutureBuilder<_ExamLoad>(
-        future: _future,
+        future: _future ??= _load(),
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
             return const Center(child: LoadingView(label: '시험을 준비하고 있습니다…'));
@@ -181,7 +181,9 @@ class _ExamPageState extends State<ExamPage> {
             return Center(
               child: ErrorView(
                 message: '문항을 불러오지 못했습니다.',
-                onRetry: () => setState(() => _future = _load()),
+                onRetry: () => setState(() {
+                  _future = null;
+                }),
                 onHome: () => context.go('/'),
               ),
             );

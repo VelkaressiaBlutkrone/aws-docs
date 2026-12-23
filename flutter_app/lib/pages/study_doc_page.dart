@@ -34,7 +34,7 @@ class StudyDocPage extends StatefulWidget {
 }
 
 class _StudyDocPageState extends State<StudyDocPage> {
-  late Future<StudyContent> _future; // 재할당은 에러 재시도에서만
+  Future<StudyContent>? _future; // 재할당은 에러 재시도에서만
   final _scroll = ScrollController();
   Map<String, GlobalKey> _anchorKeys = const {};
   StudyContent? _keyedDoc; // 키 빌드·스크롤 1회 트리거 기준
@@ -43,10 +43,7 @@ class _StudyDocPageState extends State<StudyDocPage> {
   @override
   void initState() {
     super.initState();
-    _future = _load();
     _loadChapters();
-    // 방문 = 열람. 부수효과만, 렌더와 분리.
-    ViewedDocsStore().markViewed(widget.entry.certCode, widget.entry.taskId);
   }
 
   Future<void> _loadChapters() async {
@@ -86,11 +83,11 @@ class _StudyDocPageState extends State<StudyDocPage> {
   void _onDocReady(StudyContent doc) {
     if (identical(_keyedDoc, doc)) return;
     _keyedDoc = doc;
+    // 실패한 요청은 열람으로 세지 않는다. 문서당 한 번만 기록한다.
+    ViewedDocsStore().markViewed(widget.entry.certCode, widget.entry.taskId);
     _anchorKeys = buildAnchorKeys(doc.blocks);
-    // 오디오 강의(주머니 라디오): 잠금화면 메타 + 플레이리스트 비중단 정합 —
-    // 웹·dart-define on·검수 승인일 때만.
+    // 잠금화면 제목은 bindNowPlaying이 실제 트랙에 맞춘다.
     if (audioLectureEnabled && widget.entry.audioApproved) {
-      audioRuntime?.nowPlaying(widget.entry.title);
       lecturePlaylist?.openDoc(widget.entry.certCode, widget.entry.taskId);
     }
     final anchor = widget.targetAnchor;
@@ -118,7 +115,7 @@ class _StudyDocPageState extends State<StudyDocPage> {
   }
 
   /// 하단 고정 미니 플레이어(오디오 강의). 노출 정책상 dart-define
-  /// `audio_lecture` on + 웹(런타임 존재) + 문서 로드 완료 + 검수 승인
+  /// `audio_lecture` on + 런타임 존재 + 문서 로드 완료 + 검수 승인
   /// (entry.audioApproved)일 때만 보인다 — 검수 전 생성 강의를 일반
   /// 사용자에게 노출하지 않는다(이슈 5-9).
   Widget? _miniPlayer(StudyContent? doc) {
@@ -164,7 +161,7 @@ class _StudyDocPageState extends State<StudyDocPage> {
     // 검수일)가 본문 로드 결과를 받아야 해서다. 로딩/에러 분기 표시는 기존과
     // 동일하게 body 안에서 일어난다.
     return FutureBuilder<StudyContent>(
-      future: _future,
+      future: _future ??= _load(),
       builder: (context, snap) {
         final done = snap.connectionState == ConnectionState.done;
         final doc = done && !snap.hasError ? snap.data : null;
@@ -191,11 +188,19 @@ class _StudyDocPageState extends State<StudyDocPage> {
                   return Center(
                     child: ErrorView(
                       message: '콘텐츠를 불러오지 못했습니다.',
-                      onRetry: () => setState(() => _future = _load()),
+                      onRetry: () => setState(() {
+                        _future = null;
+                      }),
                       onHome: () => context.go('/'),
                     ),
                   );
                 }
+                // 헤더와 같은 제목이 원문 첫 줄에 있으면 한 번만 읽어 준다.
+                final blocks = switch (doc.blocks) {
+                  [MdHeading(level: 1, :final text, anchor: null), ...]
+                      when text == doc.title => doc.blocks.sublist(1),
+                  _ => doc.blocks,
+                };
                 return Scrollbar(
                   controller: _scroll,
                   child: SingleChildScrollView(
@@ -214,6 +219,30 @@ class _StudyDocPageState extends State<StudyDocPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _DocHeader(doc: doc),
+                              if (_anchorKeys.isNotEmpty)
+                                PopupMenuButton<String>(
+                                  tooltip: '목차 열기',
+                                  onSelected: _scrollToAnchor,
+                                  itemBuilder: (_) => [
+                                    for (final h in blocks.whereType<MdHeading>())
+                                      if (h.anchor != null)
+                                        PopupMenuItem(
+                                          value: h.anchor,
+                                          child: Text(h.text),
+                                        ),
+                                  ],
+                                  child: SizedBox(
+                                    height: 48,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.list, color: c.accent, size: 20),
+                                        const SizedBox(width: Gap.sm),
+                                        Text('목차', style: TextStyle(color: c.accent)),
+                                      ],
+                                    ),
+                                  ),
+                                ),
                               if (lecturePlaylist case final pl?)
                                 ListenableBuilder(
                                   listenable: pl,
@@ -222,7 +251,7 @@ class _StudyDocPageState extends State<StudyDocPage> {
                                     valueListenable: pl.duration,
                                     builder: (context, _, child) =>
                                         StudyMarkdownView(
-                                      blocks: doc.blocks,
+                                      blocks: blocks,
                                       anchorKeys: _anchorKeys,
                                       headingTrailing: _headingSeek,
                                     ),
@@ -230,10 +259,11 @@ class _StudyDocPageState extends State<StudyDocPage> {
                                 )
                               else
                                 StudyMarkdownView(
-                                    blocks: doc.blocks,
+                                    blocks: blocks,
                                     anchorKeys: _anchorKeys),
                               const SizedBox(height: Gap.xl2),
                               _StartQuizButton(entry: widget.entry),
+                              _DocumentNavigation(entry: widget.entry),
                             ],
                           ),
                         ),
@@ -325,6 +355,38 @@ class _HeadingSeekButton extends StatelessWidget {
         ),
       ),
     ));
+  }
+}
+
+class _DocumentNavigation extends StatelessWidget {
+  const _DocumentNavigation({required this.entry});
+  final ContentEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = contentFor(entry.certCode);
+    final i = entries.indexWhere((e) => e.taskId == entry.taskId);
+    if (i < 0 || entries.length < 2) return const SizedBox.shrink();
+    Widget link(String label, ContentEntry target) => TextButton(
+      style: TextButton.styleFrom(
+        foregroundColor: context.c.accent,
+        minimumSize: const Size(48, 48),
+      ),
+      onPressed: () => context.pushReplacement(
+        '/cert/${target.certCode}/study/${target.taskId}',
+      ),
+      child: Text('$label · ${target.title}'),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: Gap.lg),
+      child: Wrap(
+        spacing: Gap.md,
+        children: [
+          if (i > 0) link('← 이전 문서', entries[i - 1]),
+          if (i + 1 < entries.length) link('다음 문서 →', entries[i + 1]),
+        ],
+      ),
+    );
   }
 }
 

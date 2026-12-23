@@ -74,10 +74,12 @@ class AudioController extends ChangeNotifier {
   final ValueNotifier<Duration?> duration = ValueNotifier<Duration?>(null);
 
   PlaybackState _state = PlaybackState.idle;
+  int _playRequest = 0;
   PlaybackState get state => _state;
 
   /// 소스를 설정하고 로딩 상태로 전이.
   void load(String src) {
+    _playRequest++;
     _backend.setSrc(src);
     position.value = Duration.zero;
     duration.value = null;
@@ -87,15 +89,20 @@ class AudioController extends ChangeNotifier {
   /// 재생. `backend.play()`를 await 체인 없이 즉시 호출해 user-activation을 보존한다.
   /// 자동재생 차단(reject)되면 error로 전이.
   Future<void> play() async {
+    final request = ++_playRequest;
     try {
       await _backend.play();
     } catch (_) {
-      _set(PlaybackState.error);
+      // 소스 교체나 일시정지로 이전 play()가 뒤늦게 거절될 수 있다.
+      if (request == _playRequest) _set(PlaybackState.error);
     }
   }
 
   /// 일시정지(상태는 backend의 paused 이벤트로 확정).
-  void pause() => _backend.pause();
+  void pause() {
+    _playRequest++;
+    _backend.pause();
+  }
 
   /// 지정 위치로 탐색(곧 timeupdate가 확정하나 즉시 반영해 UI 끊김 방지).
   void seek(Duration to) {
@@ -128,6 +135,7 @@ class AudioController extends ChangeNotifier {
   /// 이벤트 구독 해제. 백엔드 리소스 정리는 소유자(전역 싱글톤 셋업) 책임.
   @override
   void dispose() {
+    _playRequest++;
     _sub.cancel();
     _posSub.cancel();
     position.dispose();

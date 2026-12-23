@@ -76,6 +76,7 @@ class NativeAudioBackend implements AudioBackend {
   final _events = StreamController<AudioEvent>.broadcast();
   final _position = StreamController<Duration>.broadcast();
   AudioEvent? _last;
+  int _sourceGeneration = 0;
 
   @override
   Stream<AudioEvent> get events => _events.stream;
@@ -94,6 +95,8 @@ class NativeAudioBackend implements AudioBackend {
   void setSrc(String src) => unawaited(_setSrc(src));
 
   Future<void> _setSrc(String src) async {
+    final generation = ++_sourceGeneration;
+    _last = null; // 새 음원의 첫 ready가 이전 음원의 ready와 같을 수 있다.
     try {
       if (src.startsWith('https://') || src.startsWith('http://')) {
         await _player.setUrl(src);
@@ -101,6 +104,7 @@ class NativeAudioBackend implements AudioBackend {
         await _player.setAsset(src);
       }
     } catch (_) {
+      if (generation != _sourceGeneration) return;
       // 네트워크·404·코덱 실패 — 컨트롤러가 error 상태로 가 UI 가 알린다.
       _events.add(AudioEvent.error);
     }

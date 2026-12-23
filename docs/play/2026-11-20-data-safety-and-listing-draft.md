@@ -61,7 +61,7 @@
 
 1. 요청 메일의 발신 주소가 로그인 이메일과 같은지 본다(다르면 그 계정에서 다시 보내 달라고 회신).
 2. Firebase 콘솔 › Authentication 에서 그 이메일의 **uid** 를 찾는다.
-3. Firestore 콘솔에서 `users/{uid}` 아래 6개 컬렉션을 지운다 — ⚠️ **문서를 지워도 하위 컬렉션은 남는다.** 컬렉션 단위로 지운다.
+3. Firestore 콘솔에서 해당 `users/{uid}` 아래의 [사용자 소유 컬렉션 목록](../../flutter_app/lib/data/cloud/synced_collections.dart)(`kUserOwnedCollections`)을 확인한다. 동기 대상 6종(`attempts`, `checks`, `meta`, `plans`, `progress`, `viewed`)과 **보낸 의견(`feedback`)**을 모두 지우고 각 컬렉션에 남은 문서가 없는지 확인한다. 상위 문서만 삭제하면 하위 컬렉션이 남는다.
 4. Authentication 에서 그 사용자를 삭제한다(**문서가 먼저** — 앱의 A7 순서와 같다).
 5. 결과를 회신한다.
 
@@ -97,12 +97,13 @@ Security – Specialty, Generative AI Developer – Professional 과정을 다�
 
 ■ 기기 간 동기(선택)
 Google 계정으로 로그인하면 학습 기록을 여러 기기에서 이어 볼 수 있습니다.
-로그인하지 않아도 모든 기능을 쓸 수 있고, 기록은 기기에만 저장됩니다.
+로그인 없이도 학습과 모의고사를 이용할 수 있고, 학습 기록은 이 기기에 저장됩니다.
+기기 간 동기와 의견 보내기에는 Google 로그인이 필요합니다.
 앱 안에서 언제든 계정과 동기된 기록을 삭제할 수 있습니다.
 ```
 
 ⚠️ 자격증 목록은 **공개 문항이 있는 것만** 적어야 한다 — 제출 직전 `grep -l '"verified": true'` 로 다시 센다
-(DVA-C03 은 미등재라 넣지 않았다). 공식 자격증 영문 명칭은 제출 전에 AWS 인증 페이지와 대조한다.
+(DVA-C03은 학습 문서 12편을 공개했으나 문항이 없어 이 목록에서 제외했다). 공식 자격증 영문 명칭은 제출 전에 AWS 인증 페이지와 대조한다.
 
 - **카테고리** — 교육
 - **태그·연락처** — 이메일 `info@leva.ai.kr`, 웹사이트 `https://velkaressiablutkrone.github.io/aws-docs/`
@@ -110,6 +111,21 @@ Google 계정으로 로그인하면 학습 기록을 여러 기기에서 이어 
   - ⚠️ Play 는 스크린샷에 「제3자 상표」를 피하라고 하지만 이 앱은 AWS 학습이 내용이라 화면에 AWS 이름이 나오는 것을 피할 수 없다. 앱 이름(A0) 판단과 함께 본다.
 
 ## 3. 사람이 결정·확인할 것
+
+### 2026-12-23 빌드별 권한 확인
+
+| 자료 | 버전 코드 | 확인 결과 |
+|---|---:|---|
+| 앱 원본 매니페스트 | 해당 없음 | 직접 선언 4개. 라이브러리 병합 전이다. |
+| 로컬 `build/app/outputs/bundle/release/app-release.aab` | 1 | 번들 안의 `base/manifest/AndroidManifest.xml`에서 권한 9개 확인 |
+| 로컬 `processReleaseManifestForPackage` 결과 | 3 | 병합 권한 9개. 이전 빌드의 중간 산출물이다. |
+| 12월 5일 Alpha 제출 기록 | 5 | 제출본의 번들과 콘솔 결과 미확인 |
+
+버전 코드 1의 SHA-256은 `41F4D23F69F41A3C19B866A9E0AB336B5EBB3811D071C7D307D8005772560C29`이다.
+직접 선언한 4개 외에 `android.permission.ACCESS_NETWORK_STATE`, `android.permission.USE_BIOMETRIC`, `android.permission.USE_FINGERPRINT`, `com.google.android.providers.gsf.permission.READ_GSERVICES`, `kr.ai.leva.awsdocs.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`이 들어 있다.
+
+버전 코드 5는 Play Console의 해당 번들 또는 실제 제출 파일로 확인한다. 파일이 있다면 `bundletool dump manifest --bundle=<제출본.aab> --module=base`에서 패키지·버전 코드·모든 `uses-permission`을 읽고 파일 해시 및 검토일과 함께 기록한다. 스토어 스크린샷 6장도 현재 마크와 대조한다.
+
 
 1. ~~`info@leva.ai.kr` 수신 확인~~ ✅ 2026-11-20 도착 확인
 2. ~~앱 이름(A0)~~ ✅ `구름사다리 — AWS 자격증 학습·모의고사`
@@ -132,11 +148,11 @@ Google 계정으로 로그인하면 학습 기록을 여러 기기에서 이어 
 | 폭력·성적 콘텐츠·욕설·약물·도박 | 없음 — 내용은 AWS 자격증 학습 문서와 객관식 문항뿐이다 | 콘텐츠가 `assets/content/**` 의 학습 문서·문항 JSON 이고 사람이 공식 문서와 대조해 검수한 것만 노출된다 |
 | 사용자 간 소통·콘텐츠 공유 | 없음 | 답은 그대로이지만 **근거를 2026-11-21 에 정정했다**: ~~텍스트 입력 필드가 앱에 하나도 없다~~ → D2 가 **레포 유일의 `TextField`**(`feedback_page.dart` 의 의견 본문)를 더했다. 그래도 그 입력은 **운영자에게 보내는 단방향**이고 `users/{uid}/feedback` 규칙이 본인·운영자 밖의 읽기를 막는다 — **다른 사용자에게 보이는 경로가 없다.** 채팅·댓글·게시 기능도 없다 |
 | 사용자 생성 콘텐츠 | **다른 사용자에게 보이는 것은 없다**(2026-11-21 갱신) | 동기되는 것은 본인 학습 기록뿐이고 Firestore 규칙이 **본인만** 읽고 쓴다. D2 의 의견도 같은 경로라 **운영자만** 읽는다 — UGC 정책이 정의하는 「다른 사용자에게 보이는 콘텐츠」가 아니다(로드맵 §5-③) |
-| 위치 공유 | 없음 | 위치 패키지 0건 · 권한은 `INTERNET`·`WAKE_LOCK`·`FOREGROUND_SERVICE`·`FOREGROUND_SERVICE_MEDIA_PLAYBACK` 넷이고 위치 권한이 없다 |
+| 위치 공유 | 없음 | 앱 소스에 직접 선언한 권한은 `INTERNET`·`WAKE_LOCK`·`FOREGROUND_SERVICE`·`FOREGROUND_SERVICE_MEDIA_PLAYBACK`이다. 의존성이 추가하는 권한이 있으므로 제출할 AAB의 최종 권한 목록에서 위치 권한 유무를 별도로 확인한다. |
 | 디지털 구매·결제 | 없음 | `in_app_purchase` 등 결제 패키지 0건 |
 | 광고 | 없음 | 광고 SDK 0건(`legal_pages_test` 가 부재를 고정) |
 | 외부 인터넷 | 링크를 누르면 **기기 기본 브라우저**로 연다(AWS 공식 문서 등). 앱 안 웹뷰는 없다 | `open_link_io.dart` 의 `LaunchMode.externalApplication` · 웹뷰 패키지 0건 |
-| 계정 | 선택 사항. Google 로그인으로 기기 간 동기만 한다 | 로그인 없이 모든 기능을 쓸 수 있다 |
+| 계정 | 학습·모의고사는 로그인 없이 이용 가능 | 기기 간 동기와 의견 전송에는 Google 로그인이 필요하다. 문항 오류 신고도 의견 전송에 포함된다. |
 
 ⚖️ **등급은 IARC 가 계산**하므로 여기서 미리 단정하지 않는다 — 요약 화면의 결과를 그대로 받는다. 처리방침의 「만 18세 이상 성인 대상」은 **타겟층** 답(§3-3)과 맞춘 것이고 콘텐츠 등급과는 별개다.
 

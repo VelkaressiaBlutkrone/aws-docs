@@ -24,7 +24,7 @@ class CertToolsSection extends StatelessWidget {
   final List<ContentEntry> entries;
 
   /// 오답노트에 남은 문항 수. 0 이면 열 것이 없어 줄을 잠근다.
-  final int wrongCount;
+  final int? wrongCount;
   final int attemptCount;
 
   /// 들을 수 있는 강의 수(재생할 수 없는 빌드면 0). 0 이면 줄을 그리지 않는다.
@@ -55,8 +55,12 @@ class CertToolsSection extends StatelessWidget {
         _Tool(
             AppIcons.toolReview,
             '오답노트',
-            wrongCount > 0 ? '틀린 $wrongCount문항 다시 풀기' : '틀린 문항이 없습니다',
-            wrongCount > 0 ? '/cert/$code/review' : null),
+            switch (wrongCount) {
+              null => '오답 수를 확인하려면 다시 불러오세요',
+              0 => '틀린 문항이 없습니다',
+              _ => '틀린 $wrongCount문항 다시 풀기',
+            },
+            wrongCount == 0 ? null : '/cert/$code/review'),
         _Tool(AppIcons.toolReport, '약점 리포트', 'Task별 정답률',
             '/cert/$code/report'),
       ],

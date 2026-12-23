@@ -50,6 +50,17 @@ class FakeAudioBackend implements AudioBackend {
 }
 
 void main() {
+  test('이전 음원의 늦은 play 거절은 새 음원을 오류로 바꾸지 않는다', () async {
+    final backend = FakeAudioBackend()..rejectPlay = true;
+    final c = AudioController(backend: backend)..load('a');
+    addTearDown(backend.dispose);
+    addTearDown(c.dispose);
+    final pending = c.play();
+    c.load('b');
+    await pending;
+    expect(c.state, PlaybackState.loading);
+  });
+
   test('초기 상태는 idle', () {
     final c = AudioController(backend: FakeAudioBackend());
     expect(c.state, PlaybackState.idle);
