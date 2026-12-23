@@ -49,14 +49,14 @@ class SyncController extends ChangeNotifier {
         _idleIntervalCap = idleIntervalCap,
         _onAppResume = onAppResume,
         _local = local,
-        _svc = SyncService(local: local, cloud: cloud, nowMs: nowMs);
+        _nowMs = nowMs;
 
   final AuthService _auth;
   final CloudStore _cloud;
 
   /// 로컬 저장소 — 계정 삭제(A7)가 이 기기의 기록과 동기 사이드카를 지울 때 쓴다.
   final KvBackend _local;
-  final SyncService _svc;
+  final int Function()? _nowMs;
 
   /// signed-in 동안 멱등 reconcile을 재실행할 주기. null이면 주기 트리거 off.
   final Duration? _syncInterval;
@@ -85,7 +85,10 @@ class SyncController extends ChangeNotifier {
   AuthUser? _user;
   SyncStatus _status = SyncStatus.off;
   String? _signInError;
-  bool _busy = false;
+  SyncService? _active;
+  // 인증 알림이 연달아 와도 전송 중인 쓰기의 완료를 모든 전환이 기다린다.
+  Future<void>? _stopping;
+  bool _deleting = false;
   bool _pending = false;
   // Guard: signIn/signOut already handle _onUser directly; skip the stream echo.
   bool _explicitTransition = false;
@@ -110,6 +113,7 @@ class SyncController extends ChangeNotifier {
   String? get signInError => _signInError;
 
   Future<void> signIn() async {
+    if (_deleting || _explicitTransition || _disposed) return;
     _explicitTransition = true;
     if (_signInError != null) {
       _signInError = null;
@@ -117,12 +121,12 @@ class SyncController extends ChangeNotifier {
     }
     try {
       await _auth.signInWithGoogle();
-      await _onUser(_auth.current);
     } catch (e, st) {
       // ⚠️ 호출부가 Future를 버린다(`onPressed: ctrl.signIn`) — 던지면 unhandled async
       // error가 되고 화면은 아무 변화가 없어 버튼이 고장난 것처럼 보인다. Android에서는
       // 자격 증명 없음·설정 오류가 흔한 경로다(A4). 삼키지도 않는다 — 로그 + 화면 문구.
       appLog('Google 로그인 실패: $e\n$st');
+      if (_disposed) return;
       // 설정 오류도 취소로 오므로(2026-12-03) 완료되지 않은 로그인은 실패로 단정하지
       // 않되 알린다. 실패에는 원인 코드를 붙여 캡처만으로 원인을 가를 수 있게 한다.
       _signInError = e is GoogleSignInNotCompleted
@@ -130,9 +134,12 @@ class SyncController extends ChangeNotifier {
               '화면을 캡처해 info@leva.ai.kr 로 알려 주세요.'
           : '로그인 실패 — 다시 시도해 주세요 (원인: ${signInFailureReason(e)})';
       notifyListeners();
+      return;
     } finally {
       _explicitTransition = false;
     }
+    // 인증은 끝났다. 첫 화해가 지연돼도 삭제·로그아웃은 즉시 가능해야 한다.
+    if (!_disposed) await _onUser(_auth.current);
   }
 
   /// 계정과 데이터를 지운다 — **재인증 → 클라우드 문서 → Auth 계정 → 로컬 기록** (A7).
@@ -149,12 +156,15 @@ class SyncController extends ChangeNotifier {
   /// 지운다.** 계정 삭제는 이 기기를 동기 미경험 상태로 되돌려야 한다.
   Future<bool> deleteAccount() async {
     final uid = _auth.current?.uid;
-    if (uid == null) return false;
-
-    if (!await _auth.reauthenticate()) return false;
-
-    _explicitTransition = true;
+    if (uid == null || _deleting || _explicitTransition || _disposed) {
+      return false;
+    }
+    _deleting = true;
     try {
+      if (!await _auth.reauthenticate() || _auth.current?.uid != uid) {
+        return false;
+      }
+      _explicitTransition = true;
       // 1) ⚠️⚠️ **동기를 먼저 멈춘다.** 문서를 지우면 `watchCollection`이 변경을
       //    내보내고 그 구독이 `sync()`를 돌려 **삭제 도중에 reconcile이 끼어든다** —
       //    로컬 데이터를 클라우드에 다시 써서 방금 지운 문서를 되살릴 수 있고, Auth
@@ -175,19 +185,24 @@ class SyncController extends ChangeNotifier {
       }
 
       // 3) Auth 계정 — 이 뒤로는 그 uid의 문서를 지울 수 없다.
+      if (_auth.current?.uid != uid) {
+        throw StateError('삭제 중 로그인 계정이 변경되었습니다.');
+      }
       await _auth.deleteAccount();
     } finally {
+      _deleting = false;
       _explicitTransition = false;
     }
 
     // 4) 이 기기의 기록 + 사이드카(위 주석).
     resetAll(backend: _local);
     _local.write(SyncMeta.key, '');
-    notifyListeners();
+    if (!_disposed) notifyListeners();
     return true;
   }
 
   Future<void> signOut() async {
+    if (_deleting || _explicitTransition || _disposed) return;
     _explicitTransition = true;
     try {
       await _auth.signOut();
@@ -199,13 +214,18 @@ class SyncController extends ChangeNotifier {
 
   Future<void> _onUser(AuthUser? u) async {
     final gen = ++_gen;
+    final previous = _active;
+    _active = null;
+    _pending = false;
     _user = u;
     _teardownTriggers();
-    if (u == null) {
-      _pending = false; // 로그아웃: 큐된 재동기 요청은 무의미
-      _set(SyncStatus.off);
-      return;
+    final stopped = _stopping ??= previous?.cancel();
+    if (u == null) _set(SyncStatus.off);
+    if (stopped != null) {
+      await stopped;
+      if (_stopping == stopped) _stopping = null;
     }
+    if (gen != _gen || u == null) return;
     await sync(); // 초기 화해
     if (gen != _gen) return; // 추월당한 스테일 전환은 watch/timer 부착 금지
     _startWatches(u.uid); // 클라우드 변경 수신
@@ -268,29 +288,34 @@ class SyncController extends ChangeNotifier {
   /// 멱등 reconcile. 재진입 가드: 진행 중이면 pending 표시 후 1회 재실행.
   Future<void> sync() async {
     final u = _user;
-    if (u == null) return;
-    if (_busy) {
+    // 전환 도중의 복귀 신호는 _onUser의 초기 동기화가 처리한다.
+    if (u == null || _disposed || _stopping != null) return;
+    if (_active != null) {
       _pending = true;
       return;
     }
-    _busy = true;
+    final round = SyncService(local: _local, cloud: _cloud, nowMs: _nowMs);
+    _active = round;
     _set(SyncStatus.syncing);
     try {
-      final mutated = await _svc.reconcileAll(u.uid);
+      final mutated = await round.reconcileAll(u.uid);
+      if (_active != round) return;
       _applyIdleBackoff(mutated: mutated);
       _set(SyncStatus.idle);
     } catch (_) {
+      if (_active != round) return;
       // 실패한 회차는 "변경 없음"으로 보지 않는다 — 다음 틱을 늦추면 복구가 느려진다.
       _applyIdleBackoff(mutated: true);
       _set(SyncStatus.error);
     } finally {
-      _busy = false;
-      if (_pending) {
-        _pending = false;
-        await sync();
-      } else {
-        // 틱을 한 번 쓰고 다음 것을 건다(주기 트리거가 켜져 있을 때만).
-        _scheduleNextTick();
+      if (_active == round) {
+        _active = null;
+        if (_pending) {
+          _pending = false;
+          await sync();
+        } else {
+          _scheduleNextTick();
+        }
       }
     }
   }
@@ -345,6 +370,8 @@ class SyncController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    unawaited(_active?.cancel());
+    _active = null;
     _gen++; // 비행 중 _onUser가 깨어나도 부착 못 하게
     _authSub?.cancel();
     _resumeSub?.cancel();

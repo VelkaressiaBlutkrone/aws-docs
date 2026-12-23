@@ -26,6 +26,10 @@ class LecturePlaylist extends ChangeNotifier {
   List<ContentEntry> _queue = const <ContentEntry>[];
   int _index = 0;
   String _certCode = '';
+  // 목록의 첫 행은 이전 목록과 인덱스가 같다. 실제로 준비한 음원과
+  // 재생 요청 여부를 따로 기억해, 준비만 한 강의도 첫 탭에서 재생한다.
+  String? _loadedSrc;
+  bool _prepared = false;
   PlayMode _mode = PlayMode.autoAll;
   PlaybackState _lastState = PlaybackState.idle;
 
@@ -50,22 +54,32 @@ class LecturePlaylist extends ChangeNotifier {
     _queue = tracks;
     _certCode = certCode;
     _index = tracks.isEmpty ? 0 : startIndex.clamp(0, tracks.length - 1);
+    if (_loadedSrc != null && current?.lectureAudioSrc != _loadedSrc) {
+      _controller.pause();
+      if (current != null) _loadCurrent(prepareOnly: true);
+    }
     notifyListeners();
   }
 
-  /// 학습문서 진입 — 비중단 규칙: idle일 때만 해당 트랙 load(준비). 재생/일시정지
-  /// 중이면 컨트롤러를 건드리지 않는다(연속성). 큐 cert만 정합.
+  void _loadCurrent({bool prepareOnly = false}) {
+    _loadedSrc = current!.lectureAudioSrc;
+    _prepared = prepareOnly;
+    _controller.load(_loadedSrc!);
+  }
+
+  /// 읽을 문서만 바꿀 때는 듣던 강의와 잠금화면 제목을 함께 유지한다.
   void openDoc(String certCode, String taskId) {
+    if (!_prepared && _controller.state != PlaybackState.idle) return;
     if (certCode != _certCode) {
-      setQueue(certCode, approvedAudioEntries(certCode));
+      final tracks = approvedAudioEntries(certCode);
+      setQueue(certCode, tracks,
+          startIndex: tracks.indexWhere((e) => e.taskId == taskId));
     }
-    if (_controller.state == PlaybackState.idle) {
-      final i = _queue.indexWhere((e) => e.taskId == taskId);
-      if (i >= 0) _index = i;
-      final src = current?.lectureAudioSrc;
-      if (src != null) _controller.load(src);
-      notifyListeners();
-    }
+    final i = _queue.indexWhere((e) => e.taskId == taskId);
+    if (i < 0 || _loadedSrc == _queue[i].lectureAudioSrc) return;
+    _index = i;
+    _loadCurrent(prepareOnly: true);
+    notifyListeners();
   }
 
   /// 명시적 트랙 변경 — 그 트랙 load 후 play(사용자 제스처 동기 진입).
@@ -74,15 +88,18 @@ class LecturePlaylist extends ChangeNotifier {
   void select(int i) {
     if (_queue.isEmpty) return;
     final target = i.clamp(0, _queue.length - 1);
-    if (target == _index &&
+    if (target == _index && _loadedSrc == _queue[target].lectureAudioSrc &&
         _controller.state != PlaybackState.idle &&
         _controller.state != PlaybackState.ended &&
         _controller.state != PlaybackState.error) {
-      if (_controller.state == PlaybackState.paused) _controller.play();
+      if (_prepared || _controller.state == PlaybackState.paused) {
+        _prepared = false;
+        _controller.play();
+      }
       return;
     }
     _index = target;
-    _controller.load(current!.lectureAudioSrc);
+    _loadCurrent();
     _controller.play();
     notifyListeners();
   }
@@ -106,7 +123,7 @@ class LecturePlaylist extends ChangeNotifier {
   void playPause() {
     if (_controller.state == PlaybackState.playing) {
       _controller.pause();
-    } else if (_controller.state == PlaybackState.idle) {
+    } else if (_prepared || _controller.state == PlaybackState.idle) {
       // 아직 아무것도 불러오지 않았다(자격증 오디오 페이지 진입 직후) — 소스 없는 play 는
       // 아무 일도 하지 않으므로 현재 트랙을 불러와 재생한다(2026-12-03 에뮬레이터 실측).
       select(_index);
@@ -128,10 +145,11 @@ class LecturePlaylist extends ChangeNotifier {
   }
 
   void _onControllerChange() {
+    if (_controller.state == PlaybackState.playing) _prepared = false;
     notifyListeners(); // 재생 상태 변화 재방출
     final s = _controller.state;
     final wasEnded = _lastState == PlaybackState.ended;
-    if (s == PlaybackState.ended && !wasEnded) _handleEnded();
+    if (s == PlaybackState.ended && !wasEnded && !_prepared) _handleEnded();
     _lastState = s; // _handleEnded() 후 갱신 — ended 재진입 가드가 동기 연속 emit에도 작동하도록
   }
 
@@ -152,7 +170,7 @@ class LecturePlaylist extends ChangeNotifier {
   void _restartCurrent() {
     final c = current;
     if (c == null) return;
-    _controller.load(c.lectureAudioSrc);
+    _loadCurrent();
     _controller.play();
   }
 

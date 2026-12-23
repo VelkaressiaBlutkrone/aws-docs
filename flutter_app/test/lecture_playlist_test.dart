@@ -59,6 +59,52 @@ void main() {
     fake = _Fake();
     ctrl = AudioController(backend: fake);
     pl = LecturePlaylist(controller: ctrl);
+    addTearDown(fake.dispose);
+    addTearDown(ctrl.dispose);
+    addTearDown(pl.dispose);
+  });
+
+  for (final from in ['CLF-C02', 'SAA-C03']) {
+    final to = from == 'CLF-C02' ? 'SAA-C03' : 'CLF-C02';
+    for (final event in [AudioEvent.playing, AudioEvent.paused]) {
+      for (final bar in [true, false]) {
+        test('$from → $to, $event, 하단 버튼=$bar 첫 음원과 다음 곡 일치', () async {
+          pl.setQueue(from, approvedAudioEntries(from));
+          pl.select(1);
+          fake.emit(event);
+          await Future<void>.delayed(Duration.zero);
+          final next = approvedAudioEntries(to);
+          pl.setQueue(to, next);
+          expect(fake.playCalls, 1, reason: '화면 전환만으로 재생하지 않는다');
+          expect(pl.index, 0);
+          expect(pl.currentTitle, next.first.title);
+          if (bar) {
+            pl.playPause();
+          } else {
+            pl.select(0);
+          }
+          expect(fake.src, next.first.lectureAudioSrc);
+          expect(fake.playCalls, 2);
+          expect(fake.loads, 2);
+          fake.emit(AudioEvent.playing);
+          fake.emit(AudioEvent.ended);
+          await Future<void>.delayed(Duration.zero);
+          expect(fake.src, next[1].lectureAudioSrc);
+          expect(pl.index, 1);
+        });
+      }
+    }
+  }
+
+  test('다른 자격증 문서를 읽어도 재생 중인 제목과 음원을 보존한다', () async {
+    pl.setQueue('CLF-C02', tracks);
+    pl.select(2);
+    fake.emit(AudioEvent.playing);
+    await Future<void>.delayed(Duration.zero);
+    pl.openDoc('SAA-C03', 'saa-t1-1');
+    expect(pl.current, tracks[2]);
+    expect(fake.src, tracks[2].lectureAudioSrc);
+    expect(fake.loads, 1);
   });
 
   test('setQueue: 큐·인덱스 설정, 자동재생 안 함', () {

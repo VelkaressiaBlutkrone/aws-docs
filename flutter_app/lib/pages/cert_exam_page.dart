@@ -38,6 +38,7 @@ class CertExamPage extends StatefulWidget {
     required this.cert,
     this.weighted = false,
     this.backend,
+    this.loadString,
   });
   final Certification cert;
   final bool weighted;
@@ -47,6 +48,7 @@ class CertExamPage extends StatefulWidget {
   /// 검증할 때만 주입한다 — VM의 `defaultBackend()`는 호출마다 별도 MemoryBackend라
   /// 주입구 없이는 심은 세션을 페이지가 볼 수 없다.
   final KvBackend? backend;
+  final AssetStringLoader? loadString;
 
   @override
   State<CertExamPage> createState() => _CertExamPageState();
@@ -55,11 +57,17 @@ class CertExamPage extends StatefulWidget {
 class _CertExamPageState extends State<CertExamPage> {
   late final _store = ExamSessionStore(backend: widget.backend);
   late final _history = HistoryStore(backend: widget.backend);
-  late Future<_MockLoad> _future = _load(); // 재할당은 에러 재시도에서만
+  Future<_MockLoad>? _future; // 재할당은 에러 재시도에서만
   _RunParams? _running;
 
   String get _examId =>
       'exam:${widget.cert.code}-${widget.weighted ? 'weak' : 'mock'}';
+
+  void _retry() {
+    setState(() {
+      _future = null;
+    });
+  }
 
   Future<_MockLoad> _load() async {
     final readiness = examWeightedCapacityStatus(widget.cert.code);
@@ -111,7 +119,9 @@ class _CertExamPageState extends State<CertExamPage> {
     final taskOrder = <String>[];
     final taskPool = <String, List<Question>>{};
     // 공용 로더가 문항 0 Task 생략·병렬 로드·순서 보존을 담당한다(리뷰 M-4).
-    for (final l in await loadQuestionBanks(entries)) {
+    final load = widget.loadString ?? rootBundle.loadString;
+    final loaded = await loadQuestionBanks(entries, loadString: load);
+    for (final l in loaded.banks) {
       banks.add(l.bank);
       taskOrder.add(l.entry.taskId);
       taskPool[l.entry.taskId] = l.bank.questions;
@@ -120,28 +130,26 @@ class _CertExamPageState extends State<CertExamPage> {
       }
     }
     final pool = groupByDomain(banks);
-    final all = [for (final b in banks) ...b.questions];
+    final sufficient = readiness.requiredByDomain.entries.every(
+      (d) => (pool[d.key]?.length ?? 0) >= d.value,
+    );
     // `indexById`로 만들던 ID 색인은 더 이상 필요 없다 — 복원이 스냅샷만 쓰므로
     // 현재 뱅크에서 문항을 ID로 되찾는 단계가 사라졌다(설계 §4.7).
 
-    var weights = <int, int>{};
+    final policy = kExamReadinessRequirements[widget.cert.code]!;
     var domainNames = <int, String>{};
     ExamOverview? overview;
     try {
-      final gRaw = await rootBundle.loadString(
+      final gRaw = await load(
         'assets/exam_guides/${widget.cert.code}.json',
       );
       final guide = ExamGuide.fromJson(
         json.decode(gRaw) as Map<String, dynamic>,
       );
       overview = guide.overview;
-      weights = {for (final d in guide.domains) d.no: d.weightPct};
       domainNames = {for (final d in guide.domains) d.no: d.name};
     } catch (_) {
       overview = null;
-    }
-    if (weights.isEmpty) {
-      weights = {for (final d in pool.keys) d: 1}; // 균등 폴백
     }
 
     // 약점 가중은 약점 모드에서만 계산(도메인 모드는 불필요).
@@ -156,23 +164,23 @@ class _CertExamPageState extends State<CertExamPage> {
       taskWeights = weightByTaskFromReport(report);
     }
 
-    // 복원 후보는 위에서 이미 처리했다 — 여기 도달했다는 건 진행 세션이 없다는 뜻이다.
-    // 개정 감지(`bankFingerprint`·`restoreOrdered`)는 스냅샷 도입으로 불필요해졌다:
-    // 복원이 에셋을 읽지 않으므로 대조할 대상 자체가 없다(설계 §3에서 감지 안 기각).
+    // 가이드가 누락돼도 개방 판정과 동일한 정책으로 출제한다.
     return _MockLoad(
       pool: pool,
-      weights: weights,
+      weights: policy.weightByDomain,
       taskPool: taskPool,
       taskWeights: taskWeights,
       overview: overview,
       domainNames: domainNames,
-      total: all.length,
+      total: taskByQuestionId.length,
+      missing: loaded.failed.length,
+      sufficient: sufficient,
       restorable: restorable,
     );
   }
 
-  int _targetN(ExamOverview? o) =>
-      (o?.scoredQuestions ?? 50) + (o?.unscoredQuestions ?? 15);
+  int get _targetN =>
+      kExamReadinessRequirements[widget.cert.code]!.practiceQuestionCount;
 
   /// 풀던 시험이 있을 때의 「새로 시작」. 저장된 답과 남은 시간이 사라지므로 확인받는다.
   Future<void> _confirmStartFresh(_MockLoad d) async {
@@ -203,13 +211,13 @@ class _CertExamPageState extends State<CertExamPage> {
         ? buildSampledExam<String>(
             poolByKey: d.taskPool,
             weightByKey: d.taskWeights,
-            n: _targetN(d.overview),
+            n: _targetN,
             rng: rng,
           )
         : buildMockExam(
             poolByDomain: d.pool,
             weightByDomain: d.weights,
-            n: _targetN(d.overview),
+            n: _targetN,
             rng: rng,
           );
     final orders = randomOptionOrders(sampled, rng); // 선택지 셔플(스펙 §3.2)
@@ -315,7 +323,7 @@ class _CertExamPageState extends State<CertExamPage> {
         title: widget.weighted ? '약점 집중 모의고사' : '통합 모의고사',
       ),
       body: FutureBuilder<_MockLoad>(
-        future: _future,
+        future: _future ??= _load(),
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
             return const Center(child: LoadingView(label: '모의고사를 준비하고 있습니다…'));
@@ -326,7 +334,7 @@ class _CertExamPageState extends State<CertExamPage> {
             return Center(
               child: ErrorView(
                 message: '모의고사를 준비하지 못했습니다.',
-                onRetry: () => setState(() => _future = _load()),
+                onRetry: _retry,
                 onHome: () => context.go('/'),
               ),
             );
@@ -360,11 +368,18 @@ class _CertExamPageState extends State<CertExamPage> {
               ),
             );
           }
-          if (data.total == 0) {
-            return const Center(
-              child: EmptyView(
-                title: '검증된 문항이 아직 없습니다.',
-                description: '문항이 사람 검수를 통과하면 모의고사가 열립니다.',
+          if (!data.sufficient) {
+            return _scrollCenter(
+              context,
+              _withResume(
+                ErrorView(
+                  message: '모의고사를 준비하지 못했습니다.',
+                  description: '문항 파일 ${data.missing}개를 불러오지 못해 '
+                      '도메인별 출제 수량이 부족합니다.',
+                  onRetry: _retry,
+                  onHome: () => context.go('/'),
+                ),
+                data.restorable,
               ),
             );
           }
@@ -458,7 +473,7 @@ class _CertExamPageState extends State<CertExamPage> {
   Widget _startScreen(BuildContext context, _MockLoad d) {
     final c = context.c;
     final t = Theme.of(context).textTheme;
-    final target = _targetN(d.overview);
+    final target = _targetN;
     final cap = target < d.total ? target : d.total;
     // 실제 타이머(examDurationSec, count=cap)와 동일 기준으로 표시 — 풀 부족 시 오도 방지.
     final mins =
@@ -489,10 +504,20 @@ class _CertExamPageState extends State<CertExamPage> {
               const SizedBox(height: Gap.sm),
               Text(
                 widget.weighted
-                    ? '지금까지 자주 틀린 Task가 더 자주 출제됩니다. 전체 검증 문항 풀(${d.total}개) 기반.'
-                    : '자격증 전체 검증 문항 풀(${d.total}개)에서 공식 도메인 비중을 앱의 ${_targetN(d.overview)}문항 연습 세트에 적용해 출제합니다.',
+                    ? '불러온 검증 문항 ${d.total}개 중 자주 틀린 Task를 더 많이 출제합니다.'
+                    : '불러온 검증 문항 ${d.total}개에서 공식 도메인 비중에 따라 $_targetN문항을 출제합니다.',
                 style: t.bodyMedium,
               ),
+              if (d.missing > 0) ...[
+                const SizedBox(height: Gap.sm),
+                Text('문항 파일 ${d.missing}개를 불러오지 못했습니다. 해당 Task는 이번 시험에서 제외됩니다.'),
+                TextButton(
+                  onPressed: _retry,
+                  child: const Text('다시 시도'),
+                ),
+              ],
+              if (d.overview == null)
+                const Text('시험 가이드를 불러오지 못해 연습용 제한 시간(문항당 84초)을 적용합니다.'),
               const SizedBox(height: Gap.lg),
               _infoRow(c, t, '문항 수', '$cap문항'),
               _infoRow(c, t, '제한 시간', '$mins분'),
@@ -625,6 +650,8 @@ class _MockLoad {
     required this.overview,
     required this.domainNames,
     required this.total,
+    required this.missing,
+    required this.sufficient,
     required this.restorable,
   }) : readiness = null,
        capacityLocked = false,
@@ -642,6 +669,8 @@ class _MockLoad {
        overview = null,
        domainNames = const <int, String>{},
        total = 0,
+       missing = 0,
+       sufficient = false,
        capacityLocked = true,
        attemptLocked = false;
 
@@ -656,6 +685,8 @@ class _MockLoad {
        overview = null,
        domainNames = const <int, String>{},
        total = 0,
+       missing = 0,
+       sufficient = false,
        capacityLocked = false,
        attemptLocked = true;
 
@@ -668,6 +699,8 @@ class _MockLoad {
   /// 공식 도메인 이름. 잠금 경로는 가이드를 읽지 않아 비어 있고, 결과는 번호만 표시한다.
   final Map<int, String> domainNames;
   final int total;
+  final int missing;
+  final bool sufficient;
   final _Restorable? restorable;
   final ExamReadinessStatus? readiness;
   final bool capacityLocked;

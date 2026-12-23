@@ -468,15 +468,19 @@ void main() {
       expect(src, isNot(contains('svc.AudioServiceConfig(')));
     });
 
-    test('정지는 재생 중 상태에서 idle 로 한 번에 내려간다', () async {
-      // 플러그인은 한 `setState` 안에서 「재생 → 멈춤」(포그라운드 해제)을 먼저 처리하고
-      // 「→ idle」(알림 취소 + stopSelf)을 뒤에 처리한다. 사이에 paused 가 끼면 첫 처리가
-      // 그 이벤트에서 일어나 순서는 같지만, 끼지 않아도 되도록 idle 은 playing=false 다.
+    test('직접 정지는 재생 → 일시정지 → idle 순서로 전달한다', () async {
       final h = LectureAudioHandler();
       final backend = AudioServiceSessionBackend(h);
       backend.setPlaybackState(MediaPlaybackState.playing);
       expect(h.playbackState.value.playing, isTrue);
+      final states = h.playbackState.take(3).toList();
       await h.stop();
+      expect((await states.timeout(const Duration(seconds: 1)))
+          .map((s) => (s.processingState, s.playing)), [
+        (svc.AudioProcessingState.ready, true),
+        (svc.AudioProcessingState.ready, false),
+        (svc.AudioProcessingState.idle, false),
+      ]);
       expect(h.playbackState.value.processingState,
           svc.AudioProcessingState.idle);
       expect(h.playbackState.value.playing, isFalse);

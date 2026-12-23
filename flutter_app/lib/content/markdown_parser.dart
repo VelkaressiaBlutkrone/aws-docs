@@ -1,5 +1,22 @@
 import '../models/study_content.dart';
 
+// SAA 검수 원본과 음성 대본의 원문 해시는 보존하고, 독자에게는 보강 날짜와
+// 근거만 보여 준다. 보강 문구와 출처에 붙은 편집 표기에 한정한다.
+final _batchLabel = RegExp(
+  r'보강(?: ?\(갭 (?:`G-[^)]+|배치 B\d[^)]*)\)| — 갭 배치 B[\w-]+\(`G-[^)]+\))(?=\*\*)',
+);
+final _sourceLabel = RegExp(r'\(갭 배치 B\d+[a-z]?: (\d{4}-\d{2}-\d{2})\)');
+
+String _readerLine(String line) => line
+    .replaceAll(_batchLabel, '보강')
+    .replaceAllMapped(_sourceLabel, (m) => '(${m[1]})')
+    .replaceAll(RegExp(r'갭 노트 `G-[\d.-]+`'), '검토 기록')
+    .replaceAll(RegExp(r' \(G-[\d.-]+(?: 보강)?\)'), '')
+    .replaceAll(RegExp(r'\(`G-[\d.-]+`(?:·`G-[\d.-]+`)*\)'), '')
+    .replaceAll(RegExp(r'`G-[\d.-]+` '), '')
+    .replaceAll(RegExp(r'`G-[\d.-]+`는'), '해당 항목은')
+    .replaceAll(RegExp(r'`G-[\d.-]+`~`\d+`의'), '별도 검토 항목의');
+
 /// 우리 학습문서 Markdown 하위집합 파서(스펙 §5). 인식 못 한 줄은
 /// 문단으로 degrade — 절대 throw 하지 않는다.
 StudyContent parseStudyDoc(String raw) {
@@ -54,6 +71,13 @@ StudyContent parseStudyDoc(String raw) {
     if (i < lines.length) i++; // 닫는 ---
   }
 
+  if (fm['certCode'] == 'SAA-C03') {
+    for (var j = i; j < lines.length; j++) {
+      if (lines[j].contains('갭 ') || lines[j].contains('G-')) {
+        lines[j] = _readerLine(lines[j]);
+      }
+    }
+  }
   final blocks = _parseBlocks(lines, i, lines.length);
 
   return StudyContent(

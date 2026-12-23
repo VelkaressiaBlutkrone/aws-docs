@@ -1,6 +1,6 @@
 # 계획 문서 (Plans)
 
-2026-06-05 /office-hours → /plan-eng-review → /plan-ceo-review 세션 산출물.
+아래 표와 착수 조건은 2026-06-05 초기 설계 기록입니다. 당시의 ‘대기’ 표시와 CLF 합격 조건은 현재 작업 상태로 사용하지 않습니다. [제품화 로드맵](2026-11-18-productization-roadmap.md), [작업 목록](../../WORKLIST.md), [코드·문서 대조 결과](../audits/2026-12-23-code-docs-review.md)에서 후속 작업을 확인하세요.
 
 | 문서 | 내용 | 상태 |
 |------|------|------|
