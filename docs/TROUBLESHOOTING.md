@@ -86,30 +86,16 @@ flutter_app/assets/audio/clf/clf-t1-1/lecture.mp3
 
 ## Flutter 분석과 테스트
 
-### `flutter analyze`가 기존 이슈로 실패
+### 정적 분석과 회귀 테스트
 
-최근 확인된 기존 이슈:
+2026-12-23에 Flutter 3.47.2로 `flutter analyze --no-pub`를 실행해 지적 0건을 확인했다. 예전 `cacheExtent`와 `fake_async`, `onAppResume` 경고 3건은 해소됐다. [현재 검증 명령](../README.md)으로 다시 확인한다.
 
-```text
-flutter_app/lib/pages/plan/plan_agenda.dart:226:15
-  deprecated member: cacheExtent
+### 문항 파일을 불러오지 못할 때
 
-flutter_app/test/cloud/sync_controller_test.dart:4:8
-  fake_async dependency warning
-
-flutter_app/test/cloud/sync_controller_test.dart:51:11
-  unused optional parameter: onAppResume
-```
-
-판정:
-
-- 오디오 M1 작업에서 새로 만든 analyze 회귀는 없었다.
-- 위 3건은 별도 정리 대상이다. 문서만 수정한 커밋에서는 Flutter 분석을 다시 막는 원인으로 보지 않는다.
-
-조치:
-
-- 기능 변경 커밋에서는 신규 analyze 경고가 생겼는지 diff 범위와 함께 본다.
-- 문서 전용 커밋은 `git diff --check`로 공백 오류를 우선 확인한다.
+1. 자격증이 준비 중이라면 콘텐츠 인덱스의 정책과 도메인별 등록 수량을 확인한다. 문항이 없는 문서는 요청 대상에서 빠진다.
+2. 누락 안내가 나오면 다시 시도한다. 계속되면 배포한 파일 경로와 JSON의 자격증·Task·도메인·검증 문항 수가 인덱스와 맞는지 확인한다. 하나라도 맞지 않으면 해당 파일을 제외한다.
+3. 실제 배정량이 부족할 때는 새 시험을 시작할 수 없다. 기존 시험은 저장한 문항으로 이어서 풀 수 있다. 오답노트와 리포트는 모든 파일이 복구된 뒤 다시 열어 본다.
+4. 재현에는 `flutter test test/question_banks_test.dart test/cert_exam_restore_test.dart`를 사용한다. 저장된 응시 기록을 지울 필요는 없다.
 
 ### PowerShell 프로필 경고
 
@@ -215,15 +201,14 @@ flutter build web --release --dart-define=audio_lecture=true --base-href /
 
 ### Range 또는 MIME이 맞는지 확인해야 함
 
-배포된 MP3 URL이 있을 때 실행한다.
+공개 승인된 강의의 R2 URL을 사용한다. 아래 예시는 `develop`의 CLF 첫 강의 기준이다. 재합성 브랜치의 해시와 공개본 해시가 다르므로 현재 배포된 버전의 메타데이터로 검사한다.
 
 ```powershell
 cd D:\workspace\awc-docs\flutter_app
-$py = "C:\Users\deepe\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-$expectedSha256 = "audio_meta.json의 audio.sha256 값"
-& $py tool\check_audio_range.py `
-  https://velkaressiablutkrone.github.io/aws-docs/assets/audio/clf/clf-t1-1/lecture.mp3 `
-  --expect-sha256 $expectedSha256
+$meta = Get-Content -Raw assets/audio/clf/clf-t1-1/audio_meta.json | ConvertFrom-Json
+$sha = $meta.audio.sha256
+$url = "https://aws-audio.leva.ai.kr/clf/clf-t1-1/$($sha.Substring(0,8))/lecture.mp3"
+py tool/check_audio_range.py $url --expect-sha256 $sha
 ```
 
 통과 기준:

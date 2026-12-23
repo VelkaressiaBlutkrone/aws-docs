@@ -19,6 +19,10 @@ import 'package:aws_docs/data/history_store.dart' show KvBackend, MemoryBackend;
 import 'package:aws_docs/models/exam_snapshot.dart';
 import 'package:aws_docs/models/question.dart';
 import 'package:aws_docs/pages/cert_exam_page.dart';
+import 'package:aws_docs/pages/cert_detail_page.dart';
+import 'package:aws_docs/pages/report_page.dart';
+import 'package:aws_docs/pages/review_page.dart';
+import 'package:aws_docs/widgets/state_views.dart';
 import 'package:aws_docs/theme/app_theme.dart';
 import 'package:aws_docs/theme/theme_scope.dart';
 import 'package:aws_docs/widgets/app_header.dart';
@@ -112,12 +116,14 @@ Future<void> _pump(
   String code,
   KvBackend backend, {
   Size size = const Size(1400, 2400),
+  Future<String> Function(String)? loadString,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-      _wrap(CertExamPage(cert: certByCode(code)!, backend: backend)));
+      _wrap(CertExamPage(cert: certByCode(code)!, backend: backend,
+          loadString: loadString)));
   await tester.pump();
   await tester.pumpAndSettle(
     const Duration(milliseconds: 100),
@@ -128,6 +134,81 @@ Future<void> _pump(
 
 void main() {
   setUp(rootBundle.clear);
+
+  testWidgets('모든 문항 로드 실패 시 재시도와 별개로 이어풀기 가능', (tester) async {
+    final b = MemoryBackend();
+    ExamSessionStore(backend: b).saveSnapshot(_snapshot('CLF-C02'));
+    await _pump(tester, 'CLF-C02', b, loadString: (_) async => throw StateError('offline'));
+    expect(find.byType(ErrorView), findsOneWidget);
+    expect(find.text('다시 시도'), findsOneWidget);
+    await tester.tap(find.text('이어서 풀기'));
+    await tester.pumpAndSettle();
+    expect(find.text('스냅샷 전용 문항'), findsOneWidget);
+  });
+
+  testWidgets('한 도메인만 빠져도 시작을 막고 복구되면 재시도 가능', (tester) async {
+    var missing = true;
+    await _pump(tester, 'CLF-C02', MemoryBackend(), loadString: (key) async {
+      if (missing && key.contains('/clf/t1-')) throw StateError('누락');
+      return rootBundle.loadString(key);
+    });
+    expect(find.byType(ErrorView), findsOneWidget);
+    expect(find.text('시작'), findsNothing);
+    missing = false;
+    await tester.tap(find.text('다시 시도'));
+    await tester.pumpAndSettle();
+    expect(find.text('시작'), findsOneWidget);
+  });
+
+  testWidgets('배정량이 충분하면 누락 안내 후 남은 파일로 출제', (tester) async {
+    final b = MemoryBackend();
+    await _pump(tester, 'CLF-C02', b, loadString: (key) async {
+      if (key.contains('/clf/t1-1.')) throw StateError('누락');
+      return rootBundle.loadString(key);
+    });
+    expect(find.textContaining('문항 파일 1개'), findsOneWidget);
+    await tester.tap(find.text('시작'));
+    await tester.pumpAndSettle();
+    final s = ExamSessionStore(backend: b).loadSnapshot('exam:CLF-C02-mock')!;
+    expect(s.questions, hasLength(65));
+    expect(s.questions.any((q) => q.examGuideTaskId == 'clf-t1-1'), isFalse);
+  });
+
+  testWidgets('가이드 누락 시에도 AIP는 75문항과 등록 비중을 유지한다', (tester) async {
+    final b = MemoryBackend();
+    await _pump(tester, 'AIP-C01', b, loadString: (key) async {
+      if (key.contains('/exam_guides/')) throw StateError('가이드 누락');
+      return rootBundle.loadString(key);
+    });
+    expect(find.textContaining('도메인 1 31%'), findsOneWidget);
+    expect(find.text('105분'), findsOneWidget);
+    await tester.tap(find.text('시작'));
+    await tester.pumpAndSettle();
+    final s = ExamSessionStore(backend: b).loadSnapshot('exam:AIP-C01-mock')!;
+    expect(s.questions, hasLength(75));
+    expect(s.durationSec, 105 * 60);
+    expect(s.questions.where((q) => q.examGuideTaskId.startsWith('aip-t1-')), hasLength(23));
+  });
+
+  testWidgets('오답 통계 불완전 시 상세는 접근을 유지하고 통계 화면은 재시도 제공', (tester) async {
+    _injectCapacityShortfall();
+    final cert = certByCode(_lockedCode)!;
+    tester.view.physicalSize = const Size(1400, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_wrap(CertDetailPage(cert: cert)));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('오답 수를 확인'), findsOneWidget);
+    for (final page in [ReviewListPage(cert: cert), ReportPage(cert: cert)]) {
+      await tester.pumpWidget(_wrap(page));
+      await tester.pumpAndSettle();
+      expect(find.byType(ErrorView), findsOneWidget);
+      expect(find.text('다시 시도'), findsOneWidget);
+      await tester.tap(find.text('다시 시도'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
 
   test('전제: 주입구로 capacity 미충족을 만들 수 있고, 실제 CLF-C02는 충족이다', () {
     // 아래 게이트 테스트가 기대는 사실 — 바뀌면 그 테스트부터 다시 읽어야 한다.

@@ -38,7 +38,7 @@ class ReviewListPage extends StatefulWidget {
 
 class _ReviewListPageState extends State<ReviewListPage> {
   late final _history = HistoryStore(backend: widget.backend);
-  late Future<_ReviewLoad> _future = _load();
+  Future<_ReviewLoad>? _future;
   _ReviewRun? _running;
 
   Future<_ReviewLoad> _load() async {
@@ -53,7 +53,8 @@ class _ReviewListPageState extends State<ReviewListPage> {
       taskOrder.add(e.taskId);
     }
     // 뱅크는 공용 로더로 — 문항 0 Task 생략(404 방지) + 병렬 + 순서 보존(리뷰 M-4).
-    for (final l in await loadQuestionBanks(entries)) {
+    final loaded = await loadQuestionBanks(entries);
+    for (final l in loaded.completeBanks) {
       for (final q in l.bank.questions) {
         byId[q.id] = q;
         taskByQuestionId[q.id] = l.entry.taskId;
@@ -126,7 +127,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
   /// 복습을 닫고 졸업을 반영한 목록으로.
   void _backToList() => setState(() {
         _running = null;
-        _future = _load();
+        _future = null;
       });
 
   /// 결과 화면의 점수 아래 — 이 화면의 관심사는 점수보다 무엇이 졸업했는가다.
@@ -171,7 +172,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
     resetCert(widget.cert.code);
     setState(() {
       _running = null;
-      _future = _load();
+      _future = null;
     });
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -204,7 +205,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
         ],
       ),
       body: FutureBuilder<_ReviewLoad>(
-        future: _future,
+        future: _future ??= _load(),
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
             return const Center(
@@ -215,7 +216,9 @@ class _ReviewListPageState extends State<ReviewListPage> {
             return Center(
               child: ErrorView(
                 message: '오답노트를 불러오지 못했습니다.',
-                onRetry: () => setState(() => _future = _load()),
+                onRetry: () => setState(() {
+                  _future = null;
+                }),
                 onHome: () => context.go('/'),
               ),
             );

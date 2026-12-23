@@ -4,13 +4,14 @@ import '../models/attempt_record.dart';
 /// 자산/스토어 로드는 호출측 책임 — 모듈은 입력만으로 계산.
 class StudyProgress {
   const StudyProgress({
-    required this.viewedCount,
+    required this.viewedTaskIds,
     required this.totalDocs,
     required this.bestRatePct,
     required this.lastAttemptIso,
   });
 
-  final int viewedCount; // 현재 인덱스에 존재하는 열람 Task 수(stale 제외)
+  final Set<String> viewedTaskIds;
+  int get viewedCount => viewedTaskIds.length;
   final int totalDocs; // 현재 인덱스 총 문서 수
   final int? bestRatePct; // 비-review 이력 최고 정답률(%), 없으면 null
   final String? lastAttemptIso; // 마지막 비-review 응시일(ISO), 없으면 null
@@ -24,7 +25,7 @@ class StudyProgress {
     required List<AttemptRecord> history,
   }) {
     final all = allTaskIds.toSet();
-    final viewedCount = viewedTaskIds.where(all.contains).length;
+    final viewed = viewedTaskIds.intersection(all);
 
     int? bestPct;
     String? lastIso;
@@ -36,7 +37,7 @@ class StudyProgress {
     }
 
     return StudyProgress(
-      viewedCount: viewedCount,
+      viewedTaskIds: Set.unmodifiable(viewed),
       totalDocs: allTaskIds.length,
       bestRatePct: bestPct,
       lastAttemptIso: lastIso,

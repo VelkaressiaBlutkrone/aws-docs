@@ -37,7 +37,7 @@ const String kLectureNotificationChannelName = '강의 재생';
 /// ⚠️⚠️ **런처 아이콘(`mipmap/ic_launcher`, 패키지 기본값)을 쓰면 안 된다.** 안드로이드는
 /// small icon 의 **알파 채널만** 쓰고 그것을 강조색으로 칠하는데, 런처 아이콘은 사각형
 /// 전체가 불투명해 잠금화면 미디어 카드에 **글리프 없는 단색 원**으로 나온다(2026-11-21
-/// 에뮬레이터 실측). `ic_stat_lecture` 는 배경 없이 흰 'A' 만 그린 자산이다
+/// 에뮬레이터 실측). `ic_stat_lecture` 는 배경 없이 흰 구름사다리 마크만 그린 자산이다
 /// (`tool/make_app_icon.py --notification`).
 ///
 /// ⚠️ 이 문자열도 런타임 이름 조회(`getIdentifier`)로 가므로 `res/raw/keep.xml` 이 지켜야
@@ -168,6 +168,11 @@ class LectureAudioHandler extends svc.BaseAudioHandler {
   Future<void> stop() async {
     onStop?.call();
     _actions[MediaAction.pause]?.call();
+    // audio_service 0.18.19의 _observePlaybackState는 setState를 순차 await한다.
+    // 직접 정지도 포그라운드 해제와 알림 취소를 서로 다른 호출로 보낸다.
+    if (playbackState.value.playing) {
+      playbackState.add(mapSessionPlaybackState(MediaPlaybackState.paused));
+    }
     playbackState.add(mapSessionPlaybackState(MediaPlaybackState.none));
     await super.stop();
   }

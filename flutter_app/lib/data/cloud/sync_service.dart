@@ -24,6 +24,32 @@ class SyncService {
   final CloudStore _cloud;
   final int Function() _now;
 
+  // 계정 전환 시 응답 대기 중인 읽기는 버린다. 이미 서버로 보낸 쓰기는
+  // 취소할 수 없으므로 삭제가 컬렉션을 열거하기 전에 완료를 기다린다.
+  bool _cancelled = false;
+  Future<void>? _writing;
+
+  Future<void> cancel() async {
+    _cancelled = true;
+    // 전송 오류는 reconcileAll을 호출한 쪽에서 받는다. 여기서는 종료만 기다린다.
+    await _writing?.catchError((Object _) {});
+  }
+
+  void _checkActive() {
+    if (_cancelled) throw StateError('종료된 동기화 회차입니다.');
+  }
+
+  Future<void> _writeCloud(Future<void> Function() send) async {
+    _checkActive();
+    _mutations++;
+    try {
+      _writing = send();
+      await _writing;
+    } finally {
+      _writing = null;
+    }
+  }
+
   static const _kViewed = 'awsdocs.viewed.v1';
 
   /// 이 회차에서 실제로 쓴 횟수(로컬 + 클라우드). `reconcileAll`이 "변경이 있었는가"로
@@ -42,13 +68,11 @@ class SyncService {
   /// `_cloud.deleteDoc`를 직접 부르면 그 회차가 "무변경"으로 보여 백오프가 잘못 늘어난다.
   Future<void> _putDoc(String uid, String collection, String docId,
       Map<String, dynamic> data) {
-    _mutations++;
-    return _cloud.setDoc(uid, collection, docId, data);
+    return _writeCloud(() => _cloud.setDoc(uid, collection, docId, data));
   }
 
   Future<void> _dropDoc(String uid, String collection, String docId) {
-    _mutations++;
-    return _cloud.deleteDoc(uid, collection, docId);
+    return _writeCloud(() => _cloud.deleteDoc(uid, collection, docId));
   }
 
   /// 한 회차에서 지우는 클라우드 문서 수 상한(초기화 직후 동기가 길어지지 않게).
@@ -59,17 +83,25 @@ class SyncService {
   /// 컨트롤러가 유휴 간격 백오프를 리셋할지 정하는 데 쓴다(리뷰 M-8). `await`만 하는
   /// 호출부는 그대로 두면 된다.
   Future<bool> reconcileAll(String uid) async {
+    _checkActive();
     _mutations = 0;
     var marks = await _reconcileDeletions(uid);
+    _checkActive();
     await _reconcileAttempts(uid, marks.resetAt);
+    _checkActive();
     await _reconcileViewed(uid, marks.resetAt);
+    _checkActive();
     final newlyDeleted = await _reconcilePlans(uid, marks);
+    _checkActive();
     if (newlyDeleted.isNotEmpty) {
       // 이번 회차에 생긴 삭제를 표식으로 올리고, 뒤따르는 화해가 그 표식을 보게 한다.
       marks = await _reconcileDeletions(uid, newPlanMarks: newlyDeleted);
+      _checkActive();
     }
     await _reconcileProgress(uid, marks);
+    _checkActive();
     await _purgeChecksOnce(uid);
+    _checkActive();
     // 이 기기에 "동기한 적 있음" 흔적을 한 번만 남긴다(비로그인 초기화 안내 근거).
     final meta = SyncMeta(_local);
     if (meta.syncedAtMs == 0) {
@@ -91,6 +123,7 @@ class SyncService {
     if (meta.checksPurged) return;
     final cloud = await _cloud.loadCollection(uid, 'checks');
     await _deleteUpTo(uid, 'checks', cloud.keys.toList());
+    _checkActive();
     // 상한에 걸려 남은 게 있으면 다음 회차에 마저 지운다.
     if (cloud.length <= maxDeletesPerRound) meta.checksPurged = true;
   }
@@ -103,6 +136,7 @@ class SyncService {
           {Map<String, int> newPlanMarks = const {}}) async {
     final doc = (await _cloud.loadCollection(uid, 'meta'))['deletions'] ??
         const <String, dynamic>{};
+    _checkActive();
     final cloudReset = _intMapOf(doc['resetAt']);
     final cloudPlans = _intMapOf(doc['plans']);
     final meta = SyncMeta(_local);
@@ -153,6 +187,7 @@ class SyncService {
 
   Future<void> _reconcileAttempts(String uid, Map<String, int> marks) async {
     final cloud = await _cloud.loadCollection(uid, 'attempts');
+    _checkActive();
     // 스토어를 통해 읽는다 — 관용 파싱·손상 보존을 한 곳에 둔다(열람·일정과 동일).
     final store = HistoryStore(backend: _local);
     final local = store.all();
@@ -166,6 +201,7 @@ class SyncService {
 
   Future<void> _reconcileViewed(String uid, Map<String, int> marks) async {
     final cloud = await _cloud.loadCollection(uid, 'viewed');
+    _checkActive();
     // 스토어를 통해 읽는다 — 값 형태(맵/레거시 배열) 해석을 한 곳에 둔다.
     final local = ViewedDocsStore(backend: _local).readAll();
     final r = mergeViewed(local, cloud, resetAt: marks);
@@ -205,6 +241,7 @@ class SyncService {
       cloud[id] = moved;
     }
 
+    _checkActive();
     final store = StudyPlanStore(backend: _local);
     final meta = SyncMeta(_local);
     final em = meta.entity('plans');
@@ -307,6 +344,7 @@ class SyncService {
   Future<void> _reconcileProgress(String uid,
       ({Map<String, int> resetAt, Map<String, int> plans}) marks) async {
     final cloud = await _cloud.loadCollection(uid, 'progress');
+    _checkActive();
     final store = PlanProgressStore(backend: _local);
     final plans = StudyPlanStore(backend: _local).byId();
     final meta = SyncMeta(_local);

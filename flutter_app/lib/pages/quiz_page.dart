@@ -33,7 +33,7 @@ class QuizPage extends StatefulWidget {
 class _QuizPageState extends State<QuizPage> {
   // late(재할당은 에러 재시도에서만): 리빌드 시 재샘플링 방지 — 풀이 중 문항이
   // 바뀌면 안 된다.
-  late Future<QuestionBank> _future = _load();
+  Future<QuestionBank>? _future;
   final _store = HistoryStore();
 
   Future<QuestionBank> _load() async {
@@ -64,7 +64,7 @@ class _QuizPageState extends State<QuizPage> {
         title: '연습 문제',
       ),
       body: FutureBuilder<QuestionBank>(
-        future: _future,
+        future: _future ??= _load(),
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
             return const Center(
@@ -74,7 +74,9 @@ class _QuizPageState extends State<QuizPage> {
             return Center(
               child: ErrorView(
                 message: '문항을 불러오지 못했습니다.',
-                onRetry: () => setState(() => _future = _load()),
+                onRetry: () => setState(() {
+                  _future = null;
+                }),
                 onHome: () => context.go('/'),
               ),
             );
@@ -98,7 +100,7 @@ class _QuizPageState extends State<QuizPage> {
                 certId: widget.entry.certForHistory,
                 // 화살표로 쓰면 setState 가 Future 를 받아 디버그에서 막힌다.
                 onRetry: () => setState(() {
-                  _future = _load();
+                  _future = null;
                 }),
                 onOpenStudy: (taskId, section) => context.push(
                     studyDeepLink(widget.entry.certCode, taskId, section)),

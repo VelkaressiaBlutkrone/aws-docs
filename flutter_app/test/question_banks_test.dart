@@ -28,7 +28,9 @@ String _bankJson(String taskId) => json.encode({
       'taskTitle': '제목 $taskId',
       'certCode': 'TEST-C01',
       'domain': 1,
-      'questions': const [],
+      'questions': [
+        for (var i = 0; i < 15; i++) {'id': '$taskId-$i', 'verified': true},
+      ],
     });
 
 void main() {
@@ -37,7 +39,7 @@ void main() {
       final entries = [
         _entry('t1-1', questionCount: 15),
         _entry('t1-2', questionCount: 0), // 학습문서만 있는 Task
-        _entry('t1-3', questionCount: 20),
+        _entry('t1-3', questionCount: 15),
       ];
       final requested = <String>[];
 
@@ -47,9 +49,9 @@ void main() {
         return _bankJson(taskId);
       });
 
-      expect([for (final l in loaded) l.entry.taskId], ['t1-1', 't1-3'],
+      expect([for (final l in loaded.banks) l.entry.taskId], ['t1-1', 't1-3'],
           reason: '결과는 입력 순서를 보존해야 한다(뱅크 순서가 시험 구성에 쓰인다)');
-      expect([for (final l in loaded) l.bank.examGuideTaskId], ['t1-1', 't1-3']);
+      expect([for (final l in loaded.banks) l.bank.examGuideTaskId], ['t1-1', 't1-3']);
 
       expect(requested, [
         'assets/content/test/t1-1.questions.json',
@@ -59,7 +61,7 @@ void main() {
 
     test('요청을 병렬로 발행한다 — 하나가 끝나기를 기다리지 않는다', () async {
       final entries = [
-        for (var i = 1; i <= 4; i++) _entry('t2-$i', questionCount: 10),
+        for (var i = 1; i <= 4; i++) _entry('t2-$i', questionCount: 15),
       ];
       final gate = Completer<void>();
       var inFlight = 0;
@@ -79,8 +81,8 @@ void main() {
 
       gate.complete();
       final loaded = await future;
-      expect(loaded.length, 4);
-      expect([for (final l in loaded) l.entry.taskId],
+      expect(loaded.banks.length, 4);
+      expect([for (final l in loaded.banks) l.entry.taskId],
           ['t2-1', 't2-2', 't2-3', 't2-4'],
           reason: '병렬이어도 순서는 입력 순서여야 한다');
     });
@@ -97,7 +99,10 @@ void main() {
         return _bankJson(key.split('/').last.split('.').first);
       });
 
-      expect([for (final l in loaded) l.entry.taskId], ['t3-1', 't3-3'],
+      expect(loaded.requested, 3);
+      expect(loaded.failed.single.taskId, 't3-2');
+      expect(() => loaded.completeBanks, throwsStateError);
+      expect([for (final l in loaded.banks) l.entry.taskId], ['t3-1', 't3-3'],
           reason: '하나가 실패하면 그 뱅크만 빠지고 나머지로 진행해야 한다');
     });
 
@@ -105,7 +110,8 @@ void main() {
       final loaded = await loadQuestionBanks(const [], loadString: (_) async {
         fail('요청이 발생하면 안 된다');
       });
-      expect(loaded, isEmpty);
+      expect(loaded.requested, 0);
+      expect(loaded.completeBanks, isEmpty);
     });
   });
 

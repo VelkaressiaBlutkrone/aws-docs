@@ -11,6 +11,21 @@ typedef AssetStringLoader = Future<String> Function(String key);
 /// 한 Task의 엔트리와 그 문항 뱅크 쌍.
 typedef LoadedBank = ({ContentEntry entry, QuestionBank bank});
 
+/// 미등록(요청 0건)과 로드 실패를 구분한다. 실패 목록도 입력 순서다.
+class QuestionBankLoad {
+  const QuestionBankLoad(this.banks, this.failed);
+
+  final List<LoadedBank> banks;
+  final List<ContentEntry> failed;
+  int get requested => banks.length + failed.length;
+
+  /// 오답 수와 약점 통계는 누락된 문항을 정답으로 취급할 수 없다.
+  List<LoadedBank> get completeBanks {
+    if (failed.isNotEmpty) throw StateError('문항 파일 ${failed.length}개 누락');
+    return banks;
+  }
+}
+
 /// 여러 Task의 문항 뱅크를 **병렬로** 읽어 `entries` 순서대로 돌려준다.
 ///
 /// 이 함수가 두 가지 규율을 한 곳에 모은다(리뷰 M-4 / `CODE-P-012`):
@@ -22,8 +37,8 @@ typedef LoadedBank = ({ContentEntry entry, QuestionBank bank});
 ///    N×RTT였다. `Future.wait`은 입력 순서를 보존하므로 병렬로 바꿔도 뱅크
 ///    순서(시험 구성·보고서 정렬에 쓰인다)는 그대로다.
 ///
-/// 개별 뱅크의 로드·파싱 실패는 **그 뱅크만 빼고** 나머지로 진행한다.
-Future<List<LoadedBank>> loadQuestionBanks(
+/// 개별 실패를 반환해 화면별로 계속 진행할 수 있는지 판단한다.
+Future<QuestionBankLoad> loadQuestionBanks(
   Iterable<ContentEntry> entries, {
   AssetStringLoader? loadString,
 }) async {
@@ -32,20 +47,28 @@ Future<List<LoadedBank>> loadQuestionBanks(
     for (final e in entries)
       if (e.hasQuestions) e,
   ];
-  if (targets.isEmpty) return const [];
-
   final banks = await Future.wait(targets.map((e) => _loadOne(e, load)));
-  return [
+  return QuestionBankLoad([
     for (var i = 0; i < targets.length; i++)
       if (banks[i] != null) (entry: targets[i], bank: banks[i]!),
-  ];
+  ], [
+    for (var i = 0; i < targets.length; i++)
+      if (banks[i] == null) targets[i],
+  ]);
 }
 
 Future<QuestionBank?> _loadOne(ContentEntry e, AssetStringLoader load) async {
   try {
     final raw = await load(e.questionsAsset);
-    return QuestionBank.fromJson(json.decode(raw) as Map<String, dynamic>);
+    final bank = QuestionBank.fromJson(json.decode(raw) as Map<String, dynamic>);
+    if (bank.certCode != e.certCode ||
+        bank.examGuideTaskId != e.taskId ||
+        bank.domain != e.domain ||
+        bank.questions.length != e.questionCount) {
+      return null;
+    }
+    return bank;
   } catch (_) {
-    return null; // 개별 실패는 무시(나머지로 진행)
+    return null;
   }
 }

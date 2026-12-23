@@ -21,6 +21,7 @@ import 'package:aws_docs/pages/exam_page.dart';
 import 'package:aws_docs/pages/quiz_page.dart';
 import 'package:aws_docs/pages/report_page.dart';
 import 'package:aws_docs/pages/review_page.dart';
+import 'package:aws_docs/pages/study_doc_page.dart';
 import 'package:aws_docs/theme/app_theme.dart';
 import 'package:aws_docs/theme/theme_scope.dart';
 
@@ -66,6 +67,31 @@ Future<void> _expectFreshState(
 
 void main() {
   setUp(rootBundle.clear);
+
+  testWidgets('문서 목차로 이동하고 앞뒤 문서로 교체한다', (tester) async {
+    const first = '/cert/CLF-C02/study/clf-t1-1';
+    final router = createRouter(initialLocation: first);
+    addTearDown(router.dispose);
+    await tester.pumpWidget(_app(router));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('이전 문서'), findsNothing);
+    await tester.tap(find.text('목차'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(PopupMenuItem<String>).first);
+    await tester.pumpAndSettle();
+    final scroll = tester.widget<SingleChildScrollView>(find.descendant(
+      of: find.byType(StudyDocPage), matching: find.byType(SingleChildScrollView),
+    ).first);
+    expect(scroll.controller!.offset, greaterThan(0));
+    for (final (direction, id) in [('다음 문서 →', 'clf-t1-2'), ('← 이전 문서', 'clf-t1-1')]) {
+      final button = find.textContaining(direction);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(tester.widget<StudyDocPage>(find.byType(StudyDocPage)).entry.taskId, id);
+    }
+  });
 
   testWidgets('오답 목록: 자격증이 바뀌면 State 를 새로 만든다', (tester) async {
     await _expectFreshState(tester,

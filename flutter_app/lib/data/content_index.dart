@@ -62,7 +62,7 @@ class ContentEntry {
 
 /// 통합/약점 모의고사를 열기 위한 정적 readiness 정책.
 ///
-/// [practiceQuestionCount]는 실제 AWS 시험 문항 수를 가장하지 않고, 앱의 65문항
+/// [practiceQuestionCount]는 실제 AWS 시험 문항 수를 가장하지 않고, 앱의 자격증별
 /// 연습 세트에 공식 도메인 비중을 적용하는 기준이다.
 class ExamReadinessRequirement {
   const ExamReadinessRequirement({
@@ -719,7 +719,6 @@ const Map<String, List<ContentEntry>> kContentIndex = {
   // DEA-C01: 도메인 1(데이터 수집 및 변환, 34%)·도메인 2(데이터 스토어 관리, 26%)·
   // 도메인 3(데이터 운영 및 지원, 22%)·도메인 4(데이터 보안 및 거버넌스, 18%)를
   // 배치별로 누적 등록한다.
-  // 문항은 사람 검수 전 드래프트(verified:false)라 questionCount는 0이다.
   'DEA-C01': [
     ContentEntry(certCode: 'DEA-C01', taskId: 'dea-t1-1', title: '데이터 수집 수행 (스트리밍·배치·트리거)', domain: 1, mdAsset: 'assets/content/dea/dea-t1-1.md', questionsAsset: 'assets/content/dea/dea-t1-1.questions.json', questionCount: 16),
     ContentEntry(certCode: 'DEA-C01', taskId: 'dea-t1-2', title: '데이터 변환 및 처리 (엔진 선택·비용·형식)', domain: 1, mdAsset: 'assets/content/dea/dea-t1-2.md', questionsAsset: 'assets/content/dea/dea-t1-2.questions.json', questionCount: 15),
@@ -742,7 +741,6 @@ const Map<String, List<ContentEntry>> kContentIndex = {
   // MLA-C01: 공식 Task 12개(4도메인 × 3)를 도메인 배치별로 누적 등록한다.
   // 도메인 1(ML을 위한 데이터 준비, 28%)·2(ML 모델 개발, 26%)·
   // 3(ML 워크플로의 배포 및 오케스트레이션, 22%)·4(모니터링·유지 관리·보안, 24%).
-  // 문항은 사람 검수 전 드래프트(verified:false)라 questionCount는 0이다.
   'MLA-C01': [
     ContentEntry(certCode: 'MLA-C01', taskId: 'mla-t1-1', title: '데이터 수집·저장 (형식·스트리밍·스토리지·학습 입력 모드)', domain: 1, mdAsset: 'assets/content/mla/mla-t1-1.md', questionsAsset: 'assets/content/mla/mla-t1-1.questions.json', questionCount: 22),
     ContentEntry(certCode: 'MLA-C01', taskId: 'mla-t1-2', title: '데이터 변환·특성 추출 (정리·인코딩·도구 선택·Feature Store)', domain: 1, mdAsset: 'assets/content/mla/mla-t1-2.md', questionsAsset: 'assets/content/mla/mla-t1-2.questions.json', questionCount: 23),
@@ -763,11 +761,6 @@ const Map<String, List<ContentEntry>> kContentIndex = {
   //
   // ⚠️ 이 자격증은 도메인이 **5개**다(SOA-C03과 같다). 4개를 전제하는 코드·가드·
   // 배분을 쓰면 도메인 5가 조용히 빠진다.
-  //
-  // ⚠️ 문항은 아직 저작 전이라 `questionsAsset`이 가리키는 파일이 **없다**.
-  // questionCount 0이면 `hasQuestions`가 false라 로더가 긁지 않고,
-  // content_index_test의 동적 불변식도 `existsSync`로 처리해 통과한다
-  // (MLA·DEA가 같은 순서로 들어왔다). 문항 배치에서 파일과 수를 함께 채운다.
   //
   // 저작 결정·가이드 실측의 정본은 docs/content-research/AIF-C01/ 이다.
   'AIF-C01': [
@@ -792,11 +785,6 @@ const Map<String, List<ContentEntry>> kContentIndex = {
   // ⚠️ 이 자격증은 도메인이 **6개**다 — 이 레포에서 처음이다(다른 자격증은 4개,
   // SOA·AIF가 5개). 4개나 5개를 전제하는 코드·가드·배분을 쓰면 뒤 도메인이
   // 조용히 빠진다.
-  //
-  // ⚠️ 문항은 아직 저작 전이라 `questionsAsset`이 가리키는 파일이 **없다**.
-  // questionCount 0이면 `hasQuestions`가 false라 로더가 긁지 않고,
-  // content_index_test의 동적 불변식도 `existsSync`로 처리해 통과한다
-  // (MLA·DEA·AIF가 같은 순서로 들어왔다). 문항 배치에서 파일과 수를 함께 채운다.
   //
   // 저작 결정·가이드 실측의 정본은 docs/content-research/SCS-C03/ 이고,
   // 도메인 1의 서비스 경계는 같은 폴더 `93-detection-pipeline-boundaries.md`다.
@@ -825,17 +813,11 @@ const Map<String, List<ContentEntry>> kContentIndex = {
   // 🏁 도메인 5 전체(작업 5.1·5.2, 한 배치 — 깊이 노트 `93` 축이고 둘이 평가 기계·테스트 계층을 양쪽에서 인용한다).
   //
   // 🏁 **이로써 AIP-C01 공식 Task 20개 전부 저작**이다(도메인별 6·5·4·3·2).
-  // 남은 것은 Phase 4 문항 저작(20 Task × 15 = 300문항)이고 게이트는 7 Task 105문항이면 열린다.
   // ⚠️⚠️ **등재는 세 곳을 함께 늘리는 일이다** — 여기 · `pubspec.yaml`의
   // `assets/content/<cert>/` 선언 · `test/aip_doc_format_test.dart`의 `aipTaskIds`.
   // 2026-11-14 배치 1이 pubspec 선언을 빠뜨려 **라이브에서 문서 3편이 404**였고
   // 그때 전 테스트가 초록이었다(가드는 파일 시스템을 읽고 번들은 pubspec이 정한다).
   // 지금은 `content_index_test`의 「등재 ↔ 선언」 가드가 그 짝을 기계로 묶는다.
-  //
-  // ⚠️ 문항은 아직 저작 전이라 `questionsAsset`이 가리키는 파일이 **없다**.
-  // questionCount 0이면 `hasQuestions`가 false라 로더가 긁지 않고,
-  // content_index_test의 동적 불변식도 `existsSync`로 처리해 통과한다
-  // (MLA·DEA·AIF·SCS가 같은 순서로 들어왔다). 문항 배치에서 파일과 수를 함께 채운다.
   //
   // ⚠️⚠️ 이 자격증만 연습 세트가 **75문항**(나머지 일곱은 65)이라 readiness 배분이
   // **23·20·15·9·8**이다 — 위 `kExamReadinessRequirements`의 AIP 항목 주석을 보라.
