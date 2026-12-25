@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t1-2/slides/not-fit?v=1&at=not-fit",
+  "status": "needs_human_review",
+  "script": "1be2d398f1baa9c8290b930ff7569db0e9c2b7045913bde11934e60c6d65a899",
+  "audio": "d00fc711d5e77b01b05273050b739b23220a6b7ddb96ee822409c002a3b66f5a",
+  "startsMs": [
+    0,
+    11085,
+    18540,
+    25605,
+    33563,
+    40815,
+    47375,
+    54707,
+    67150,
+    75307,
+    84515,
+    92877
+  ],
+  "durationMs": 102200
+}

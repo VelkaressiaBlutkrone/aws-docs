@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t2-2/slides/rds-multi-az?v=1&at=rds-multi-az",
+  "status": "needs_human_review",
+  "script": "d8454fe9e7245e0dd1b5da15753279bb88c5488a3d27b4224c93c6d0ffbec06c",
+  "audio": "6720ba612b99383413a6180b0c70740b8dc055afb8d6536f3b19032c469f9458",
+  "startsMs": [
+    0,
+    12431,
+    19811,
+    28350,
+    36559,
+    44030,
+    52457,
+    61570,
+    73158,
+    85197,
+    93655,
+    100824
+  ],
+  "durationMs": 111200
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t2-3/slides/s3-data-protection?v=1&at=s3-data-protection",
+  "status": "needs_human_review",
+  "script": "f97de49e2a7da78bb2102321521b505a7eefa4e68c3af99ec5d129a8575c7c78",
+  "audio": "1c77d2d5ae171dda7e4dcb13b010febeaebdf6ef0c230ec17275953337845673",
+  "startsMs": [
+    0,
+    10858,
+    16530,
+    25479,
+    33401,
+    40637,
+    47436,
+    54341,
+    64550,
+    76724,
+    89376,
+    95808
+  ],
+  "durationMs": 104000
+}

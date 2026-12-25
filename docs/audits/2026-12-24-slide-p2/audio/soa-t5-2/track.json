@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t5-2/slides/direct-connect?v=1&at=direct-connect",
+  "status": "needs_human_review",
+  "script": "58284111bf8e1420be1430f47cbc7f2b8f78f0333818f41ccf820c45e87eccc5",
+  "audio": "17793ab209a01ec1885ab8bd6da7b3c96a8ed545744c6906e0c065c3da2e4b43",
+  "startsMs": [
+    0,
+    10898,
+    18452,
+    27246,
+    37739,
+    44769,
+    52511,
+    60464,
+    74137,
+    84374,
+    93778,
+    100361
+  ],
+  "durationMs": 107000
+}

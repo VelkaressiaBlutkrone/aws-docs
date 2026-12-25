@@ -12,6 +12,7 @@ import '../data/audio_chapters.dart';
 import '../data/audio_controller.dart' show PlaybackState;
 import '../data/audio_runtime.dart';
 import '../data/content_index.dart';
+import '../data/slide_lesson.dart';
 import '../data/viewed_docs_store.dart';
 import '../data/mock_exam.dart';
 import '../models/study_content.dart';
@@ -38,6 +39,7 @@ class _StudyDocPageState extends State<StudyDocPage> {
   final _scroll = ScrollController();
   Map<String, GlobalKey> _anchorKeys = const {};
   StudyContent? _keyedDoc; // 키 빌드·스크롤 1회 트리거 기준
+  String? _pendingAnchor;
   Map<String, double> _chapterFractions = const {};
 
   @override
@@ -90,9 +92,20 @@ class _StudyDocPageState extends State<StudyDocPage> {
     if (audioLectureEnabled && widget.entry.audioApproved) {
       lecturePlaylist?.openDoc(widget.entry.certCode, widget.entry.taskId);
     }
-    final anchor = widget.targetAnchor;
-    if (anchor == null || anchor.isEmpty) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToAnchor(anchor));
+    _pendingAnchor = widget.targetAnchor;
+  }
+
+  // 슬라이드 주소로 직접 열면 문서는 뒤에서 먼저 로드된다.
+  // 문서가 보이는 첫 프레임에서만 이동하고, 이후에는 읽던 위치를 유지한다.
+  void _revealPendingAnchor(BuildContext context) {
+    final anchor = _pendingAnchor;
+    if (anchor == null || anchor.isEmpty || ModalRoute.isCurrentOf(context) == false) {
+      return;
+    }
+    _pendingAnchor = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _scrollToAnchor(anchor);
+    });
   }
 
   void _scrollToAnchor(String anchor) {
@@ -103,7 +116,7 @@ class _StudyDocPageState extends State<StudyDocPage> {
     final reveal = RenderAbstractViewport.of(box).getOffsetToReveal(box, 0.0);
     final target = anchorScrollOffset(
       revealOffset: reveal.offset,
-      headerInset: headerScrollInset(context),
+      headerInset: headerScrollInset(ctx),
       maxScrollExtent: _scroll.position.maxScrollExtent,
     );
     if (MediaQuery.disableAnimationsOf(context)) {
@@ -131,6 +144,28 @@ class _StudyDocPageState extends State<StudyDocPage> {
     final pl = lecturePlaylist;
     if (pl == null) return null;
     return StudyAudioPlayer(playlist: pl);
+  }
+
+  Widget? _headingTools(String anchor) {
+    final seek = _headingSeek(anchor);
+    final lesson = _lesson;
+    if (lesson == null || lesson.anchor != anchor) return seek;
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      HeaderIconButton(
+        tooltip: '이 절의 슬라이드 강의',
+        icon: Icons.slideshow_outlined,
+        onTap: () => context.go(lesson.location),
+      ),
+      ?seek,
+    ]);
+  }
+
+  SlideLesson? get _lesson {
+    if (!slideLectureEnabled) return null;
+    final lesson = slideFor(widget.entry.certCode, widget.entry.taskId);
+    return lesson != null && _anchorKeys.containsKey(lesson.anchor)
+        ? lesson
+        : null;
   }
 
   Widget? _headingSeek(String anchor) {
@@ -195,6 +230,7 @@ class _StudyDocPageState extends State<StudyDocPage> {
                     ),
                   );
                 }
+                _revealPendingAnchor(context);
                 // 헤더와 같은 제목이 원문 첫 줄에 있으면 한 번만 읽어 준다.
                 final blocks = switch (doc.blocks) {
                   [MdHeading(level: 1, :final text, anchor: null), ...]
@@ -219,6 +255,21 @@ class _StudyDocPageState extends State<StudyDocPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _DocHeader(doc: doc),
+                              if (_lesson case final lesson?)
+                                FocusTap(
+                                  key: const Key('open-slides'),
+                                  onTap: () => context.go(lesson.location),
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(minHeight: Touch.min),
+                                    child: Row(children: [
+                                      Icon(Icons.slideshow_outlined, color: c.accent),
+                                      const SizedBox(width: Gap.sm),
+                                      Expanded(child: Text('슬라이드 강의 · ${lesson.title}',
+                                        style: Theme.of(context).textTheme.titleMedium?.copyWith(color: c.accentStrong))),
+                                      Icon(Icons.chevron_right, color: c.textMuted),
+                                    ]),
+                                  ),
+                                ),
                               if (_anchorKeys.isNotEmpty)
                                 PopupMenuButton<String>(
                                   tooltip: '목차 열기',
@@ -253,13 +304,14 @@ class _StudyDocPageState extends State<StudyDocPage> {
                                         StudyMarkdownView(
                                       blocks: blocks,
                                       anchorKeys: _anchorKeys,
-                                      headingTrailing: _headingSeek,
+                                      headingTrailing: _headingTools,
                                     ),
                                   ),
                                 )
                               else
                                 StudyMarkdownView(
                                     blocks: blocks,
+                                    headingTrailing: _headingTools,
                                     anchorKeys: _anchorKeys),
                               const SizedBox(height: Gap.xl2),
                               _StartQuizButton(entry: widget.entry),

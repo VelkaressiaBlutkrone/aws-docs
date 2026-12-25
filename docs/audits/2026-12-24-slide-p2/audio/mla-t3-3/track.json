@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t3-3/slides/codepipeline?v=1&at=codepipeline",
+  "status": "needs_human_review",
+  "script": "130436b555bcbe7ab75b4b03b1fbd7e112cb16687ecffe594e2ee5aa70a034be",
+  "audio": "41bb8ec7f51440a40d1c4210ce426b23713cd4beb4d309716821eba96c1bb6b5",
+  "startsMs": [
+    0,
+    12523,
+    19939,
+    27256,
+    35196,
+    42860,
+    49869,
+    56737,
+    67038,
+    79513,
+    92071,
+    97604
+  ],
+  "durationMs": 104600
+}

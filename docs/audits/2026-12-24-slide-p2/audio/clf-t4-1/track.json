@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t4-1/slides/purchase-options?v=1&at=purchase-options",
+  "status": "needs_human_review",
+  "script": "8537bc551d91d547eefc8e7bcd69f18e403c6202b392d86aa14b2bda0e147ba6",
+  "audio": "c111543f597f99d535bcd1d809d0f5928bb277f59457fb663bf2c0a9c8fe8be3",
+  "startsMs": [
+    0,
+    12006,
+    19320,
+    26249,
+    35593,
+    42174,
+    49526,
+    56747,
+    66607,
+    78466,
+    88038,
+    93697
+  ],
+  "durationMs": 99500
+}

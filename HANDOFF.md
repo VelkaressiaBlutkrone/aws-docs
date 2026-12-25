@@ -1,11 +1,33 @@
 # HANDOFF — 다음 세션 이관
 
-## 2026-12-23 작업 시작점
+## 2026-12-25 인계
+
+**다음 작업은 슬라이드 전용 음성의 청취 검수다.** [검사 결과와 우선 청취 13구간](docs/audits/2026-12-24-slide-p2/voice-results.md) · [강의별 검사표](docs/audits/2026-12-24-slide-p2/voice-results.csv) · [문제별 진단](docs/TROUBLESHOOTING.md#슬라이드-강의와-검수-음성) · [작업 목록](WORKLIST.md)
+
+| 구분 | 확인된 범위 | 후속 작업 |
+|---|---|---|
+| Flutter | 9개 시험 154편에 강의·한국어 대본·실측 구간표 1,851개를 연결했다. | MLA-C01의 대본과 문항을 C02에 자동 승계하지 않는다. |
+| 전용 음성 | 시범본 1편과 신규 153편 모두 검수 중이다. 신규 153편의 1,839개 구간을 PC 한 크기와 터치 두 크기에서 검사해 459건 통과했다. | 원본이 있는 PC에서 `docs/audits/2026-12-24-slide-p2/audio/index.html`을 열고 ‘발음 확인할 강의만’을 선택한다. 우선 구간과 전편을 듣고 승인 여부를 판단한다. |
+| GitHub Pages | 배포 설정은 문서 오디오를 켜고 검수용 슬라이드를 끈다. 전용 음원과 생성 원본은 Git에 없다. | main 병합 뒤 [배포 버전](https://velkaressiablutkrone.github.io/aws-docs/version.json)의 `commit`을 원격 main과 대조한다. |
+| Android | Play 내부 테스트 코드 6은 P0 세 강의만 탑재했다. 웹 병합으로 설치본이 바뀌지 않는다. | 사용자 요청으로 실기기 재검사는 보류했다. 재개 시 [정지 후 알림 잔류](docs/audits/2026-12-24-android-stop-notification.md)부터 확인한다. |
+
+승인된 **문서 오디오 39편**은 별도로 관리한다. SAA 3.7의 문서 강의는 [교정 사본과 경고 30건](docs/audits/2026-12-24-slide-p2/saa-review.md)을 검토하고 재합성·청취해야 한다. 아래 웹 배포 번호와 앱 설치 결과는 당시 기록이다.
+
+## 2026-12-24 작업 기록
+
+**Google Play 정식 출시 목표는 2027년 1월이다.** [로드맵 §4](docs/plans/2026-11-18-productization-roadmap.md) 참조. 웹은 #732로 배포했다. Play 내부 테스트 코드 6에는 [P0 Flutter 강의](docs/audits/2026-12-24-slide-flutter/README.md) 세 개가 들어 있다. SAA·CLF·DVA 각 한 절에서 강의를 열 수 있다.
+
+**로컬 Flutter 앱에서 9개 시험의 학습 문서 154편 모두에 대표 절 강의를 연결했다.** P0 3편과 [P1 87편](docs/audits/2026-12-24-slide-p1/README.md)에 [SAA·CLF·DVA·MLA 64편](docs/audits/2026-12-24-slide-all/README.md)을 추가했다. 142편은 같은 절의 검증 문항을 풀고 DVA 12편은 문서 복습으로 마친다. 승인된 기존 문서 음성은 39편이다. MLA는 C01에만 적용했다. 개발 빌드는 슬라이드를 기본으로 켠다. 내부 테스트 빌드는 `--dart-define=slide_lecture=true --dart-define=audio_lecture=true`를 함께 쓴다. 피드백 버전 상수를 소스에서 `1.0.0+6`으로 맞췄다. 다음 Play 업로드 때는 새 버전 코드를 발급하고 두 버전 값을 함께 변경한다. P0 이후 추가한 151편은 미배포 상태다.
+
+[시험별 적용 계획과 테스트](docs/plans/2026-12-23-slide-exams.md) · [웹 사례 비교](docs/audits/2026-12-23-slide-lecture-review/research.md) · [통합 시안](docs/audits/2026-12-23-slide-lecture-review/integrated.md) · [HTML 대표 강의 9개](docs/audits/2026-12-23-slide-lecture-review/exams.html) · [154편 작업 목록](docs/audits/2026-12-23-slide-lecture-review/coverage.md).
+
+**[P2 문제와 진행 기록](docs/audits/2026-12-24-slide-p2/README.md)** · 실기기 검사는 사용자 요청으로 보류했다. [MLA-C01과 C02 대조](docs/audits/2026-12-24-slide-p2/mla-editions.md)를 마치고 C01 응시 종료 안내를 갱신했다. MLA 시범본과 [추가 153편](docs/audits/2026-12-24-slide-p2/voice-results.md) 모두 로컬 검수 음성과 실측 구간표가 있다. 새 153편은 이 작업 공간의 `docs/audits/2026-12-24-slide-p2/audio/index.html`에서 듣는다. WAV·MP3와 청취 페이지는 Git에서 제외한다. 공개 승인 0편이다. [SAA 문서 교정본](docs/audits/2026-12-24-slide-p2/saa-review.md)의 경고 검토와 청취, 슬라이드 발음 재검토와 전편 청취 판단이 남았다. 승인 파일과 배포 키는 유지한다. [DOP 첫 원고](docs/audits/2026-12-24-slide-p2/dop-t1-1.md)는 앱 외부에 있다.
 
 [리뷰와 검증 결과](docs/audits/2026-12-23-code-docs-review.md) · [후속 작업](WORKLIST.md) · [테스트 기준선](CLAUDE.md)
 
 - 계정 삭제 중 동기화, 강의 전환·정지, 시험 로드·복원, 웹 초기 화면과 학습 문서 탐색을 수정했다. 웹 배포 결과는 GitHub Pages의 `version.json`과 main 머지 커밋을 대조한다. Android 스토어 제출은 별도로 관리한다.
-- 다음 확인 대상은 Android 실기기의 정지 알림, 두 기기 동기화와 삭제, Play 비공개 테스트 현황 및 버전 코드 5의 최종 권한이다. 12월 5일 기록은 제출 시점의 상태다. 참여 기간은 콘솔 수치로 판단한다.
+- [Android 내부 테스트 코드 6](docs/audits/2026-12-24-slide-flutter/README.md#android-내부-테스트)을 12월 24일 10:41 KST에 게시했다. [Galaxy Z Fold6 검사](docs/audits/2026-12-24-slide-flutter/README.md#galaxy-z-fold6-실기기-결과)에서 Play 업데이트와 세 강의의 문서 복귀를 확인했다. [재생 중 바로 정지한 뒤 앱 알림이 간헐적으로 남는 문제](docs/audits/2026-12-24-android-stop-notification.md)가 재현됐다. 일시정지 후 정지하면 사라졌다.
+- 별도 확인 대상은 두 기기 동기화와 삭제, Play 비공개 테스트 현황 및 버전 코드 5의 최종 권한이다. 12월 5일 기록은 제출 시점의 상태다. 참여 기간은 콘솔 수치로 판단한다.
 - DVA-C03은 #687에서 전환했다. CLF의 남은 12문항도 §0-2026-11-22-f에서 연결을 마쳤다. 검증 2,288문항 모두 본문 앵커로 연결된다.
 - 공개 강의 39편과 재합성 브랜치의 검수 대기 43편을 구분한다. 청취 승인과 발행은 보류 중이다.
 

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t1-2/slides/configure?v=1&at=configure",
+  "status": "needs_human_review",
+  "script": "8614b729299a8d0a3b7fd536b15e74a12b2ce61a9285a405bf3860aeb972ee2f",
+  "audio": "ecb11d9f64efcf987be9065611e49793d00a05449fd07de5a5f147c66cf53436",
+  "startsMs": [
+    0,
+    12967,
+    20044,
+    28929,
+    38625,
+    46182,
+    54088,
+    61170,
+    73466,
+    82316,
+    94510,
+    101237
+  ],
+  "durationMs": 110300
+}

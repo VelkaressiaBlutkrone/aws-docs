@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t1-4/slides/elb-health-checks?v=1&at=elb-health-checks",
+  "status": "needs_human_review",
+  "script": "14dcb0ca5f226079b88e4c1ad33a646abb7ce6df7740dbced5fd0493673dee1d",
+  "audio": "fdfe4531bfe2a63f268d70c3702546322d9f4d1fc7f506315dfdce216d175717",
+  "startsMs": [
+    0,
+    11097,
+    17456,
+    24076,
+    32351,
+    40535,
+    48007,
+    54738,
+    63316,
+    72076,
+    79560,
+    85341
+  ],
+  "durationMs": 93300
+}

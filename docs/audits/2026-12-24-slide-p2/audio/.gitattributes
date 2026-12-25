@@ -1,0 +1,2 @@
+# Preserve the exact UTF-8 bytes hashed by the Flutter review loader.
+*.json text eol=lf

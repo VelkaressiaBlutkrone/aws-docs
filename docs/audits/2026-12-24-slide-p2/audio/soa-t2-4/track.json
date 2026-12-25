@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t2-4/slides/rds-cross-region?v=1&at=rds-cross-region",
+  "status": "needs_human_review",
+  "script": "65b9a2df9ecb4cf0620a89873c8fcc890feb77059773b55da20ba018e1400887",
+  "audio": "017e94f2808bd15bbe27209f8d9a354059cc2441864d528381fcd1c20ef90357",
+  "startsMs": [
+    0,
+    10179,
+    17864,
+    25382,
+    31635,
+    39267,
+    47360,
+    55051,
+    67062,
+    75016,
+    86671,
+    93217
+  ],
+  "durationMs": 101900
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t5-2/slides/prompt-ops?v=1&at=prompt-ops",
+  "status": "needs_human_review",
+  "script": "afb3c9d56328f0ad72241ecec40a6a29c6fbc586e0e1c5dc25227d4f92b7fc42",
+  "audio": "419237bf9773fa6392ee09eacdb5b1102f59c66487c55af95eb5b27a3a418538",
+  "startsMs": [
+    0,
+    10859,
+    17505,
+    25214,
+    33492,
+    40883,
+    49055,
+    57251,
+    67093,
+    79424,
+    89330,
+    97826
+  ],
+  "durationMs": 106900
+}

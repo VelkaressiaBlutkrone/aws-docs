@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alias와 CNAME · 구름사다리 강의 시안</title>
+<link rel="stylesheet" href="lecture.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="https://velkaressiablutkrone.github.io/aws-docs/#/cert/SAA-C03/study/saa-t3-7?at=alias-vs-cname" aria-label="학습 문서의 해당 절로 이동"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span class="long">학습 문서</span></a>
+    <span class="context muted">SAA-C03　/</span><b>Alias와 CNAME</b>
+    <div class="spacer"></div><small class="long">음성 없음</small><a href="compare.html" class="compare" aria-label="시안 비교"><span class="long">시안</span>비교</a>
+    <button id="toc" aria-haspopup="dialog">목차</button>
+    <button id="theme" aria-label="다크 모드" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+  </div>
+</header>
+<main>
+  <section aria-label="강의 화면">
+    <article class="stage" aria-labelledby="title">
+      <div class="between"><span class="tag" id="label"></span><span id="index" class="count"></span></div>
+      <h1 id="title"></h1>
+      <div id="diagram"></div>
+      <div class="focus" id="note" aria-live="polite"></div>
+    </article>
+    <div class="track"><div id="progress"></div></div>
+    <div class="controls">
+      <span class="count" id="position"></span>
+      <span class="spacer"></span>
+      <button id="prev"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>이전</button>
+      <button id="next" class="primary"><span id="action"></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <aside>
+    <h2>강의 목차</h2>
+    <nav aria-label="강의 목차"></nav>
+    <hr>
+    <h3>화면 미리보기</h3>
+    <p class="muted">버튼이나 방향키로 설명을 한 단계씩 넘길 수 있습니다.</p>
+    <a href="https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html" target="_blank" rel="noopener">AWS 공식 문서 ↗</a>
+  </aside>
+</main>
+<dialog aria-label="강의 목차">
+  <div class="between"><h2>강의 목차</h2><button id="close">닫기</button></div>
+  <nav aria-label="장 선택"></nav>
+  <small>음성 없는 화면 검토용 시안입니다.</small><br>
+  <a class="smallCompare" href="compare.html">시안 비교</a>
+  <a href="https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html" target="_blank" rel="noopener">AWS 공식 문서 ↗</a>
+</dialog>
+<script src="scenes.js"></script>
+<script src="lecture.js"></script>
+</body>
+</html>

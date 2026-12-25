@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t2-1/slides/runbooks?v=1&at=runbooks",
+  "status": "needs_human_review",
+  "script": "b40deab443fb8019677db6b45fbfb8c89cefd6152b593fac4a4254f1f61174d4",
+  "audio": "3e7cc98dbf8220650bb29417f53cb4adb00e9f72e108dc30a12c52364e64ecec",
+  "startsMs": [
+    0,
+    13892,
+    20504,
+    31001,
+    40290,
+    48475,
+    57077,
+    65289,
+    78659,
+    91332,
+    101567,
+    107981
+  ],
+  "durationMs": 117000
+}

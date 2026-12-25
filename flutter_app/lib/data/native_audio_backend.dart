@@ -103,6 +103,10 @@ class NativeAudioBackend implements AudioBackend {
       } else {
         await _player.setAsset(src);
       }
+      // 처음 재생하기 전에도 절 이동에 필요한 길이를 갱신한다.
+      if (generation == _sourceGeneration && !_position.isClosed) {
+        _position.add(_player.position);
+      }
     } catch (_) {
       if (generation != _sourceGeneration) return;
       // 네트워크·404·코덱 실패 — 컨트롤러가 error 상태로 가 UI 가 알린다.

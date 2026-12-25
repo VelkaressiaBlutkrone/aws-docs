@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t1-2/slides/resilience?v=1&at=resilience",
+  "status": "needs_human_review",
+  "script": "7a4c6982a89798e5c42d56356cd5d03018cbcfbfb4dbfdaf4e8d27a55347ccdd",
+  "audio": "34458a00e986755735ece70e1cba1c8953214255951640b56b66936d9fcaad71",
+  "startsMs": [
+    0,
+    13197,
+    20679,
+    29284,
+    37140,
+    45586,
+    53456,
+    60352,
+    72057,
+    81157,
+    90975,
+    97385
+  ],
+  "durationMs": 106500
+}

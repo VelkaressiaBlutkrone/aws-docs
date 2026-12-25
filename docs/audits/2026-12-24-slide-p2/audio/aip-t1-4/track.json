@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t1-4/slides/architecture?v=1&at=architecture",
+  "status": "needs_human_review",
+  "script": "64e19ba227bb90652fcb350c8aa1101521a5d210304953bb113d96c01cb404f3",
+  "audio": "0c883d56b7a6290727dfb94aceca7583a39966fb3569e1c8a3bf5f8046584414",
+  "startsMs": [
+    0,
+    9931,
+    16056,
+    25167,
+    33804,
+    41344,
+    48760,
+    56278,
+    66072,
+    78373,
+    89205,
+    96554
+  ],
+  "durationMs": 106300
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t3-1/slides/stacks-change-sets?v=1&at=stacks-change-sets",
+  "status": "needs_human_review",
+  "script": "78b046aeb94cde974f25ea18b6341e1482935496717c0786eed762e5b1c792b4",
+  "audio": "72eb53a4842875bc3840933a244b7e714b5e6263b3ba556e14ac71259f6820ec",
+  "startsMs": [
+    0,
+    12337,
+    20947,
+    28471,
+    36897,
+    45448,
+    52983,
+    60375,
+    73763,
+    86514,
+    97168,
+    103456
+  ],
+  "durationMs": 112300
+}

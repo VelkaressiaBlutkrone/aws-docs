@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t2-4/slides/single-point-of-failure?v=1&at=single-point-of-failure",
+  "status": "needs_human_review",
+  "script": "61a79803e19f574de0edd0088a9f038d4720e1ba3d4a0864334ae7462ebbf2dc",
+  "audio": "6f59a0dc3549a61eaf14edc23632ff6d598e22ff2a976d2e5384a6639619dc3d",
+  "startsMs": [
+    0,
+    11383,
+    18028,
+    27360,
+    35630,
+    42728,
+    50277,
+    58148,
+    67091,
+    76337,
+    87007,
+    94732
+  ],
+  "durationMs": 102800
+}

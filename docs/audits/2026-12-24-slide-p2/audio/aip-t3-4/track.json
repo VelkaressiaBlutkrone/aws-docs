@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t3-4/slides/transparency?v=1&at=transparency",
+  "status": "needs_human_review",
+  "script": "b8e4518bc259679af3c6c61c5bfb4da16d7aa21da54c75f5082ce55ebdc52f0a",
+  "audio": "0c310be827f78e38f0cb3aefc2b4fc1dda4af69ec8508d14c6f6bc0f6736a27b",
+  "startsMs": [
+    0,
+    11626,
+    16807,
+    24677,
+    32379,
+    40104,
+    47101,
+    54459,
+    65366,
+    76064,
+    86835,
+    93419
+  ],
+  "durationMs": 102500
+}

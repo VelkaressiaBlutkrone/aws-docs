@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t4-1/slides/credential-audit-tools?v=1&at=credential-audit-tools",
+  "status": "needs_human_review",
+  "script": "8b8a30f9d5f780a557607589f678b307ae9168f1da89b2ad18c1634bdc0f2af0",
+  "audio": "fc1df49cefe7e74dcb9315e3b54ec432dc1902a305d89eaa0898e7776ab76737",
+  "startsMs": [
+    0,
+    13861,
+    21982,
+    33765,
+    44287,
+    54296,
+    63852,
+    73227,
+    82466,
+    95103,
+    106884,
+    113834
+  ],
+  "durationMs": 123600
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t2-2/slides/deploy-paths?v=1&at=deploy-paths",
+  "status": "needs_human_review",
+  "script": "4f91a11caa8a99e4406486bb38c9beccdbc50f28de54380b6e30037296274d42",
+  "audio": "d95b1e308919a8e4bbb13bf52491ec9e72cf8acfef46704a78dd7d70b6f57486",
+  "startsMs": [
+    0,
+    13361,
+    19659,
+    27892,
+    36502,
+    43236,
+    50673,
+    57867,
+    66989,
+    77886,
+    88040,
+    96038
+  ],
+  "durationMs": 104300
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t6-2/slides/iac?v=1&at=iac",
+  "status": "needs_human_review",
+  "script": "ba9d84594e8bd85d6ae354de3210d2e46271369b7f1080ec2991d0a60da5c356",
+  "audio": "87a0d7c0b865e0e0b75e086045d73c2e688b370dc5988332362267ca0a325357",
+  "startsMs": [
+    0,
+    10871,
+    17670,
+    26049,
+    35187,
+    43639,
+    51302,
+    58250,
+    68858,
+    81822,
+    91240,
+    97909
+  ],
+  "durationMs": 107900
+}

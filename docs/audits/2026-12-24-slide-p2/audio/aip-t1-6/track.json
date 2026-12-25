@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t1-6/slides/instructions?v=1&at=instructions",
+  "status": "needs_human_review",
+  "script": "9de42491df5b4684c6c3edf68e97087c745b378790563944e825dd02c5e92b9e",
+  "audio": "a24d72a7eda898a9b5cbba4fe12860869616f40913a459c384909ebda0db253e",
+  "startsMs": [
+    0,
+    10866,
+    18374,
+    26103,
+    34051,
+    40557,
+    48071,
+    55397,
+    66994,
+    77709,
+    89494,
+    96231
+  ],
+  "durationMs": 103700
+}

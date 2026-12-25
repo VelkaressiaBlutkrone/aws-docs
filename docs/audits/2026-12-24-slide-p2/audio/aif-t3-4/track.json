@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t3-4/slides/approaches?v=1&at=approaches",
+  "status": "needs_human_review",
+  "script": "3f57184796816fac613d8a2e059088f3f27b83955c4bb60d0c95e39814ccf3d1",
+  "audio": "a290d0eb45042636264b77bfc152f367f18561342e08acf24df75db2c253342c",
+  "startsMs": [
+    0,
+    11230,
+    18041,
+    25395,
+    32710,
+    40858,
+    47842,
+    55161,
+    66271,
+    78529,
+    89486,
+    95897
+  ],
+  "durationMs": 105700
+}

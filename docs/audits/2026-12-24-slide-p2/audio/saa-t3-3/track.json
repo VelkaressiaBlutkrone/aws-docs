@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-3/slides/placement-strategies?v=1&at=placement-strategies",
+  "status": "needs_human_review",
+  "script": "99ff98085f3ffec7dfc7709dc8ea1cfa82ddabe60e9ad67cdff0d418be520fbe",
+  "audio": "680435b16e39c4a4c2b6b781b7f881d5168e169f8cb149c8308953831ee77954",
+  "startsMs": [
+    0,
+    11535,
+    18073,
+    26464,
+    35501,
+    42432,
+    49900,
+    57522,
+    66854,
+    76537,
+    86195,
+    91853
+  ],
+  "durationMs": 100500
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t1-1/slides/iam-roles-sts?v=1&at=iam-roles-sts",
+  "status": "needs_human_review",
+  "script": "ed808b2f55ce2c07dabb58cb117de707655761c12be74d90ae5f1b0b6606b662",
+  "audio": "3ea8dce711e652ea98c2e5b8e0bb66b4daa34cec14241fcb2e517b65f6dd2eaf",
+  "startsMs": [
+    0,
+    11960,
+    18381,
+    26550,
+    35017,
+    42663,
+    49948,
+    57222,
+    71194,
+    79811,
+    93838,
+    101253
+  ],
+  "durationMs": 110900
+}

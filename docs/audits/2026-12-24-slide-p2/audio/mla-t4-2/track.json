@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t4-2/slides/sagemaker-namespaces?v=1&at=sagemaker-namespaces",
+  "status": "needs_human_review",
+  "script": "8f34b68f003ca7034189c93db84074cfbc30fbd524120e065a526d925ea7f67d",
+  "audio": "695144298adf21abffa49c596151d12977b2d38b291823f5eadf4bcfeb81a8eb",
+  "startsMs": [
+    0,
+    16593,
+    23436,
+    34557,
+    47940,
+    55276,
+    63423,
+    70476,
+    83257,
+    96119,
+    107866,
+    114475
+  ],
+  "durationMs": 123600
+}

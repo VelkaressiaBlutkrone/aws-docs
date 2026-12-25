@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t2-4/slides/interaction?v=1&at=interaction",
+  "status": "needs_human_review",
+  "script": "9796b3d5c2c7ec9e87b1e58693565841f64071095c62ca4928127c3a5ec84128",
+  "audio": "fc99290a85ed65e0249f9564d15e7cb0faade521297e39c82df7fd5f09b1b7b2",
+  "startsMs": [
+    0,
+    10174,
+    15641,
+    23887,
+    31531,
+    38812,
+    46563,
+    54282,
+    65178,
+    78163,
+    89105,
+    95817
+  ],
+  "durationMs": 103600
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-9/slides/kinesis-family?v=1&at=kinesis-family",
+  "status": "needs_human_review",
+  "script": "719f3cf7e6580620ad1ff01f29101c764c38ef504fcd17c2787afd838a223a6a",
+  "audio": "e25baa2bf230f642040802714cf8f7552d4dd14c6812e17287330594db7fb3c6",
+  "startsMs": [
+    0,
+    11307,
+    16528,
+    24377,
+    33975,
+    41163,
+    48523,
+    55488,
+    67788,
+    79136,
+    91428,
+    97496
+  ],
+  "durationMs": 107400
+}

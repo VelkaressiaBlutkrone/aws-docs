@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t3-1/slides/package?v=1&at=package",
+  "status": "needs_human_review",
+  "script": "eca74f5db3a52fddcef883eeab34cb166e4a03d59a9ff37e25cca2eef50ee01c",
+  "audio": "2e5be33922d6bf9f5f20f317837ed3b23176e61e730ea15fefd65323b9fe8551",
+  "startsMs": [
+    0,
+    13880,
+    20313,
+    29590,
+    39573,
+    45850,
+    54044,
+    62760,
+    72822,
+    82958,
+    93887,
+    101385
+  ],
+  "durationMs": 111300
+}

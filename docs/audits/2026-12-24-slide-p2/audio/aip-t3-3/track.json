@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t3-3/slides/compliance-framework?v=1&at=compliance-framework",
+  "status": "needs_human_review",
+  "script": "088a6cb2a12afea2e3603db868176c754a4eb464448e25b52439c2f9b7f02c10",
+  "audio": "4e3446696c58f712c6958d9e3490c79d4ef6fefa1b80770cd6457a6fb5c171f1",
+  "startsMs": [
+    0,
+    11026,
+    18596,
+    26056,
+    36915,
+    43805,
+    51646,
+    58006,
+    70389,
+    79403,
+    91537,
+    99540
+  ],
+  "durationMs": 107200
+}

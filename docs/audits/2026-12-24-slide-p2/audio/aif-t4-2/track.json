@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t4-2/slides/transparent-vs-opaque?v=1&at=transparent-vs-opaque",
+  "status": "needs_human_review",
+  "script": "bc4029fdc205949d79f087df20beee46f38805dcc2f0aab4488d766906e0b4a9",
+  "audio": "2d24b185717da1bcec9ab5afd9e5824c6fe8b4210ec7fa72cb216fa63f1a0c76",
+  "startsMs": [
+    0,
+    11079,
+    18175,
+    26373,
+    34248,
+    42660,
+    49387,
+    56035,
+    65916,
+    74242,
+    88229,
+    95274
+  ],
+  "durationMs": 103500
+}

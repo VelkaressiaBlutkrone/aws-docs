@@ -16,6 +16,8 @@ import 'web_audio_backend.dart';
 AudioRuntime? get audioRuntime => _instance ??= _WebAudioRuntime();
 _WebAudioRuntime? _instance;
 
+AudioBackend createSlideBackend() => WebAudioBackend(isolated: true);
+
 /// 웹은 세션 초기화가 필요 없다 — no-op (D1-b).
 ///
 /// `navigator.mediaSession` 은 **문서에 이미 있는 싱글톤**이라 [WebMediaSessionBackend] 가

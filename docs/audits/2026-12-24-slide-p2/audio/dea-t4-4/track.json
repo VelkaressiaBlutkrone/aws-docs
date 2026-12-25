@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t4-4/slides/cloudtrail?v=1&at=cloudtrail",
+  "status": "needs_human_review",
+  "script": "422962c78f294d53c0512be22f2543711df776fc0c7ab907d73b60213a0fb603",
+  "audio": "fd43859e768f34565ced50bd63c8a5be184464bfe53987c5c4c5f1b2ac813183",
+  "startsMs": [
+    0,
+    12714,
+    19033,
+    27016,
+    34210,
+    40982,
+    48076,
+    55840,
+    68220,
+    80964,
+    94233,
+    101387
+  ],
+  "durationMs": 108800
+}

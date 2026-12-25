@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t1-2/slides/vpc?v=1&at=vpc",
+  "status": "needs_human_review",
+  "script": "4bda3fa9baa4768bb49cc39fd9324191b1d755c60213c4d4d489d813f971e5e6",
+  "audio": "9318ddd18cef3750f662b4f74f5f21595ec901f403c8ca61e458f06e1719870f",
+  "startsMs": [
+    0,
+    15216,
+    21736,
+    29924,
+    41038,
+    48366,
+    55182,
+    62095,
+    72157,
+    82003,
+    96857,
+    104082
+  ],
+  "durationMs": 110700
+}

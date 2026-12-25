@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t3-3/slides/session-manager?v=1&at=session-manager",
+  "status": "needs_human_review",
+  "script": "27e117f4d5f8b62e6c9ea5660615acf5a7acae98464fe7de13038bd3df0896f9",
+  "audio": "3203dc8ea8f76a085e965b0f7e2c4fc05f8786b921b42826438c8ede16488ba2",
+  "startsMs": [
+    0,
+    12019,
+    19029,
+    27040,
+    34728,
+    42603,
+    50328,
+    58016,
+    67638,
+    80807,
+    90501,
+    97159
+  ],
+  "durationMs": 105600
+}

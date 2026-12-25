@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t2-2/slides/lambda?v=1&at=lambda",
+  "status": "needs_human_review",
+  "script": "351e4abee60b4f852ca8266cec272d7a3ff49a3bf694e956672d84ba6f2d7684",
+  "audio": "62a5f11413b0db1a57eaf79a7c07355ed972078b239dc518479e0b8f362a4702",
+  "startsMs": [
+    0,
+    12286,
+    18662,
+    27035,
+    34841,
+    42439,
+    50332,
+    57847,
+    69967,
+    80551,
+    93235,
+    100109
+  ],
+  "durationMs": 109200
+}

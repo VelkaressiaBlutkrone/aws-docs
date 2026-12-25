@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t1-1/slides/formats?v=1&at=formats",
+  "status": "needs_human_review",
+  "script": "1af6b935f5ea3b2ed833fea9fe560c8d08bfe597c538abeb8172b7ce340649b8",
+  "audio": "90309d2d823e34b7908e809771103a2e8c46b797993a2ad35b1d784fa383f901",
+  "startsMs": [
+    0,
+    8940,
+    18680,
+    27360,
+    37070,
+    43650,
+    50960,
+    58270,
+    65190,
+    72930,
+    80590,
+    88940
+  ],
+  "durationMs": 98690
+}

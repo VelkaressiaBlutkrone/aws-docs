@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t5-1/slides/nat-gateway-vs-instance?v=1&at=nat-gateway-vs-instance",
+  "status": "needs_human_review",
+  "script": "d27d55d4621c9bb9a273d1594a192073aeecc4c7908854b9b13d9b24a3ec34d9",
+  "audio": "3ee4d465922438e57beb20cdbf4905d87d8e35e42f89de76219bd688b4a32053",
+  "startsMs": [
+    0,
+    16944,
+    24042,
+    32500,
+    41405,
+    49539,
+    58442,
+    67062,
+    77936,
+    87771,
+    97842,
+    103917
+  ],
+  "durationMs": 113700
+}

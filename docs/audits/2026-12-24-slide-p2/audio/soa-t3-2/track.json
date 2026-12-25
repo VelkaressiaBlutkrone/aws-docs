@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t3-2/slides/deployment-strategies?v=1&at=deployment-strategies",
+  "status": "needs_human_review",
+  "script": "ba69beffdc431c50a6ec1b9ee45bcf487a2be4ef4f090e7acf8f2c7f3681308c",
+  "audio": "bf6ce99204b90d08529fb3e7f1baf9d790af2b3802bd9ff0799754e31d7ace24",
+  "startsMs": [
+    0,
+    11754,
+    17887,
+    24647,
+    32886,
+    40523,
+    49043,
+    56112,
+    67944,
+    80296,
+    89189,
+    95799
+  ],
+  "durationMs": 102600
+}

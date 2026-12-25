@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-5/slides/aurora?v=1&at=aurora",
+  "status": "needs_human_review",
+  "script": "d131fb8ee1808fd29996787d8d73dbeaa6f647ff62e1d5627fbe2003552156c9",
+  "audio": "0207e096fa0bf511ef8d13ac0ed697b425879249ec417aac2b9c3d9d87129ff8",
+  "startsMs": [
+    0,
+    9507,
+    16345,
+    23361,
+    32563,
+    39908,
+    46956,
+    54216,
+    63723,
+    73602,
+    83540,
+    89620
+  ],
+  "durationMs": 98000
+}

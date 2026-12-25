@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t2-5/slides/dr-strategies?v=1&at=dr-strategies",
+  "status": "needs_human_review",
+  "script": "448b030c19bc79bffdece7d5f401e1bf72a7cc03429a5f7c323a4df0e8fcd0bc",
+  "audio": "49b50d204cfe0c9b4962628c7f4585c292595d05f722ecc89642889e9e2c3e6b",
+  "startsMs": [
+    0,
+    12320,
+    19738,
+    29823,
+    38219,
+    45957,
+    52474,
+    59981,
+    72370,
+    81442,
+    90819,
+    97546
+  ],
+  "durationMs": 105200
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t2-3/slides/mfa-password?v=1&at=mfa-password",
+  "status": "needs_human_review",
+  "script": "32fabe1329506164fe6badd3418b9241941e9cc05b0ccc72b65bd244ce48a37c",
+  "audio": "5e61805d06503c8cf82ec02e9055344e46487108dc292f7a3d7c9ad898003a69",
+  "startsMs": [
+    0,
+    11314,
+    17149,
+    26994,
+    35573,
+    43114,
+    51248,
+    59135,
+    71759,
+    82785,
+    91723,
+    97847
+  ],
+  "durationMs": 105800
+}

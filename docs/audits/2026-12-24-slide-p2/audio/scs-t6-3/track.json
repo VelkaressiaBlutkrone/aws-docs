@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t6-3/slides/config-rules?v=1&at=config-rules",
+  "status": "needs_human_review",
+  "script": "6e83996da2f3cb8f7f5f0bfcfbd22d76a11a04a3450378770d59188fc0a4d79c",
+  "audio": "04c79fd3e572c56fd2c8c8566141a863653b203f40459c10fd1209a5e917d8e6",
+  "startsMs": [
+    0,
+    11573,
+    18366,
+    26590,
+    34271,
+    42210,
+    49119,
+    55525,
+    67709,
+    79768,
+    90327,
+    96925
+  ],
+  "durationMs": 106900
+}

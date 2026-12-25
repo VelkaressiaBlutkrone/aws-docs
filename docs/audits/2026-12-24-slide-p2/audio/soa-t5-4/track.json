@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t5-4/slides/vpc-flow-logs?v=1&at=vpc-flow-logs",
+  "status": "needs_human_review",
+  "script": "35f0e3152f74ef39efa72c548f23e77dca3280fa5a642c5c4f8a65ea16a8f2cc",
+  "audio": "f194e1c8e676b2168cd37063ea4fad60ddb48447ef323d15312b3c8feb93a086",
+  "startsMs": [
+    0,
+    10363,
+    16347,
+    23971,
+    32492,
+    40123,
+    47446,
+    54222,
+    66878,
+    78665,
+    89342,
+    96016
+  ],
+  "durationMs": 106000
+}

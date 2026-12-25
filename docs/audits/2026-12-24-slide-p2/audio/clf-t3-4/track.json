@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-4/slides/relational?v=1&at=relational",
+  "status": "needs_human_review",
+  "script": "6cdd4498e8aa10f954bece928ba6cc155452c7ec0aedd897cc5d6106c9860991",
+  "audio": "21fb722f25ce5fcd01ae0bd3ef27bf6ca1acac78f2634fb9a4e2418858bd6721",
+  "startsMs": [
+    0,
+    11613,
+    17036,
+    27527,
+    35840,
+    43225,
+    50627,
+    57547,
+    68754,
+    81635,
+    91593,
+    98289
+  ],
+  "durationMs": 105600
+}

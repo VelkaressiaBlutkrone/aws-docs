@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t1-3/slides/eventbridge?v=1&at=eventbridge",
+  "status": "needs_human_review",
+  "script": "2a92b5e993a4b6c70980445b39aa71101220bf461320277caeed362ff4b9b91e",
+  "audio": "6dea667999f6eb955ffef53eaa4825f6d905079aeff837362b93ac2cab4bb0f1",
+  "startsMs": [
+    0,
+    9519,
+    15321,
+    24233,
+    32187,
+    40369,
+    48739,
+    56796,
+    65798,
+    76540,
+    86254,
+    94056
+  ],
+  "durationMs": 101200
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-7/slides/alias-vs-cname?v=1&at=alias-vs-cname",
+  "status": "needs_human_review",
+  "script": "b78e8ef5680c075915661c8c66500fdb5622e2d9015e1b38faf1385cfe3bd539",
+  "audio": "48bd49443f0d10679a42d196d2e6d3f8d92e44d112607cf2d8cfb1a59d0342bb",
+  "startsMs": [
+    0,
+    14100,
+    25191,
+    33567,
+    38375,
+    48250,
+    58148,
+    70200,
+    82880,
+    97762,
+    104739,
+    113003,
+    122126,
+    131363,
+    141249
+  ],
+  "durationMs": 149100
+}

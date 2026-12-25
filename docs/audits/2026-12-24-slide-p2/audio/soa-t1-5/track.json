@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t1-5/slides/ec2-instance-types?v=1&at=ec2-instance-types",
+  "status": "needs_human_review",
+  "script": "0984fcb1ee53bcbde05d628ddb1061d47a532ff31b8b383ede5e5534af7cee75",
+  "audio": "4bb4eae5dcefe7ca45c08c79c64eda675b183726d00af423807aafb3dc5dc7fa",
+  "startsMs": [
+    0,
+    10330,
+    16729,
+    25130,
+    32629,
+    41127,
+    48435,
+    55498,
+    63264,
+    72587,
+    83256,
+    89839
+  ],
+  "durationMs": 99400
+}

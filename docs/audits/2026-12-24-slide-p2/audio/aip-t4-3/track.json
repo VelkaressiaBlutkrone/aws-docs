@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t4-3/slides/observability?v=1&at=observability",
+  "status": "needs_human_review",
+  "script": "e384b402ac5317bc3d16faa415807b215d14719ff417753f6a2c5f3d9b3c6453",
+  "audio": "d01540b76b47bd7de18dd9465ffd7fa029e75e1041c92d692f2094b98448b3f7",
+  "startsMs": [
+    0,
+    10143,
+    16465,
+    24370,
+    32076,
+    38899,
+    46766,
+    54253,
+    67134,
+    76551,
+    86468,
+    93424
+  ],
+  "durationMs": 101300
+}

@@ -23,6 +23,11 @@ import 'audio_service_session.dart';
 import 'media_session_binder.dart';
 import 'native_audio_backend.dart';
 
+AudioBackend? createSlideBackend() =>
+    nativeAudioSupported(isAndroid: Platform.isAndroid, isIOS: Platform.isIOS)
+        ? NativeAudioBackend()
+        : null;
+
 /// 지원 플랫폼에서만 지연 생성. 그 밖(데스크톱·VM 테스트)에서는 null.
 AudioRuntime? get audioRuntime {
   if (!nativeAudioSupported(

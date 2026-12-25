@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t4-2/slides/parameters?v=1&at=parameters",
+  "status": "needs_human_review",
+  "script": "4608668fb25bc17f4aef10f2f5072aea27d4ca747f07c868fef3e0790d5703f3",
+  "audio": "a33445ef69a3e1e1dfd1ffcd93223b18db0a4eb9a01f2492b014213ef0f2791a",
+  "startsMs": [
+    0,
+    15632,
+    21647,
+    29541,
+    37847,
+    44376,
+    53294,
+    61020,
+    73497,
+    86865,
+    96438,
+    103866
+  ],
+  "durationMs": 112300
+}

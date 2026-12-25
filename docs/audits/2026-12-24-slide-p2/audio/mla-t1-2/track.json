@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t1-2/slides/cleaning?v=1&at=cleaning",
+  "status": "needs_human_review",
+  "script": "0d1298a9757c93cfd06d7bb833bc8729d8a6d06c2be28d488cf34eaec258da87",
+  "audio": "2e7c207df934b7278a036f2da994eb457c0d2aa6eafb5a1756fe676a2cf1351b",
+  "startsMs": [
+    0,
+    8611,
+    13543,
+    21885,
+    28938,
+    35723,
+    44116,
+    50897,
+    58387,
+    65701,
+    72712,
+    80134
+  ],
+  "durationMs": 87400
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t2-4/slides/sg-vs-nacl?v=1&at=sg-vs-nacl",
+  "status": "needs_human_review",
+  "script": "cc7a924cbdc08dc639c7570886830cc8d1efed2c8a25178075c28e5a1a1a7b75",
+  "audio": "f13b00caa71a2c4eebf2c0f858e98614f7cb52edc9be31abb2680e10a9c2483a",
+  "startsMs": [
+    0,
+    10851,
+    16959,
+    26425,
+    36500,
+    43563,
+    50921,
+    57695,
+    67947,
+    82317,
+    93236,
+    99957
+  ],
+  "durationMs": 108600
+}

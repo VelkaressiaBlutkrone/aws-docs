@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t2-3/slides/model-access?v=1&at=model-access",
+  "status": "needs_human_review",
+  "script": "9aa30dde3e62d630dc2f10d05e9b48493535f560c29930309b92d139a506d37f",
+  "audio": "20fd5fcdd6d70739da7c19591f8fdac8b5976fb27de0024270e834fb2aabfc16",
+  "startsMs": [
+    0,
+    12278,
+    19574,
+    28210,
+    36903,
+    44516,
+    52179,
+    59391,
+    71321,
+    85021,
+    95921,
+    103191
+  ],
+  "durationMs": 110900
+}
