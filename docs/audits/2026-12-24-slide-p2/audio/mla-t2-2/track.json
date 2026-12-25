@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t2-2/slides/training-elements?v=1&at=training-elements",
+  "status": "needs_human_review",
+  "script": "cc68b2d1eee8b3b42bcebce5f520e43facc6cd85705531c420036f8051bfaf39",
+  "audio": "82a81701008cab62a8ff9569ae8fb78a2f02aeb84249183d64c435d281d22403",
+  "startsMs": [
+    0,
+    10120,
+    18144,
+    27085,
+    35012,
+    42663,
+    49677,
+    57143,
+    69315,
+    80747,
+    90431,
+    97684
+  ],
+  "durationMs": 106900
+}

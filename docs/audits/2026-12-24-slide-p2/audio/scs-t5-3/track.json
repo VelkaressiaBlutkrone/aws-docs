@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t5-3/slides/key-stores?v=1&at=key-stores",
+  "status": "needs_human_review",
+  "script": "adb2a241b2c61d67d0ecfc37750bdd111d8f73e4e25adfc6b754e9420e69ae12",
+  "audio": "4f402ec71d6fe317284a431baf632bda3ce20eb12b0b87cbfa395eb23b97126a",
+  "startsMs": [
+    0,
+    12629,
+    19414,
+    27874,
+    38978,
+    46873,
+    54139,
+    61092,
+    76159,
+    88252,
+    101402,
+    107389
+  ],
+  "durationMs": 116500
+}

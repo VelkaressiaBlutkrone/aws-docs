@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t3-2/slides/views?v=1&at=views",
+  "status": "needs_human_review",
+  "script": "9f3211d4756cf50bf4a192e17ce58b8e765191df0cdb11318edab0af067271b5",
+  "audio": "dbfd4d5a2d2116998ccd774c6e3f7be8b0444daeee37c6e5b72c56a131717c05",
+  "startsMs": [
+    0,
+    9626,
+    15748,
+    22720,
+    30743,
+    37680,
+    45163,
+    53081,
+    62788,
+    72341,
+    81453,
+    87744
+  ],
+  "durationMs": 95500
+}

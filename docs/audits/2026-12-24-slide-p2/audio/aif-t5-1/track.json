@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t5-1/slides/provenance?v=1&at=provenance",
+  "status": "needs_human_review",
+  "script": "c72bd21d28814931f7f4d00c13ee94153cae51e738908fd48f26cba00854fd57",
+  "audio": "8e18ecf9d8a70a6078c59fbcd72172a409571fd94029a1135d37f4fc0be18a3f",
+  "startsMs": [
+    0,
+    14893,
+    22355,
+    30667,
+    40756,
+    48632,
+    57794,
+    66754,
+    78446,
+    92077,
+    102360,
+    109957
+  ],
+  "durationMs": 120000
+}

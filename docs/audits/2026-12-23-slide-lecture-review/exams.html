@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시험별 강의 시안 · 구름사다리</title>
+<link rel="stylesheet" href="lecture.css">
+<link rel="stylesheet" href="exams.css">
+</head>
+<body class="catalog">
+<header><div class="bar">
+  <a href="integrated.html" aria-label="통합 시안으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="long">통합 시안</span></a>
+  <b>시험별 강의</b><div class="spacer"></div><small>무음 시안</small>
+  <button id="theme" aria-label="다크 모드"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+</div></header>
+<main>
+  <h1>시험별 대표 주제</h1>
+  <p class="muted">학습 문서가 있는 시험마다 한 절씩 살펴봅니다. 답과 책갈피는 학습 기록에 저장되지 않습니다.</p>
+  <p id="notice" role="status"></p>
+  <h2>직접 해 보기</h2><div id="available"></div>
+  <h2>학습 문서 준비 중</h2><div id="waiting"></div>
+</main>
+<script src="topics.js"></script>
+<script src="exam-data.js"></script>
+<script>
+const get=id=>document.getElementById(id);
+function theme(dark){
+  document.documentElement.classList.toggle('dark',dark);
+  get('theme').setAttribute('aria-pressed',dark);
+  try{localStorage.setItem('awsdocs.theme.v1',dark?'dark':'light');}catch{}
+}
+try{theme(localStorage.getItem('awsdocs.theme.v1')==='dark');}catch{theme(false);}
+get('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'));
+if(location.hash==='#unavailable')get('notice').textContent='요청한 시험의 강의가 준비되지 않았습니다. 목록에서 다른 시험을 선택하세요.';
+for(const {code,docs,quiz} of exams){
+  const topic=topics[code];
+  if(!topic){
+    const item=document.createElement('p');
+    item.textContent=code;
+    get('waiting').append(item);
+    continue;
+  }
+  const row=document.createElement('a');
+  row.href='integrated.html?exam='+code;
+  row.innerHTML='<code>'+code+'</code><b>'+topic.title+'</b><small>'+ (quiz?'검증 문항 1개':'문서 복습 · 채점 없음')+'</small><span aria-hidden="true">→</span>';
+  get('available').append(row);
+}
+</script>
+</body></html>

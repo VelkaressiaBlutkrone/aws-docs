@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t2-3/slides/connectivity?v=1&at=connectivity",
+  "status": "needs_human_review",
+  "script": "6b112ebb37edba947be827115ac9af41ce5a9144d8555206a286a88d5d36c12f",
+  "audio": "ed78d66cd7127288cdced766f2e6b8a8ad13df73eb90d7e1f7c9272db389d163",
+  "startsMs": [
+    0,
+    11814,
+    18837,
+    27064,
+    36237,
+    43485,
+    50724,
+    57522,
+    67343,
+    80384,
+    91754,
+    99028
+  ],
+  "durationMs": 108400
+}

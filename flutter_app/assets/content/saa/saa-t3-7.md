@@ -12,6 +12,10 @@ sources:
     url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html
   - title: Route 53 라우팅 정책 (공식)
     url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  - title: Route 53 Alias와 CNAME 비교 (공식)
+    url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html
+  - title: Route 53 쿼리 요금 (공식)
+    url: https://aws.amazon.com/route53/pricing/
   - title: Amazon CloudFront 개발자 가이드 — 소개 (공식)
     url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
   - title: AWS Global Accelerator 개발자 가이드 — 소개 (공식)
@@ -85,10 +89,10 @@ Route 53은 **글로벌 서비스**입니다. 리전이 없고, DNS 쿼리 수�
 
 | 항목 | Alias 레코드 | CNAME 레코드 |
 |---|---|---|
-| **대상** | AWS 리소스 (ALB·CloudFront·S3 정적 웹사이트·API GW 등) | 임의의 도메인 |
+| **대상** | ALB 등 지원 리소스 또는 같은 호스팅 영역의 같은 유형 레코드 | 다른 도메인 이름 |
 | **Zone Apex 사용** | **가능** (example.com 직접 지정) | **불가** |
-| **쿼리 비용** | **무료** | 일반 과금 |
-| **IP 자동 추적** | AWS 리소스 IP 변경 시 자동 반영 | 직접 관리 필요 |
+| **쿼리 비용** | ALB를 직접 가리키는 A/AAAA Alias는 **무료** | 일반 과금 |
+| **IP 변경** | Route 53이 ALB의 새 IP를 응답에 반영 | 대상 이름이 같으면 CNAME 수정 불필요 |
 
 > 루트 도메인(example.com)을 ALB 또는 CloudFront로 보내야 할 때는 반드시 **Alias 레코드**를 사용합니다. CNAME은 Zone Apex에 사용할 수 없습니다.
 
@@ -365,7 +369,7 @@ ALB는 고정 IP가 없고 NLB는 L7 라우팅이 없습니다. 둘 다 필요�
 
 <details><summary>정답 보기</summary>
 
-**Alias 레코드**를 사용합니다. CNAME 레코드는 DNS 표준상 Zone Apex(루트 도메인)에 사용할 수 없습니다. Alias 레코드는 AWS 리소스(ALB·CloudFront·S3 등)를 대상으로 Zone Apex에서도 사용할 수 있으며, 쿼리 비용도 무료입니다. ALB의 IP가 변경되어도 Alias가 자동으로 추적합니다.
+**Alias 레코드**를 사용합니다. CNAME 레코드는 DNS 표준상 Zone Apex(루트 도메인)에 사용할 수 없습니다. ALB를 직접 가리키는 A/AAAA Alias는 루트에도 만들 수 있고 Route 53 쿼리 요금이 없습니다. ALB의 IP가 변경되면 Route 53이 새 IP로 응답합니다.
 </details>
 
 **Q3.** 전 세계 사용자에게 이미지·JS·CSS를 빠르게 제공해야 하며, S3 버킷에 대한 직접 퍼블릭 접근은 차단하고 싶습니다. 어떻게 구성하나요?

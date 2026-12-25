@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t4-1/slides/token-efficiency?v=1&at=token-efficiency",
+  "status": "needs_human_review",
+  "script": "5834fc9d7efc6c6210aac9be50a00abcad8f9354a2202367c701985aa0dc6974",
+  "audio": "d2ccf171aa5406475097fffae06b5d54828c41d464b22515a99e7aac4d7d6bd7",
+  "startsMs": [
+    0,
+    14054,
+    21752,
+    32459,
+    42341,
+    50484,
+    58198,
+    67027,
+    75484,
+    88347,
+    96482,
+    104056
+  ],
+  "durationMs": 114000
+}

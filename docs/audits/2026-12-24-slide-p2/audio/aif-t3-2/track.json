@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t3-2/slides/constructs?v=1&at=constructs",
+  "status": "needs_human_review",
+  "script": "0156430bdb96a8ec85a1286c1c4e3b5d092184c171fa6c8d6188ea30e1aeac8c",
+  "audio": "669e5c39d8181dbc145211d1e1797775b80a70633e41063cebc0ed3992edcb8c",
+  "startsMs": [
+    0,
+    9481,
+    16108,
+    23958,
+    30726,
+    38077,
+    45726,
+    53401,
+    64400,
+    71627,
+    80432,
+    88270
+  ],
+  "durationMs": 94800
+}

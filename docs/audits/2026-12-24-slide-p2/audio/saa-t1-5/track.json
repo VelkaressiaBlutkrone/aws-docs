@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t1-5/slides/kms?v=1&at=kms",
+  "status": "needs_human_review",
+  "script": "524d9adbc264e1c2aadabaab452649b111a1da7d3e43d7519db52e973d7aa1b2",
+  "audio": "dcee26b5e490536741a052919f28fb41569be3dc88c8d6740fcecfcd4ab9c35f",
+  "startsMs": [
+    0,
+    14716,
+    21429,
+    31478,
+    40770,
+    48009,
+    55553,
+    62586,
+    72757,
+    79741,
+    92610,
+    100345
+  ],
+  "durationMs": 107900
+}

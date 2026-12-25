@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t1-3/slides/migration-tools?v=1&at=migration-tools",
+  "status": "needs_human_review",
+  "script": "e80b79f75d9d1b6273b07b4230dedcc956b4bc17240be3c899ab0e9cc173a780",
+  "audio": "d4cf324a090e4e55eefdd65901779d69105541fbd0597d0ecf8a3e2989bdb6b9",
+  "startsMs": [
+    0,
+    12295,
+    17940,
+    25685,
+    34248,
+    41240,
+    47893,
+    55247,
+    64266,
+    78550,
+    91473,
+    98715
+  ],
+  "durationMs": 107600
+}

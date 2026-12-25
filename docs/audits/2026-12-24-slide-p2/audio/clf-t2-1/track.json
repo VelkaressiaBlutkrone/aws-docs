@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t2-1/slides/service-responsibility?v=1&at=service-responsibility",
+  "status": "needs_human_review",
+  "script": "aa0fa8d4d368c7e967eb11c3d7fffe61631577cb09813c518a15e9e10809375f",
+  "audio": "51fcdd9502e164c1a55905ec7df9db33e80bffcb32d2dcee748efb020b70de93",
+  "startsMs": [
+    0,
+    12651,
+    18344,
+    26767,
+    34497,
+    41919,
+    51043,
+    58720,
+    67255,
+    78309,
+    86363,
+    91720
+  ],
+  "durationMs": 101900
+}

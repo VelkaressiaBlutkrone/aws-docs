@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t5-1/slides/enforce-tls?v=1&at=enforce-tls",
+  "status": "needs_human_review",
+  "script": "8a9782e8244a0d6d733c87d14728016a61a3c685a8f44a6d2d2ce5138062de5b",
+  "audio": "c9c7a18a94433689bd5924a562e3838937114ff3842179c510eccaf2867e1cc1",
+  "startsMs": [
+    0,
+    16585,
+    26825,
+    37390,
+    47616,
+    55750,
+    63630,
+    71422,
+    85785,
+    96288,
+    109078,
+    116814
+  ],
+  "durationMs": 126500
+}

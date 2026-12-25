@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t3-1/slides/grounding?v=1&at=grounding",
+  "status": "needs_human_review",
+  "script": "c388f7ad4e980eccc03a3a118df9ff0dc6410c0d0208198e4cd615c3c7742d30",
+  "audio": "99917953497dbe52b9975e3589207be8b6f73909e6b0ba3ab9415116c7d09579",
+  "startsMs": [
+    0,
+    16512,
+    24008,
+    32543,
+    40159,
+    47460,
+    56323,
+    65535,
+    74796,
+    82821,
+    91416,
+    97772
+  ],
+  "durationMs": 106200
+}

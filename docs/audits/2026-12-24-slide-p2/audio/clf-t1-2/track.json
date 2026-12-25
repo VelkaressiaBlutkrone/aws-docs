@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t1-2/slides/six-pillars?v=1&at=six-pillars",
+  "status": "needs_human_review",
+  "script": "08a53c1c00689f284816061c11a46fa4b7edf650d85dcb67f24275e64cdbedb2",
+  "audio": "2ccbbca98d117f1f8513aa8d1eb36f4828707aa3b3e89cd1de9159197b6d15bf",
+  "startsMs": [
+    0,
+    10344,
+    17265,
+    24656,
+    32407,
+    40230,
+    47755,
+    54824,
+    63256,
+    70951,
+    82741,
+    92894
+  ],
+  "durationMs": 100000
+}

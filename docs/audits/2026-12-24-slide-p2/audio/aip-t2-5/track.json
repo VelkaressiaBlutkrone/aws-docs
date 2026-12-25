@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t2-5/slides/api-interface?v=1&at=api-interface",
+  "status": "needs_human_review",
+  "script": "c5e7b826d2a7b6b9b3522933c9d375866c31af8b0fa0b9d9bf1db40188b7af36",
+  "audio": "b50621a741d7896d674cd3ee7921c3df42e1723a49d2158c159babb4990cfd14",
+  "startsMs": [
+    0,
+    10911,
+    17366,
+    25706,
+    33870,
+    41171,
+    47910,
+    55667,
+    67144,
+    75887,
+    87621,
+    95903
+  ],
+  "durationMs": 104500
+}

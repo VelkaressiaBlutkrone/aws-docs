@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t1-5/slides/chunking?v=1&at=chunking",
+  "status": "needs_human_review",
+  "script": "14a46c1135783455f347dfc6efb88609bb014fc5f75830d19a54007618a6edc3",
+  "audio": "aef1f39ed90ba45aba378150cab90717d9766a91dd0a9ee177a23ff2b57c9713",
+  "startsMs": [
+    0,
+    11054,
+    17459,
+    24789,
+    32626,
+    40854,
+    48695,
+    55815,
+    65811,
+    76315,
+    85727,
+    92846
+  ],
+  "durationMs": 100800
+}

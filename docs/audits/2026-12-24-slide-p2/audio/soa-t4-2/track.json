@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t4-2/slides/aws-config?v=1&at=aws-config",
+  "status": "needs_human_review",
+  "script": "141798f6af580b250b1701430274ce591b10cc61f6d0cd706dc8c38b081a6158",
+  "audio": "e8bf5cb320bbf310f3ae0171e40b5d917bef3e2107bedbc8ee118d7270633767",
+  "startsMs": [
+    0,
+    10665,
+    16760,
+    24293,
+    32413,
+    39254,
+    47624,
+    55033,
+    64545,
+    75952,
+    85571,
+    91995
+  ],
+  "durationMs": 98600
+}

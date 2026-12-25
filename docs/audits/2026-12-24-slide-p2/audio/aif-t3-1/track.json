@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t3-1/slides/model-criteria?v=1&at=model-criteria",
+  "status": "needs_human_review",
+  "script": "428112f795a8044f14a244144534b2af607358fd2c39c9723693e2a9f74a6153",
+  "audio": "39d5cca81d5da5c4174180f4cd55a69e8d21c4265d0df6aa6523b692cf8a7a94",
+  "startsMs": [
+    0,
+    13345,
+    21940,
+    32648,
+    43370,
+    52809,
+    61784,
+    69063,
+    80500,
+    88564,
+    97895,
+    103606
+  ],
+  "durationMs": 112000
+}

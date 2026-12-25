@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t1-4/slides/capex-opex?v=1&at=capex-opex",
+  "status": "needs_human_review",
+  "script": "fe8750510d34c32a7760eb052792ee2af71d10efe09abe2a7f9edda01f67e249",
+  "audio": "dbb4cc5eb6ea931c55448a20ffb94f8a3b4271e95d14bb57f599c420dbbac004",
+  "startsMs": [
+    0,
+    13892,
+    19081,
+    26815,
+    35343,
+    42243,
+    50004,
+    57246,
+    65799,
+    76841,
+    87450,
+    94698
+  ],
+  "durationMs": 103300
+}

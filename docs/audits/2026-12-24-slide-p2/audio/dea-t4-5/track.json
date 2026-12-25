@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t4-5/slides/redshift-sharing?v=1&at=redshift-sharing",
+  "status": "needs_human_review",
+  "script": "6064ece17671c6e14523ebb3fff69d4ad1efb86e8ac227421fb97bb0a7366384",
+  "audio": "041fbde68a8e5ec825326d819239c5a777e05058d61c99383baff75d8e1a1771",
+  "startsMs": [
+    0,
+    11270,
+    17366,
+    24969,
+    32797,
+    40645,
+    49044,
+    56074,
+    67660,
+    78449,
+    92515,
+    98953
+  ],
+  "durationMs": 106800
+}

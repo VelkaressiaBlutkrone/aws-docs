@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t3-1/slides/service-features?v=1&at=service-features",
+  "status": "needs_human_review",
+  "script": "09c1d2d97a1d1dc004abe4d7ca51e9b13b578fe5dedab688f83892f123cb8238",
+  "audio": "5dfb000b08f9e708767bf2a12d8666ea70b4a431faa2a40acc4fb3b2acbc84c1",
+  "startsMs": [
+    0,
+    15189,
+    23579,
+    33078,
+    43168,
+    52390,
+    60792,
+    70194,
+    78545,
+    87247,
+    97136,
+    103009
+  ],
+  "durationMs": 113400
+}

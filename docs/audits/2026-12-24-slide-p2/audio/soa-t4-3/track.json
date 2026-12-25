@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t4-3/slides/encryption-at-rest?v=1&at=encryption-at-rest",
+  "status": "needs_human_review",
+  "script": "fa453811032a694d8a520b6792d922a4c3fc6da7a147f10b8712affe39326c46",
+  "audio": "b4aed529946cef833e2fefad98f1fbe34cbc035ccb52e51116f9c8c0484791ac",
+  "startsMs": [
+    0,
+    12478,
+    18835,
+    26726,
+    35412,
+    43272,
+    50540,
+    57560,
+    68467,
+    80985,
+    92966,
+    99941
+  ],
+  "durationMs": 107400
+}

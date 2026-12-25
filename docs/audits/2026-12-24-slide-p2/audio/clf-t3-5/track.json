@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-5/slides/vpc?v=1&at=vpc",
+  "status": "needs_human_review",
+  "script": "4a892d718ccb86e955b101cc9d954c0c235958919d062b5aee623e96f00c6bb0",
+  "audio": "41db91797bac86ab5c5f069041adbd2e58d25b28a58a858d2bf8959f40bc58c9",
+  "startsMs": [
+    0,
+    13058,
+    20375,
+    28829,
+    39043,
+    46781,
+    54038,
+    62830,
+    77235,
+    86795,
+    97213,
+    106512
+  ],
+  "durationMs": 116600
+}

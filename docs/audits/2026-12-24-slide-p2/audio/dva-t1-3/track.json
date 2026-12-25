@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t1-3/slides/s3-lifecycle?v=1&at=s3-lifecycle",
+  "status": "needs_human_review",
+  "script": "ef8578e570ba5f0b3ce4beba34d39b72754f81e49be5166cf8848d6724e5caf8",
+  "audio": "4599845246fff86626e71da20f1aebc3e7e9d47dc997271a6a243feb05c338e3",
+  "startsMs": [
+    0,
+    11788,
+    17655,
+    25882,
+    33786,
+    40435,
+    47106,
+    53888,
+    64957,
+    77881,
+    88751,
+    96177
+  ],
+  "durationMs": 102200
+}

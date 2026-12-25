@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t2-1/slides/cognito?v=1&at=cognito",
+  "status": "needs_human_review",
+  "script": "655c5724ada5b119e95e32c4813ecd1fcc21abcb4f97f1e7118f22aa4dfa912e",
+  "audio": "f8774a5f82048996957455b4c45972e38b0fb4bb72908f890d4dc23e2d2b4cc6",
+  "startsMs": [
+    0,
+    12662,
+    21997,
+    29480,
+    40470,
+    47810,
+    56476,
+    66274,
+    74933,
+    86964,
+    97576,
+    106404
+  ],
+  "durationMs": 116000
+}

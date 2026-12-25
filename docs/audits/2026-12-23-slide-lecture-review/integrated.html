@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Alias와 CNAME · 통합 강의 시안</title>
+<link rel="stylesheet" href="lecture.css">
+<link rel="stylesheet" href="variants.css">
+<link rel="stylesheet" href="integrated.css">
+<link rel="stylesheet" href="exams.css">
+</head>
+<body class="c integrated">
+<header>
+  <div class="bar">
+    <a href="compare.html" aria-label="이전 시안 비교"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="long">시안 비교</span></a>
+    <span class="context muted">SAA-C03　/　Route 53　/</span><b>Alias와 CNAME</b>
+    <div class="spacer"></div>
+    <small class="long">통합 시안 · 무음</small>
+    <button id="explore" aria-controls="tools" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><span>문장 탐색</span></button>
+    <button id="theme" aria-pressed="false" aria-label="다크 모드"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+  </div>
+</header>
+<main id="desk">
+  <section id="lesson" aria-label="강의">
+    <div id="page">
+      <div class="between">
+        <span class="tag" id="chapter"></span><span class="count" id="progressLabel"></span>
+        <div class="spacer"></div>
+        <button id="experiment" aria-controls="tools" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>조건 실험
+        </button>
+      </div>
+      <h1 id="heading" tabindex="-1"></h1>
+      <div id="art"></div>
+      <div class="reading">
+        <p id="caption" aria-live="polite"></p>
+        <button id="keep" aria-label="현재 문장 표시" title="현재 문장 표시" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button>
+      </div>
+    </div>
+    <div class="ruler" aria-hidden="true"><div id="fraction"></div></div>
+    <div id="transport">
+      <button id="back" aria-label="이전 단계"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="count" id="counter"></span>
+      <button id="auto" aria-pressed="false"></button>
+      <div class="spacer"></div>
+      <button id="advance" class="primary"></button>
+    </div>
+  </section>
+  <section id="film" aria-label="장면 탐색"></section>
+  <dialog id="tools" aria-labelledby="toolTitle">
+    <div class="between toolHead">
+      <h2 id="toolTitle"></h2><span id="caseNumber" class="count" hidden></span><div class="spacer"></div>
+      <button id="dismiss" aria-label="도구 닫고 강의로 돌아가기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <section id="searchPanel" aria-label="설명 문장" hidden></section>
+    <section id="lab" aria-label="조건 실험" hidden></section>
+    <div id="actions">
+      <button id="resume">강의로 돌아가기</button>
+      <button id="another" hidden>다음 조건</button>
+    </div>
+  </dialog>
+</main>
+<footer>
+  <a href="https://velkaressiablutkrone.github.io/aws-docs/#/cert/SAA-C03/study/saa-t3-7?at=alias-vs-cname" target="_blank" rel="noopener">학습 문서 ↗</a>
+  <a href="https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/ResourceRecordTypes.html#CNAMEFormat" target="_blank" rel="noopener">AWS 공식 문서 ↗</a>
+  <a href="exams.html">시험 목록</a>
+  <span class="spacer"></span><small>음성 없이 진행합니다. 새로고침하면 답과 표시가 사라집니다.</small>
+</footer>
+<script src="topics.js"></script>
+<script src="exam-data.js"></script>
+<script src="exam-player.js"></script>
+<script src="scenes.js"></script>
+<script src="panels.js"></script>
+<script src="variants.js"></script>
+<script src="integrated.js"></script>
+</body>
+</html>

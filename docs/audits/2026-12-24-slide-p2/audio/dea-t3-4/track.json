@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t3-4/slides/glue-dq?v=1&at=glue-dq",
+  "status": "needs_human_review",
+  "script": "84ba5ee90d0a08357835af8a555ca579999bb831a7d5bba389aad71a4b45d459",
+  "audio": "2d85e34cc69d4ed4f03fa5db20cc1380ce0feac5a89d52831cc6bc2a2f335497",
+  "startsMs": [
+    0,
+    11529,
+    17491,
+    24755,
+    31562,
+    39180,
+    45012,
+    52526,
+    61163,
+    72742,
+    82624,
+    88682
+  ],
+  "durationMs": 97100
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t1-1/slides/ha-elasticity?v=1&at=ha-elasticity",
+  "status": "needs_human_review",
+  "script": "26c22ef85c05314285a237323aec131304ffd440b08754f9e90b19a816ea11fb",
+  "audio": "b893fa11121df1f74c052136b0e62c80c09cbdff396968273015b0a7fd1b1d8c",
+  "startsMs": [
+    0,
+    9692,
+    15578,
+    21933,
+    29782,
+    39113,
+    50064,
+    59906,
+    67310,
+    76103,
+    85009,
+    92115
+  ],
+  "durationMs": 100400
+}

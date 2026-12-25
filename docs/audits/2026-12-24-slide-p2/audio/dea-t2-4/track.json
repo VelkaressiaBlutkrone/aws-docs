@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t2-4/slides/redshift-table-design?v=1&at=redshift-table-design",
+  "status": "needs_human_review",
+  "script": "5a47b46372ae0246b7ef22e3e82ee9f2244a3f8ea79dae6c2f4ad0f72cb8c0e6",
+  "audio": "765ef42f84a61470f480b6e698d835910eefe64ffde8ea2196d6d378b8ef69a0",
+  "startsMs": [
+    0,
+    11897,
+    19082,
+    26072,
+    34402,
+    41300,
+    48768,
+    55403,
+    65212,
+    75455,
+    85215,
+    91706
+  ],
+  "durationMs": 100100
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t3-2/slides/protected-env?v=1&at=protected-env",
+  "status": "needs_human_review",
+  "script": "b8e7fcbdc58ca0c74ba4afcd33a1951861218fa75b4a8d57a6018574b394ab51",
+  "audio": "9af18b3389e3cbd62efb391cf31709db0a93b4aa8d755e0e35cd7a70525037a3",
+  "startsMs": [
+    0,
+    11758,
+    18335,
+    28830,
+    37801,
+    46412,
+    54797,
+    62528,
+    73033,
+    83003,
+    97325,
+    104932
+  ],
+  "durationMs": 113500
+}

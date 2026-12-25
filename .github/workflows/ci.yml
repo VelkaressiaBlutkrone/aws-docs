@@ -75,4 +75,6 @@ jobs:
       # 전체 스위트를 켜고 돌리면 「기본은 꺼짐」을 단정하는 테스트와 충돌하므로 파일을 명시한다.
       # (release_flag_sync_test.dart 가 이 단계의 존재와 대상 파일 실재를 지킨다.)
       - name: Test (release dart-define)
-        run: flutter test --dart-define=audio_lecture=true test/audio_route_identity_test.dart
+        run: flutter test --dart-define=audio_lecture=true test/audio_route_identity_test.dart test/slide_lesson_test.dart test/slide_audio_test.dart
+      - name: Test (slides disabled)
+        run: flutter test --dart-define=slide_lecture=false test/slide_lesson_test.dart --name "진입하고 돌아갈 때|직접 주소에서|문서 상단|잘못된 판본"

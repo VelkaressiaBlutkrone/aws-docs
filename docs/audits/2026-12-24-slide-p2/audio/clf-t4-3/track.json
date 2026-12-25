@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t4-3/slides/support-plans?v=1&at=support-plans",
+  "status": "needs_human_review",
+  "script": "0f9049b6bbfa553c50e129289e558c96aed184cae9455b44a270b17de90c2713",
+  "audio": "3a80886e31247e7fd0fc61d2a829ef44f2d2779b320fa79ed0373a8b55a39663",
+  "startsMs": [
+    0,
+    14356,
+    20902,
+    30653,
+    40918,
+    47047,
+    54422,
+    61345,
+    70436,
+    81089,
+    90976,
+    98207
+  ],
+  "durationMs": 104500
+}

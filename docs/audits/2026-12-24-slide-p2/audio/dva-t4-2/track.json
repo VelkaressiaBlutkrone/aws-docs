@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t4-2/slides/structured-logging?v=1&at=structured-logging",
+  "status": "needs_human_review",
+  "script": "1824ea91ee1c34c9fcc02342a40fa753f92294d9a832e703f7dd0c593eb86f34",
+  "audio": "019bc3c4cbd5de9341aad984f70d8134625923fdb21926fe0458f7b7eacaa0a7",
+  "startsMs": [
+    0,
+    13577,
+    20549,
+    28985,
+    37722,
+    44388,
+    51379,
+    58821,
+    69818,
+    79326,
+    90090,
+    97654
+  ],
+  "durationMs": 105900
+}

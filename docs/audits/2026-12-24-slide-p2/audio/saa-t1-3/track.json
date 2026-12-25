@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t1-3/slides/sg-vs-nacl?v=1&at=sg-vs-nacl",
+  "status": "needs_human_review",
+  "script": "c47384118e0d1f3bcf681ffea0a6af2b127713056d1083ab847e9c1de26b5675",
+  "audio": "a83c1f13db19ac417771a287670f936255cf9cd97132225f60df2cc86900e4b6",
+  "startsMs": [
+    0,
+    12376,
+    20254,
+    28029,
+    37276,
+    44934,
+    53353,
+    61143,
+    72299,
+    82042,
+    89234,
+    96574
+  ],
+  "durationMs": 106100
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t1-2/slides/scp?v=1&at=scp",
+  "status": "needs_human_review",
+  "script": "40c9be1d95e93ed30481ffafd0a2b542f4b93b0648ef5d653292fd1c4ab315d4",
+  "audio": "27c726422dd8ee399fbd8f6246b73e9925fe2b5ab79dd5afceeaf0952eaaaef2",
+  "startsMs": [
+    0,
+    14082,
+    21716,
+    31295,
+    39961,
+    48807,
+    56484,
+    63434,
+    75200,
+    83341,
+    91647,
+    99383
+  ],
+  "durationMs": 108200
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t6-1/slides/control-tower?v=1&at=control-tower",
+  "status": "needs_human_review",
+  "script": "d3ce556a1c5b233dad1e0f684e9928c23770aa099e465aaf5bdc5cfb5ef5a346",
+  "audio": "08099019ee0f64ac671b265fb307e56114d64b87b8bd05b764d947c4b657eeaf",
+  "startsMs": [
+    0,
+    16427,
+    22282,
+    32192,
+    42328,
+    50815,
+    61745,
+    70483,
+    79930,
+    90074,
+    99508,
+    106657
+  ],
+  "durationMs": 119200
+}

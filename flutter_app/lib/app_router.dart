@@ -2,7 +2,8 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 
 import 'data/audio_nav.dart';
-import 'data/audio_runtime.dart' show audioLectureEnabled;
+import 'data/audio_runtime.dart' show audioLectureEnabled, lecturePlaylist;
+import 'data/slide_lesson.dart';
 import 'data/cert_lookup.dart';
 import 'data/cloud/feedback_service.dart';
 import 'data/content_index.dart' show approvedAudioEntries, certsWithApprovedAudio;
@@ -20,6 +21,7 @@ import 'pages/plan_page.dart';
 import 'pages/report_page.dart';
 import 'pages/review_page.dart';
 import 'pages/study_doc_page.dart';
+import 'pages/slide_lesson_page.dart';
 import 'theme/app_theme.dart';
 import 'widgets/text.dart';
 
@@ -117,6 +119,35 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
                     targetAnchor: state.uri.queryParameters['at'],
                   ),
                   routes: <RouteBase>[
+                    GoRoute(
+                      path: 'slides/:anchor',
+                      redirect: (context, state) {
+                        final code = state.pathParameters['code']!;
+                        final task = state.pathParameters['taskId']!;
+                        final lesson = slideFor(code, task);
+                        if (!slideLectureEnabled ||
+                            lesson == null ||
+                            lesson.anchor != state.pathParameters['anchor'] ||
+                            lesson.revision != state.uri.queryParameters['v']) {
+                          return '/cert/$code/study/$task';
+                        }
+                        if (state.uri.queryParameters['at'] != lesson.anchor) {
+                          return lesson.location;
+                        }
+                        return null;
+                      },
+                      builder: (context, state) {
+                        final code = state.pathParameters['code']!;
+                        final task = state.pathParameters['taskId']!;
+                        final lesson = slideFor(code, task)!;
+                        return SlideLessonPage(
+                          key: ValueKey(lesson.location),
+                          lesson: lesson,
+                          entry: entryByTask(code, task)!,
+                          playlist: audioLectureEnabled ? lecturePlaylist : null,
+                        );
+                      },
+                    ),
                     GoRoute(
                       path: 'quiz',
                       // study 라우트와 같은 이유로 taskId별 정체성을 분리한다(2026-11-18).

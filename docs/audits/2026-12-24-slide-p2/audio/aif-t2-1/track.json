@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t2-1/slides/token-pricing?v=1&at=token-pricing",
+  "status": "needs_human_review",
+  "script": "effe3effb5de889ef45062e2ae41b7e0f96c841ba27c8cb579b0872f186b9046",
+  "audio": "52364b2f0004d65be6e3476cc48fffa7ecb0f31e1747832bb147f62781fc864d",
+  "startsMs": [
+    0,
+    14768,
+    21823,
+    30248,
+    39340,
+    47552,
+    56706,
+    64594,
+    76656,
+    89800,
+    99829,
+    108288
+  ],
+  "durationMs": 118000
+}

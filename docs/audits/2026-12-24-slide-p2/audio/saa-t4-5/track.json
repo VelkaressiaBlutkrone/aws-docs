@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t4-5/slides/cost-explorer?v=1&at=cost-explorer",
+  "status": "needs_human_review",
+  "script": "ce4a9aef9eef9d40eb93b7e9b7fd531dc3123d6c7dec58cf8c00808138798637",
+  "audio": "ef6c97277a2ce6d347062ad2b1993ec3d0af28be7792e71a7a30f3872a052b0d",
+  "startsMs": [
+    0,
+    14530,
+    20985,
+    29168,
+    37652,
+    45227,
+    51519,
+    59222,
+    67719,
+    78567,
+    89960,
+    95598
+  ],
+  "durationMs": 105300
+}

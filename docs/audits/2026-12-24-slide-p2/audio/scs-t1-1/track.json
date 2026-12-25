@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t1-1/slides/requirements?v=1&at=requirements",
+  "status": "needs_human_review",
+  "script": "9cac601835b04daf162ed36b6e26f4c76687198975ed19c3b714ac0ae5a31ff1",
+  "audio": "0845ded65ca29a42c3b5881919d45e3db192f3a83e368205f6f4a4a87c8dfde8",
+  "startsMs": [
+    0,
+    15577,
+    23784,
+    32660,
+    41768,
+    50812,
+    58508,
+    67510,
+    76863,
+    87451,
+    97505,
+    105361
+  ],
+  "durationMs": 114700
+}

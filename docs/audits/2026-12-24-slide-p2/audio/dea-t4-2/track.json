@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t4-2/slides/lake-formation?v=1&at=lake-formation",
+  "status": "needs_human_review",
+  "script": "030c5e934652dc873622081079fd6f1f073a96aa94c68b3c47de2668a244a2ab",
+  "audio": "5c65400b8fcdbd7a0bf7745c9dd24bbc619528e4a7fdbded410ddba3051a3604",
+  "startsMs": [
+    0,
+    10945,
+    15348,
+    21963,
+    28909,
+    35591,
+    42419,
+    49065,
+    58124,
+    68989,
+    80827,
+    86729
+  ],
+  "durationMs": 95800
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t2-1/slides/agentic?v=1&at=agentic",
+  "status": "needs_human_review",
+  "script": "0add781a74bd7d1433f0775edd1b98361bef771d1e5ffab0ce7fd55f6b93979d",
+  "audio": "8d05c9ffc94081216eafe4ca7d23a2d1fbc8cebfb5c8e8c992ef95561e3713fb",
+  "startsMs": [
+    0,
+    12506,
+    20860,
+    28552,
+    38731,
+    47122,
+    55354,
+    63964,
+    73256,
+    84174,
+    94210,
+    100544
+  ],
+  "durationMs": 110100
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t3-1/slides/compute-choice?v=1&at=compute-choice",
+  "status": "needs_human_review",
+  "script": "10eb202888297363ad2692f919611db069bd017edeabb8a88f19d954875ad9f5",
+  "audio": "faf95b629a0d2fa59964c67b9c611eeb3b462c57c57fdfe454be4d1299b2263b",
+  "startsMs": [
+    0,
+    14123,
+    21400,
+    29848,
+    40539,
+    47288,
+    55022,
+    61999,
+    73072,
+    83195,
+    93970,
+    101054
+  ],
+  "durationMs": 109300
+}

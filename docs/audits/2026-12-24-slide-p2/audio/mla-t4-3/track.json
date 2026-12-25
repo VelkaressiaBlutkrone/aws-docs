@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t4-3/slides/least-privilege-policies?v=1&at=least-privilege-policies",
+  "status": "needs_human_review",
+  "script": "c59e9dcbc4878d02bf1b6a7d6a21cb924a5537abbb247379092b861be522b6f6",
+  "audio": "27c80f0b6da6faea821b2c819228774bf9cab8310b7a1924f27f3da6906d85b3",
+  "startsMs": [
+    0,
+    13382,
+    21966,
+    30361,
+    40900,
+    47170,
+    54459,
+    61416,
+    71939,
+    81422,
+    90365,
+    99122
+  ],
+  "durationMs": 106800
+}

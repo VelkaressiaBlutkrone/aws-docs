@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t2-1/slides/dynamodb-store?v=1&at=dynamodb-store",
+  "status": "needs_human_review",
+  "script": "9f118aca0a7bf7576089e435fe0c26ebc6a7f7b6c99bd01e8f676ccd035b0113",
+  "audio": "4d74aeb85e46087c2283600125eb007b1d2c1ee980b456f91d0e515fcaf327cb",
+  "startsMs": [
+    0,
+    14249,
+    21719,
+    34929,
+    46949,
+    54433,
+    63118,
+    72264,
+    85036,
+    95865,
+    106650,
+    114935
+  ],
+  "durationMs": 127400
+}

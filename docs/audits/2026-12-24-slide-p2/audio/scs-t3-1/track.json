@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t3-1/slides/strategy?v=1&at=strategy",
+  "status": "needs_human_review",
+  "script": "bbdc40476e257261bbf5e79491ddb6bca68586d02380b7c0413b2309fa81aea2",
+  "audio": "c82d393a4f25c0cd51ceb29aa7fc16c20ad0de5d83d5506eb39f7f0e6e217372",
+  "startsMs": [
+    0,
+    14760,
+    24298,
+    34510,
+    45253,
+    54479,
+    62386,
+    71469,
+    80416,
+    89180,
+    99730,
+    106284
+  ],
+  "durationMs": 120000
+}

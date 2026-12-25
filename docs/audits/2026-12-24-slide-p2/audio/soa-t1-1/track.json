@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t1-1/slides/alarms?v=1&at=alarms",
+  "status": "needs_human_review",
+  "script": "6b3f43a8ce6b5fca1ce3f5dc0b69ab62fc366610eb66ca930816c52115682b20",
+  "audio": "815b9e6ac84dd722c8e4a355e5cf07d1eba5bf5945e63ee0b95834280f638aa4",
+  "startsMs": [
+    0,
+    11430,
+    17578,
+    25736,
+    35101,
+    44196,
+    53314,
+    61777,
+    70894,
+    79234,
+    91799,
+    99511
+  ],
+  "durationMs": 107000
+}

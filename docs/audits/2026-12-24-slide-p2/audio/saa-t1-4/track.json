@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t1-4/slides/waf?v=1&at=waf",
+  "status": "needs_human_review",
+  "script": "e92434c3bd5404ec7bab90aad9666ca6c53756247b6d1495fe79eac020b84126",
+  "audio": "e72c83d3b1ad24af02dcee47f0423ad6c8a105f9e5c1452792216b1d074caf3d",
+  "startsMs": [
+    0,
+    13375,
+    20191,
+    28412,
+    37329,
+    45183,
+    52914,
+    60166,
+    72728,
+    82739,
+    91859,
+    99092
+  ],
+  "durationMs": 106900
+}

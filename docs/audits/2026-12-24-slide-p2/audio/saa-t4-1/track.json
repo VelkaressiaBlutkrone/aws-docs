@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t4-1/slides/s3-storage-classes?v=1&at=s3-storage-classes",
+  "status": "needs_human_review",
+  "script": "a6c1891e80458c369baf791575dd50c036e0f431f5ae1914af273a047b18b91a",
+  "audio": "6fb165139a19e254c1c49cb0828da66a5cb2b28ab49a01d1afe744b5d6359acb",
+  "startsMs": [
+    0,
+    11273,
+    17554,
+    25896,
+    33058,
+    40070,
+    47740,
+    55691,
+    67321,
+    79493,
+    91624,
+    97115
+  ],
+  "durationMs": 106300
+}

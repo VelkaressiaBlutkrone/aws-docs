@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t5-2/slides/services?v=1&at=services",
+  "status": "needs_human_review",
+  "script": "1f0bfe87055b7fec84a0ca1c517308dee871bfbbf56b9978b6a2c21b7f8a3fe3",
+  "audio": "a05bf3aea4e20674d7d7aa4bd5c318b8e4054319117384d4b2bde82443d95ca8",
+  "startsMs": [
+    0,
+    13743,
+    19450,
+    27859,
+    35150,
+    41483,
+    49018,
+    56600,
+    69360,
+    83582,
+    95469,
+    102939
+  ],
+  "durationMs": 113000
+}
