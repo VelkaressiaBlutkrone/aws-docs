@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 화면 비교 · Alias와 CNAME</title>
+<link rel="stylesheet" href="lecture.css">
+<link rel="stylesheet" href="variants.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="index.html" aria-label="A 기본 시안으로 이동"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>A 기본</a>
+    <span class="context muted">SAA-C03　/</span><b>Alias와 CNAME</b>
+    <div class="spacer"></div>
+    <small><span class="long">화면 시안 · </span>무음</small>
+    <button id="theme" aria-pressed="false" aria-label="다크 모드"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+  </div>
+</header>
+<div class="modes" role="group" aria-label="강의 시안 선택">
+  <button data-mode="b"><span>B</span>문장 탐색</button>
+  <button data-mode="c"><span>C</span>집중 강의</button>
+  <button data-mode="d"><span>D</span>조건 실험</button>
+  <small class="spacer" id="purpose"></small>
+</div>
+<main id="desk">
+  <section id="lesson" aria-label="슬라이드">
+    <div id="page">
+      <div class="between"><span class="tag" id="chapter"></span><span class="count" id="progressLabel"></span></div>
+      <h1 id="heading" tabindex="-1"></h1>
+      <div id="art"></div>
+      <p id="caption" aria-live="polite"></p>
+    </div>
+    <div id="transport">
+      <button id="back" aria-label="이전 단계"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="count" id="counter"></span>
+      <button id="keep" aria-label="현재 문장 표시" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>표시</span></button>
+      <button id="shortcut"></button>
+      <button id="auto" aria-pressed="false"></button>
+      <div class="spacer"></div>
+      <button id="advance" class="primary"></button>
+    </div>
+  </section>
+  <section id="searchPanel" aria-label="설명 문장"></section>
+  <section id="film" aria-label="장면 탐색"></section>
+  <section id="lab" tabindex="-1" aria-label="조건 실험"></section>
+  <section id="labNav" aria-label="장 선택"></section>
+</main>
+<footer>
+  <a href="https://velkaressiablutkrone.github.io/aws-docs/#/cert/SAA-C03/study/saa-t3-7?at=alias-vs-cname" target="_blank" rel="noopener">학습 문서 ↗</a>
+  <a href="https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/ResourceRecordTypes.html#CNAMEFormat" target="_blank" rel="noopener">AWS 공식 문서 ↗</a>
+  <a href="integrated.html">통합 시안 →</a>
+  <span class="spacer"></span><small>시안에서 선택한 답과 표시는 저장되지 않습니다.</small>
+</footer>
+<script src="scenes.js"></script>
+<script src="panels.js"></script>
+<script src="variants.js"></script>
+</body>
+</html>

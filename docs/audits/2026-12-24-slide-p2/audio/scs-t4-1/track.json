@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t4-1/slides/identity?v=1&at=identity",
+  "status": "needs_human_review",
+  "script": "0239fb3ae5ac7f267b9046a4ed2fde9ccc9b0fc786809f74c23fc766b9ad0c47",
+  "audio": "4d374465f12185753c5fdec03bcb55afe3797f33d81ab863cfc2875628ada072",
+  "startsMs": [
+    0,
+    19041,
+    26709,
+    37468,
+    47949,
+    57255,
+    66366,
+    75889,
+    86604,
+    97104,
+    105633,
+    113821
+  ],
+  "durationMs": 123400
+}

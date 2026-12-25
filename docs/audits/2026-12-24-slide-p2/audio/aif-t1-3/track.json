@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t1-3/slides/pipeline?v=1&at=pipeline",
+  "status": "needs_human_review",
+  "script": "795d659bec91af7305106b242ce87a795743c8ad31c346be98b4b654ed04e3d9",
+  "audio": "dde34986b253de7930c5da520f1a371b9b6847fb72f6bcbad4bde9dca2b32ed2",
+  "startsMs": [
+    0,
+    10331,
+    16000,
+    23948,
+    33294,
+    40955,
+    50090,
+    57648,
+    68320,
+    76907,
+    86308,
+    92283
+  ],
+  "durationMs": 100900
+}

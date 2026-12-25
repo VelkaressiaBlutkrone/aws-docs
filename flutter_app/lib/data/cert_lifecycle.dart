@@ -7,9 +7,6 @@ enum CertLifecyclePhase {
 
   /// 공식이 확정한 마지막 응시일이 지났다.
   ended,
-
-  /// 예정일이 지났지만 공식 확정일이 없어 종료로 단정할 수 없다.
-  needsConfirmation,
 }
 
 /// 시험 하나의 공식 수명 정보. 근거와 판정은
@@ -19,7 +16,6 @@ class CertLifecycle {
     required this.lastExamDate,
     required this.sourceUrl,
     this.successor,
-    this.tentative = false,
   });
 
   final DateTime lastExamDate;
@@ -27,9 +23,6 @@ class CertLifecycle {
 
   /// 후속 시험 코드. null 이면 은퇴다.
   final String? successor;
-
-  /// true 면 [lastExamDate] 가 공식 확정일이 아니라 예정일이다.
-  final bool tentative;
 }
 
 /// 화면에 보여 줄 안내.
@@ -61,14 +54,13 @@ final Map<String, CertLifecycle> kCertLifecycles = {
     sourceUrl:
         'https://aws.amazon.com/certification/certified-advanced-networking-specialty/',
   ),
-  // 영어 C01 은 2026-09-28 에 끝났다. 한국어는 C02 정식 출시까지이고, 그 날짜는
-  // 블로그만 2027-01-14 로 적고 인증 페이지는 아직 TBD 다.
+  // 영문 인증 페이지 FAQ에서 C01의 마지막 응시일을 명시했다.
+  // 후속 판 출시일과 기존 판 마지막 응시일을 구분한다.
   'MLA-C01': CertLifecycle(
-    lastExamDate: DateTime(2027, 1, 14),
+    lastExamDate: DateTime(2027, 1, 13),
     successor: 'MLA-C02',
-    tentative: true,
     sourceUrl:
-        'https://aws.amazon.com/blogs/training-and-certification/updates-to-aws-certified-machine-learning-engineer-associate-mla-c02/',
+        'https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/',
   ),
 };
 
@@ -89,24 +81,6 @@ CertLifecycleNotice? certLifecycleNotice(String code, [DateTime? today]) {
   final day = _fullDate(last);
   final next = life.successor;
 
-  if (life.tentative) {
-    return passed
-        ? CertLifecycleNotice(
-            phase: CertLifecyclePhase.needsConfirmation,
-            badge: '$next 전환 확인 필요',
-            message:
-                'AWS 블로그의 $next 정식 출시 예정일인 $day이 지났습니다. 한국어 $code 응시 가능 여부는 공식 페이지에서 확인해 주세요.',
-            sourceUrl: life.sourceUrl,
-          )
-        : CertLifecycleNotice(
-            phase: CertLifecyclePhase.upcoming,
-            badge: '$next 전환 예정',
-            message:
-                '$code 영어 시험은 2026년 9월 28일에 끝났고, 한국어 시험은 $next 정식 출시 전까지 응시할 수 있습니다. AWS 블로그의 예정일은 $day이고, 인증 페이지에는 아직 확정일이 없습니다.',
-            sourceUrl: life.sourceUrl,
-          );
-  }
-
   const retained = '후속 시험은 없고, 은퇴 전에 취득한 자격은 표준 3년 동안 유지됩니다.';
   if (passed) {
     return CertLifecycleNotice(
@@ -114,7 +88,7 @@ CertLifecycleNotice? certLifecycleNotice(String code, [DateTime? today]) {
       badge: '응시 종료',
       message: next == null
           ? '$code 시험은 $day에 은퇴했습니다. $retained'
-          : '$code 응시는 $day에 끝났습니다. 현재 시험은 $next이고, 이 페이지의 내용은 $code 기준입니다.',
+          : '$code 응시는 $day에 끝났습니다. 후속 시험은 $next이고, 이 페이지의 내용은 $code 기준입니다.',
       sourceUrl: life.sourceUrl,
     );
   }
@@ -123,7 +97,7 @@ CertLifecycleNotice? certLifecycleNotice(String code, [DateTime? today]) {
     badge: '${last.month}월 ${last.day}일까지 응시',
     message: next == null
         ? '$code의 마지막 응시일은 $day입니다. $retained'
-        : '$code의 마지막 응시일은 $day입니다. 이후 시험은 $next입니다.',
+        : 'AWS 영문 안내 기준 $code의 마지막 응시일은 $day입니다. 후속 시험은 $next입니다. 이 페이지의 자료는 $code 기준입니다.',
     sourceUrl: life.sourceUrl,
   );
 }

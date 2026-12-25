@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t1-3/slides/sensitive-data?v=1&at=sensitive-data",
+  "status": "needs_human_review",
+  "script": "9e7fe38bce6a451d40e144d37430d1d6c63ff6517efe77223a4c7cd299d5ced6",
+  "audio": "6176358b55a7ba11454826ebd5bcf6ea432ed9c589aeecb0cd5fca591fc3f3a5",
+  "startsMs": [
+    0,
+    8790,
+    15723,
+    22025,
+    29822,
+    38021,
+    45664,
+    53316,
+    62020,
+    71008,
+    79994,
+    88630
+  ],
+  "durationMs": 95900
+}

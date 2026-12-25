@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t4-1/slides/security-groups?v=1&at=security-groups",
+  "status": "needs_human_review",
+  "script": "c61a6394df15744c0ab9a2ca1d413f37f3193fa2028cadf587ac78453a2b6678",
+  "audio": "48888eb29b8860ea776508f2f2ce1a3cadb716986c10cdc28c40601313b6858f",
+  "startsMs": [
+    0,
+    17238,
+    25264,
+    35492,
+    45510,
+    54394,
+    62780,
+    71892,
+    83976,
+    94627,
+    105255,
+    111035
+  ],
+  "durationMs": 122400
+}

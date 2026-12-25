@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-8/slides/messaging?v=1&at=messaging",
+  "status": "needs_human_review",
+  "script": "baba2559143c871ff0c5b1e566cf8dca1ac5c8244ed9309bbe5ede47de45dc1b",
+  "audio": "e4b210ed3033b6f811843cc5729e99ad9de6390529e4a7773c6048bb539a767d",
+  "startsMs": [
+    0,
+    13535,
+    20865,
+    30220,
+    38534,
+    45819,
+    53373,
+    59972,
+    69994,
+    80874,
+    89790,
+    97257
+  ],
+  "durationMs": 106200
+}

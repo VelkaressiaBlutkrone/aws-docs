@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-2/slides/multi-region?v=1&at=multi-region",
+  "status": "needs_human_review",
+  "script": "d0e3056678d7d0108ea8c8c87b513f6ab44e5373b9851b0c339668a5ef63badb",
+  "audio": "1d4c4292395fdb7fcd809cf57c67a6e6e6a4ce568a753467db11e13ee7bd0889",
+  "startsMs": [
+    0,
+    12690,
+    18704,
+    28537,
+    36465,
+    43790,
+    52629,
+    59493,
+    73177,
+    81440,
+    91806,
+    98203
+  ],
+  "durationMs": 106400
+}

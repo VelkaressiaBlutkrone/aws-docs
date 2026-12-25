@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t3-3/slides/lambda-packaging?v=1&at=lambda-packaging",
+  "status": "needs_human_review",
+  "script": "3d5248ff0c46b680a9eee71e4b0c8f5a99eb5a0f4493dee8d1abb2cad458e92d",
+  "audio": "f7f69f0f57147220993bb6916258fc50491608a3cfb3a6be9f7097ef2d8808f6",
+  "startsMs": [
+    0,
+    12725,
+    18773,
+    27879,
+    37365,
+    43946,
+    50633,
+    57374,
+    70460,
+    80650,
+    90190,
+    96517
+  ],
+  "durationMs": 103800
+}

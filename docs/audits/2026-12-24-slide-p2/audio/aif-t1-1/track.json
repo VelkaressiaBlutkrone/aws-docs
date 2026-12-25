@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t1-1/slides/data-types?v=1&at=data-types",
+  "status": "needs_human_review",
+  "script": "bedb1c8c782a0bdc706b21b4ae0ad0323a90e58022e89034b798bc80767e9ffc",
+  "audio": "5279d0bd265f2309773945655ad968dd1f0f0544e88daeb6360fb2a616a18d77",
+  "startsMs": [
+    0,
+    10832,
+    18206,
+    26020,
+    37366,
+    45039,
+    52373,
+    60806,
+    69031,
+    77394,
+    89413,
+    94356
+  ],
+  "durationMs": 105700
+}

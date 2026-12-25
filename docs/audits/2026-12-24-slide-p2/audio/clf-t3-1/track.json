@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-1/slides/deployment-ops-tools?v=1&at=deployment-ops-tools",
+  "status": "needs_human_review",
+  "script": "97f9b2323c2c5b5183a40730e87d5b1c2c3d02d606d92f53ad51671b413771b6",
+  "audio": "5b518204bf45d8e7427a08953fd7df038384645c9e1d9d3d8d2bb7ae5d7c2dcd",
+  "startsMs": [
+    0,
+    12237,
+    17663,
+    26832,
+    35835,
+    42306,
+    49361,
+    56126,
+    66123,
+    77197,
+    88610,
+    96323
+  ],
+  "durationMs": 105100
+}

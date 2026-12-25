@@ -1,0 +1,163 @@
+/* C 강의판에 필요한 도구만 한 번에 하나씩 펼친다. */
+:root{--strong:#0B6B61;--correct:#1C7D4A;--good:#E5F4EA}
+:root.dark{--strong:#5ECABD;--correct:#3DBB78;--good:#15281D}
+.bar #explore{color:var(--strong);padding:0 8px}
+#explore[aria-expanded=true],#experiment[aria-expanded=true],#experiment.suggested{background:var(--weak);color:var(--strong)}
+#experiment{border:1px solid var(--line);color:var(--strong);font-size:15px}
+#experiment.suggested{border-color:var(--a)}
+#page>.between{min-height:48px}
+#progressLabel{font-size:13px;color:var(--muted);font-weight:500;border-left:1px solid var(--line);padding-left:12px;margin-left:4px}
+.integrated #page{padding-top:16px;min-height:clamp(440px,58svh,568px);border-radius:10px 10px 0 0}
+.integrated #heading{margin-top:8px}
+.reading{display:flex;align-items:center;background:var(--weak);border-left:4px solid var(--a);padding-right:4px}
+.reading #caption{flex:1;border:0;min-height:0;align-content:center;padding:12px 16px;background:none}
+#caption b,#auto,#keep,#saved,#resetSearch,#hits .num.marked,#hits .rowMatch,#network .proposal,
+#film button[aria-current],fieldset [aria-pressed=true],#art .answers button[aria-pressed=true]:after{color:var(--strong)}
+body.integrated .reading #keep{display:inline-flex;align-self:stretch;background:none}
+.reading #keep:hover{outline:1px solid var(--a);outline-offset:-4px}
+.ruler{height:4px;background:var(--line)}
+#fraction{background:var(--a);height:100%}
+#art .answers button.correct:after{content:'✓ 정답'}
+#art .answers button.miss:after{content:'✕ 오답'}
+#art .answers button.correct,#response[data-ok=true]{background:var(--good);border-color:var(--correct)}
+#response[data-ok=true]:before{content:'✓ ';color:var(--correct)}
+#response[data-ok=false]:before{content:'✕ ';color:var(--wrong)}
+#transport #advance{gap:8px;white-space:nowrap}
+#transport #advance:not(:disabled):after{content:'→';font-size:18px}
+#film button{border-radius:0 0 6px 6px}
+.integrated #film button:hover{color:var(--strong)}
+#tools{margin:0;inset:auto;width:auto;max-width:none;max-height:none;overflow:hidden;padding:0 16px;min-width:0}
+#tools[open]{display:flex;flex-direction:column}
+#tools .toolHead{border-bottom:1px solid var(--line);min-height:56px}
+#caseNumber{color:var(--muted);font-weight:500}
+#dismiss{padding:0}
+#tools #searchPanel,#tools #lab{flex:1;min-height:0;border:0;padding:0}
+#tools #searchPanel{display:flex}
+#tools #lab{display:block;overflow-y:auto;overscroll-behavior:contain;border-radius:0}
+#tools #hits{min-height:0;max-height:none;overscroll-behavior:contain}
+#tools #searchPanel h2{font-size:15px;color:var(--muted);font-weight:500}
+#tools #searchPanel>.between{margin-bottom:-8px}
+#tools #lab h2{font-size:20px;margin-top:16px}
+#tools #response{margin-bottom:8px;min-height:72px}
+#tools #network{padding:8px 0}
+#tools #network b{padding:4px}
+#tools #query{font-size:16px}
+#tools #actions{border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:8px 0}
+#actions button{flex:auto;font-size:15px;padding:0 8px}
+#actions #resume{border:1px solid var(--line)}
+#actions #another{background:var(--weak);color:var(--strong)}
+#tools #resetSearch{color:var(--strong)}
+#tools #resetLab{padding:0 4px}
+body[data-docked] #desk{grid-template-columns:minmax(0,1fr) minmax(368px,35%);column-gap:24px;align-items:start}
+[data-docked] #tools{position:sticky;top:64px;grid-column:2;grid-row:1/3;height:clamp(560px,calc(100dvh - 112px),736px)}
+[data-docked] #page{padding:16px 24px 24px}
+[data-docked] #heading{font-size:clamp(24px,2.35vw,32px)}
+[data-docked] #art td,[data-docked] #art th{padding:8px}
+[data-docked] .schema .part svg{height:72px;width:80px}
+[data-docked] .schema .connector{top:35px}
+[data-docked] #film{grid-template-columns:repeat(3,1fr)}
+[data-docked] #film button{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:8px}
+[data-docked] #film button>svg{width:52px;height:32px}
+[data-docked] #film span{gap:4px}
+@media(min-width:961px) and (max-width:1199px){
+  [data-docked] #film button>svg{width:36px}
+  [data-docked] #film small{display:none}
+  [data-docked] #art .pair>div{padding:16px}
+  [data-docked] .reading #caption{font-size:16px}
+}
+@media(max-width:960px),(max-height:540px){
+  html:has(#tools[open]){overflow:hidden}
+  #tools[open]{position:fixed;inset:auto 0 0;margin:auto;width:min(100%,640px);height:min(88dvh,736px);border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  #tools::backdrop{background:#14181f66}
+  #tools #actions{padding:4px 0}
+  #desk{padding-bottom:12px}
+  #tools #lab{padding-right:4px}
+  #tools[open]:has(#lab:not([hidden])){height:min(100dvh,640px)}
+}
+@media(max-width:680px){
+  .bar{gap:4px}
+  .bar a{padding:0}
+  .bar #explore{font-size:14px;gap:4px;padding:0 4px}
+  .integrated #page{padding:8px 16px 16px;min-height:clamp(328px,49svh,440px)}
+  #experiment{font-size:14px;padding:0 8px;gap:4px;border:0}
+  #progressLabel{padding-left:8px;margin:0;font-size:12px}
+  #chapter{font-size:14px}
+  .reading #caption{padding:12px 0 12px 12px}
+  #desk #transport{gap:8px}
+  #transport #advance{min-width:80px}
+  #tools #lab h2{font-size:18px}
+  #tools #response{min-height:0}
+  #tools #lab fieldset{margin-top:8px}
+  #tools #lab fieldset button{padding:0 4px}
+  #tools #lab [data-host]{font-size:13px}
+  #tools #lab .muted{font-size:14px}
+  #tools #network{gap:4px}
+  #tools #network code,#tools #network b{font-size:12px}
+}
+@media(max-width:370px){
+  .integrated #page{padding:4px 12px 12px}
+  #page .between{gap:4px}
+  #experiment{padding:0 4px;font-size:13px}
+  .bar #explore svg,#transport #advance:after{display:none}
+  #desk #transport{gap:4px}
+  #tools[open]{padding-inline:12px}
+  #tools #lab [data-host]{font-size:11px}
+  .reading #caption{padding:8px 0 8px 8px}
+}
+@media(max-height:720px){
+  #tools[open]:modal{height:98dvh}
+  #tools .toolHead{min-height:48px}
+}
+@media(min-width:681px) and (max-height:500px){
+  .integrated #page{padding:4px 12px 12px;min-height:0;gap:4px 16px}
+  .integrated #heading{margin:0}
+  .reading #caption{padding:8px 0 8px 8px}
+  #experiment{padding:0 4px;gap:4px;font-size:14px;border:0}
+  #page>.between{gap:4px}
+  #tools[open]:modal{border-radius:0;height:100dvh}
+  #tools #searchPanel>.between{margin:0}
+  #tools #searchPanel{gap:0}
+  .integrated #film{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .integrated #film button{padding:4px;justify-content:center}
+  .integrated #film button>svg,.integrated #film small{display:none}
+  #tools #searchPanel h2{display:none}
+  #tools #searchPanel>.between{justify-content:end}
+  #tools #resetSearch{position:absolute;top:49px;left:16px}
+  #tools #hits h3{padding-top:4px}
+  #tools #lab{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+  #tools #lab>.muted{margin-top:8px;align-self:center;text-align:right;font-size:13px}
+  #tools #lab h2{font-size:16px;margin:8px 0 0}
+  #tools #lab fieldset{margin:0}
+  #tools #lab fieldset button{padding:0 2px;font-size:12px}
+  #tools #lab #network{gap:4px;margin:0}
+  #tools #lab #network code,#tools #lab #network b{font-size:12px}
+  #tools #response{grid-column:1/-1;min-height:0;margin:0;padding:8px;font-size:14px}
+}
+
+@media(max-width:680px) and (max-height:600px){
+  #tools[open]:modal{height:100dvh;border-radius:0}
+  #tools #lab h2{margin-top:8px;font-size:16px}
+  #tools #lab .muted{font-size:13px}
+  #tools #network{padding:4px 0;margin:4px 0}
+  #tools #response{padding:8px;font-size:14px;margin-top:8px}
+  #tools #lab fieldset{margin-top:4px}
+  #tools #searchPanel{gap:4px}
+}
+@media(max-height:420px){
+  #tools:has(#searchPanel:not([hidden])) #actions{display:none}
+  #tools #searchPanel>.between{margin:0;justify-content:end}
+  #tools #searchPanel h2{display:none}
+  #tools #resetSearch{position:absolute;top:49px;left:12px;padding:0 4px}
+}
+.integrated .zone p{margin-top:12px}
+#art .answers button:disabled:after{white-space:nowrap;font-size:14px}
+#art .answers button:is(.correct,.miss):after{color:var(--ink)}
+#art .answers button.correct{border-width:2px}
+#art .answers button.miss{border-style:dashed}
+
+@media(max-width:680px) and (max-height:640px){
+  #tools[open]:has(#lab:not([hidden])){border-radius:0}
+}
+@media(max-width:370px){
+  #film button svg{display:none}
+}

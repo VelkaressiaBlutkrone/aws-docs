@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t1-2/slides/cloudwatch-agent?v=1&at=cloudwatch-agent",
+  "status": "needs_human_review",
+  "script": "6050b50ba101a67ddbf0d48646aaffa4bbf734b8cb4b9e61940b787c94a18a81",
+  "audio": "37a2206a4d9383e7c7af79970fae40aaca450a3ad13724f797aeddd24fc7db6d",
+  "startsMs": [
+    0,
+    11757,
+    18150,
+    27984,
+    35660,
+    43025,
+    50671,
+    57827,
+    67580,
+    79293,
+    91083,
+    98141
+  ],
+  "durationMs": 107400
+}

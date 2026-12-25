@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-6/slides/gsi-vs-lsi?v=1&at=gsi-vs-lsi",
+  "status": "needs_human_review",
+  "script": "ea1969ca353396f960a9d29c67a515c0906e47db64cb7a746d66a39f85cba125",
+  "audio": "e4515279a5b3a3b60a9a33d38af45f823005a6c3e3fbe6b69d1b33b5386f2f43",
+  "startsMs": [
+    0,
+    13404,
+    19286,
+    27129,
+    34678,
+    42898,
+    50169,
+    56771,
+    70003,
+    80056,
+    92231,
+    98839
+  ],
+  "durationMs": 107800
+}

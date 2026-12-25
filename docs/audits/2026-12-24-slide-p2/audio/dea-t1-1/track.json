@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t1-1/slides/streaming-choice?v=1&at=streaming-choice",
+  "status": "needs_human_review",
+  "script": "dc72e8d987b824e7a00f6031ba20d664437eebb1df2b2f9ae7c2246f8283868d",
+  "audio": "cb09bb6a3a1a7119c1d79a0e956c32476c64a494728008adb274aa1c91dde385",
+  "startsMs": [
+    0,
+    12977,
+    21831,
+    31627,
+    42675,
+    51631,
+    59777,
+    69152,
+    80973,
+    92381,
+    101330,
+    106430
+  ],
+  "durationMs": 118600
+}

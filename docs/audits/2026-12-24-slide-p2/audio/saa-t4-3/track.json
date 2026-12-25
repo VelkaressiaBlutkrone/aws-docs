@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t4-3/slides/serverless-on-demand?v=1&at=serverless-on-demand",
+  "status": "needs_human_review",
+  "script": "62dcb0b012e0e681a87407587821003976c161380eb9ce1fe6c3a392c13396c8",
+  "audio": "4ea62e431ad7b10ad695392fc54194ff5fc157bc79c81156575f44431c35898e",
+  "startsMs": [
+    0,
+    11712,
+    19556,
+    28658,
+    36992,
+    43790,
+    51124,
+    59083,
+    68159,
+    78110,
+    87336,
+    95141
+  ],
+  "durationMs": 104000
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t2-1/slides/algo-selection?v=1&at=algo-selection",
+  "status": "needs_human_review",
+  "script": "501eba2e6d449c4e16010e420fabfe4e096a36c9a35bd3ed342ad81204e3ce86",
+  "audio": "a561477efcadab0e438e029a581e0b0b36a231244ecbc41ad79d9a5eba2490a2",
+  "startsMs": [
+    0,
+    8636,
+    16592,
+    23740,
+    31149,
+    38512,
+    45959,
+    53412,
+    62017,
+    69880,
+    78905,
+    87131
+  ],
+  "durationMs": 95300
+}

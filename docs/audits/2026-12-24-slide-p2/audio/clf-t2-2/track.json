@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t2-2/slides/audit-trio?v=1&at=audit-trio",
+  "status": "needs_human_review",
+  "script": "f19188611deea9f30b436411856bea91f53a7bc448973986a4a1f353599b25d2",
+  "audio": "b6d4846dba0f275217dfe3b73a9114907eb73595bffef84942cda36556079da0",
+  "startsMs": [
+    0,
+    11324,
+    18963,
+    26886,
+    34979,
+    42073,
+    48650,
+    55071,
+    67311,
+    81225,
+    93646,
+    101177
+  ],
+  "durationMs": 110700
+}

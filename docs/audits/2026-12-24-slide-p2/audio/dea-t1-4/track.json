@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t1-4/slides/lambda-concurrency?v=1&at=lambda-concurrency",
+  "status": "needs_human_review",
+  "script": "86e030b2ce6b687009a85b2593e59ea3f8bf37dfc9eb76afdb94521d4156efe5",
+  "audio": "9b624f849a5dac80699c2676e2ee0f9a4baef1a0a19e1515aae566ce3f2bfc32",
+  "startsMs": [
+    0,
+    10830,
+    17272,
+    26124,
+    34782,
+    42919,
+    49986,
+    57625,
+    66182,
+    79418,
+    91432,
+    98177
+  ],
+  "durationMs": 105500
+}

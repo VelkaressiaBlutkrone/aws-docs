@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t2-2/slides/at-rest-in-transit?v=1&at=at-rest-in-transit",
+  "status": "needs_human_review",
+  "script": "6d5bd487df7e816d5eecdee4217a92f1b271f70c2700c1bb3502004019016e4c",
+  "audio": "0445968cb84d2ffa2a470cf21fccda7c4b14c40fad3818e7be02e5f027ce82fd",
+  "startsMs": [
+    0,
+    13539,
+    20619,
+    29115,
+    40055,
+    46696,
+    54838,
+    61130,
+    74788,
+    85848,
+    97771,
+    105145
+  ],
+  "durationMs": 112700
+}

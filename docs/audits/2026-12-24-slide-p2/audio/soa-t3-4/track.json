@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t3-4/slides/eventbridge-rules?v=1&at=eventbridge-rules",
+  "status": "needs_human_review",
+  "script": "9e5841677bf3c47e302c5987e4fdc7587f52b21816ec2284cd041f52b3f4364d",
+  "audio": "348bb80e62b37a6b915b95e1a345438ab933c9da4aeac634ff0ad4201345f13c",
+  "startsMs": [
+    0,
+    10006,
+    16757,
+    26269,
+    35276,
+    41731,
+    48748,
+    55837,
+    69513,
+    82024,
+    94324,
+    101541
+  ],
+  "durationMs": 108400
+}

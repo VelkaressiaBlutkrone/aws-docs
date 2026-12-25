@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t4-1/slides/model-monitor-flow?v=1&at=model-monitor-flow",
+  "status": "needs_human_review",
+  "script": "6327d4cf16c19be33e28a286eb3e8613515ba65b9ab93f83d7481a31a1414ffd",
+  "audio": "a60f39a82607b13cfcd9cd2ac6b4ad728806981890850063117feebd229ecd44",
+  "startsMs": [
+    0,
+    12299,
+    19948,
+    29920,
+    40980,
+    48194,
+    56093,
+    63359,
+    76833,
+    90495,
+    100845,
+    108103
+  ],
+  "durationMs": 115900
+}

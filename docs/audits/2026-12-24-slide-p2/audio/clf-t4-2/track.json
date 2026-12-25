@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t4-2/slides/cost-tools?v=1&at=cost-tools",
+  "status": "needs_human_review",
+  "script": "cf8029371110ab4f49d3a1d23518c7c02e0731d2ecec649a5be28680f94f5de7",
+  "audio": "937a0c4cb52e2e741a49b03b4513c9e071bb8e74b2c55f19792644c0b90daf1e",
+  "startsMs": [
+    0,
+    11688,
+    17919,
+    27199,
+    37144,
+    43855,
+    50550,
+    57347,
+    67771,
+    77965,
+    90528,
+    97714
+  ],
+  "durationMs": 107600
+}

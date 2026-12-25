@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t4-3/slides/masking?v=1&at=masking",
+  "status": "needs_human_review",
+  "script": "6faa25623b22544de2cf5805da8b2399dc5582083f03dd72e48ae7c53424b27e",
+  "audio": "e98049f23dbdcbc8daf4db4c3e0abac8fdd9490d8e80aa48675d5714512cb0b9",
+  "startsMs": [
+    0,
+    11143,
+    17868,
+    25783,
+    33728,
+    41906,
+    48882,
+    56875,
+    68134,
+    75835,
+    88307,
+    95067
+  ],
+  "durationMs": 102600
+}

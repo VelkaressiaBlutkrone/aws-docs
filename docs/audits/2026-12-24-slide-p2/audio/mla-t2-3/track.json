@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t2-3/slides/curve-metrics?v=1&at=curve-metrics",
+  "status": "needs_human_review",
+  "script": "70eb1d6cc133b87535bfaa31be62859248dba6ee02b906de355049da402c8a2a",
+  "audio": "50e13164a3dbcf41afc3ce3c303c271b2693806cf324e7c63ef52e7a4f4fce6e",
+  "startsMs": [
+    0,
+    12315,
+    19615,
+    27045,
+    35269,
+    42965,
+    50666,
+    57609,
+    67287,
+    77146,
+    83612,
+    92813
+  ],
+  "durationMs": 101100
+}

@@ -1,0 +1,30 @@
+seg000: 수치 누락: 53
+seg001: unmapped-token: C03
+seg006: 수치 누락: 53
+seg011: 수치 누락: 53
+seg013: 수치 누락: 53
+seg014: 수치 누락: 53
+seg016: 수치 누락: 53
+seg018: 수치 누락: 53
+seg019: 수치 누락: 53
+seg080: unmapped-token: EDNS0
+seg080: 수치 누락: 53
+seg023: 수치 누락: 53
+seg024: 수치 누락: 53
+seg027: 수치 누락: 53
+seg087: unmapped-token: OPTIONS
+seg087: unmapped-token: POST
+seg090: unmapped-token: ATW
+seg091: 수치 누락: 53
+seg094: unmapped-token: QUIC
+seg099: unmapped-token: RFC
+seg099: unmapped-token: TLV
+seg054: unmapped-token: GA
+seg054: 수치 누락: 53
+seg058: 수치 누락: 3
+seg059: 수치 누락: 2
+seg060: 수치 누락: 7
+seg061: 수치 누락: 7
+seg063: 수치 누락: 5
+seg064: 수치 누락: 3
+seg065: 수치 누락: 5

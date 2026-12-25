@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t2-2/slides/partition-sync?v=1&at=partition-sync",
+  "status": "needs_human_review",
+  "script": "1e3869fe6dd85343017badb93739e5295e453b952f1c76e37cb9298dfe46896e",
+  "audio": "0bb6b15c1ef9b15a43548343da0d76e76e3e80a7a2116baafe837f3a0c7b7599",
+  "startsMs": [
+    0,
+    10568,
+    16182,
+    24274,
+    31911,
+    39485,
+    47078,
+    54040,
+    64184,
+    73783,
+    84931,
+    90886
+  ],
+  "durationMs": 99000
+}

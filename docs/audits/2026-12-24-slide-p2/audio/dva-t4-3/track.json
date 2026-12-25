@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t4-3/slides/concurrency?v=1&at=concurrency",
+  "status": "needs_human_review",
+  "script": "d4ac01f9e1745c9cf2a76cab1c5978081e6ded562cca92e059d9c829f4c4af9b",
+  "audio": "00429616d3f9dd11eb701a0100700acfeb3904fe1cf7aef379a078f8e814e6bf",
+  "startsMs": [
+    0,
+    13542,
+    20432,
+    28924,
+    37765,
+    45018,
+    51354,
+    58975,
+    69152,
+    79563,
+    90265,
+    96216
+  ],
+  "durationMs": 105300
+}

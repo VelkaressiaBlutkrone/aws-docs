@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-4/slides/lambda-performance?v=1&at=lambda-performance",
+  "status": "needs_human_review",
+  "script": "e2d1a21f1ce11e60af7e9ea1e647400b8c22f4d125c41ccd0ba62629fd51f71c",
+  "audio": "7a2f37b10d0079fb4a40d2c20a46390967cd21d70e9829fee1b1de3ea012dec4",
+  "startsMs": [
+    0,
+    11280,
+    17325,
+    25748,
+    33461,
+    40794,
+    48070,
+    55799,
+    68286,
+    76737,
+    88776,
+    94301
+  ],
+  "durationMs": 102200
+}

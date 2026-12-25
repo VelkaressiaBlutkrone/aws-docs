@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t2-3/slides/asg-components?v=1&at=asg-components",
+  "status": "needs_human_review",
+  "script": "e0d5e8b76e77de40e6f67a119919c51bacc5b27e60427de9747208eeab2c891e",
+  "audio": "d9f6f98578440aa51d17d633b4a6b51fa9c806d9b37fdbc2d3debd240fc5d928",
+  "startsMs": [
+    0,
+    11125,
+    16954,
+    24821,
+    33544,
+    40439,
+    47771,
+    54930,
+    64214,
+    72532,
+    85555,
+    91620
+  ],
+  "durationMs": 97900
+}

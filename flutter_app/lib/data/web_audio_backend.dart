@@ -24,10 +24,13 @@ const _audioElementId = 'awsdocs-audio-el';
 
 /// package:web `<audio>` 기반 [AudioBackend].
 class WebAudioBackend implements AudioBackend {
-  WebAudioBackend() {
+  WebAudioBackend({this.isolated = false}) {
     final existing =
         web.document.getElementById(_audioElementId) as web.HTMLAudioElement?;
-    if (existing != null) {
+    if (isolated) {
+      _audio = (web.document.createElement('audio') as web.HTMLAudioElement)
+        ..preload = 'metadata';
+    } else if (existing != null) {
       _audio = existing; // 핫리스타트 — 기존 element 재사용
     } else {
       _audio = (web.document.createElement('audio') as web.HTMLAudioElement)
@@ -44,15 +47,28 @@ class WebAudioBackend implements AudioBackend {
         Duration(milliseconds: (_audio.currentTime * 1000).round()))).toJS;
     _audio.addEventListener('timeupdate', posListener);
     _wired.add(('timeupdate', posListener));
+    // 재생 전에도 승인된 문서의 절 시작 시각을 계산할 수 있게 한다.
+    final metadataListener = ((web.Event _) {
+      _position.add(Duration(milliseconds: (_audio.currentTime * 1000).round()));
+      if (_audio.paused) _events.add(AudioEvent.paused);
+    }).toJS;
+    _audio.addEventListener('loadedmetadata', metadataListener);
+    _wired.add(('loadedmetadata', metadataListener));
   }
 
+  final bool isolated;
   late final web.HTMLAudioElement _audio;
   final _events = StreamController<AudioEvent>.broadcast();
   final _position = StreamController<Duration>.broadcast();
   final _wired = <(String, web.EventListener)>[];
 
   void _wire(String type, AudioEvent ev) {
-    final listener = ((web.Event _) => _events.add(ev)).toJS;
+    final listener = ((web.Event _) {
+      // 자연 종료 시 pause가 ended보다 먼저 온다. 슬라이드는 ended를
+      // 받아야 마지막 발화 뒤 확인 문제에서 멈출 수 있다.
+      if (isolated && ev == AudioEvent.paused && _audio.ended) return;
+      _events.add(ev);
+    }).toJS;
     _audio.addEventListener(type, listener);
     _wired.add((type, listener));
   }
@@ -93,6 +109,11 @@ class WebAudioBackend implements AudioBackend {
       _audio.removeEventListener(type, listener);
     }
     _wired.clear();
+    if (isolated) {
+      _audio.pause();
+      _audio.removeAttribute('src');
+      _audio.load();
+    }
     _events.close();
     _position.close();
   }

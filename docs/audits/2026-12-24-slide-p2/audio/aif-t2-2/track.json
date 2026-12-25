@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t2-2/slides/benefits?v=1&at=benefits",
+  "status": "needs_human_review",
+  "script": "1b0ee8f9393e525a735275a641b6655e78c330305dd517b2bf326da7a8b7ca76",
+  "audio": "7b21018509f0d9831049a9f170179db5926dfa4befb35a5de0c13e464eca246d",
+  "startsMs": [
+    0,
+    11111,
+    16749,
+    24477,
+    32818,
+    40387,
+    48257,
+    55140,
+    64020,
+    74939,
+    83436,
+    91336
+  ],
+  "durationMs": 97800
+}

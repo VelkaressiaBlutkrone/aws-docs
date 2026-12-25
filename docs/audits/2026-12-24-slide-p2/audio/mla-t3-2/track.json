@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/MLA-C01/study/mla-t3-2/slides/scaling-metrics?v=1&at=scaling-metrics",
+  "status": "needs_human_review",
+  "script": "ce65f1cf2483685b1d0937ed0f98df7f8553c50a0f0c31669ab8e8c8d6425fc0",
+  "audio": "1514c7a9d3edf67cdb53f244f3b94a1f76ae800cde91838e024cce4f15dc5794",
+  "startsMs": [
+    0,
+    12655,
+    18385,
+    27563,
+    36505,
+    43749,
+    50543,
+    56863,
+    67893,
+    78172,
+    89021,
+    95768
+  ],
+  "durationMs": 104200
+}

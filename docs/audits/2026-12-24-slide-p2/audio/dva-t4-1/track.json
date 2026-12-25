@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t4-1/slides/debugging?v=1&at=debugging",
+  "status": "needs_human_review",
+  "script": "d1fda3d28e9fbdcfdb589a57c4a47182d64b50efa8e131d4d5609768ff107686",
+  "audio": "6c3e0cc3eae971dc92332f44ebfe39050fc779fe430d0643a2dd45b5b4cd2e54",
+  "startsMs": [
+    0,
+    13413,
+    19739,
+    29245,
+    38881,
+    46298,
+    53596,
+    60667,
+    71966,
+    82186,
+    92936,
+    99816
+  ],
+  "durationMs": 106700
+}

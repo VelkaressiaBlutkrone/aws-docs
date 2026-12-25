@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIP-C01/study/aip-t5-1/slides/quality-metrics?v=1&at=quality-metrics",
+  "status": "needs_human_review",
+  "script": "a350ac9622307a0099ed0f61b4483d3e7b1c508b127275293d02e7dc5ce9f2b7",
+  "audio": "90061866d6ed3fff25b237842308a383a6d9890cccb4fa26f98802be09942593",
+  "startsMs": [
+    0,
+    13180,
+    21933,
+    29693,
+    39870,
+    48824,
+    56086,
+    64568,
+    72869,
+    81842,
+    93339,
+    100150
+  ],
+  "durationMs": 108800
+}

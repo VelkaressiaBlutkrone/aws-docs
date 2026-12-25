@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t5-3/slides/cloudfront?v=1&at=cloudfront",
+  "status": "needs_human_review",
+  "script": "34fe4a119c2414800d86e2afd4faa58e90753ca1aefb6103a6d91d7183266b92",
+  "audio": "e96e84323f023db4d41d274bd1d7e61500674d5640252b47029508fd000b38ff",
+  "startsMs": [
+    0,
+    12418,
+    18923,
+    27546,
+    34517,
+    42771,
+    51186,
+    60338,
+    68462,
+    80561,
+    89513,
+    96313
+  ],
+  "durationMs": 105400
+}

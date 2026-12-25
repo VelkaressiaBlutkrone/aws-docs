@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t4-2/slides/ri-vs-savings-plans?v=1&at=ri-vs-savings-plans",
+  "status": "needs_human_review",
+  "script": "0d776255b297f0a97de264fad8c7eac12f284a724b745208f761e1269703d51b",
+  "audio": "12d1bff82254db57907462e2c04b3c52beedbade75fbb452d5803b5dc4ad6e0f",
+  "startsMs": [
+    0,
+    11477,
+    16797,
+    25402,
+    34332,
+    41838,
+    49129,
+    56812,
+    67705,
+    77542,
+    87713,
+    93971
+  ],
+  "durationMs": 102500
+}

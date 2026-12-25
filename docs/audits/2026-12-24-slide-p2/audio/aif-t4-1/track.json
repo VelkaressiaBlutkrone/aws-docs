@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t4-1/slides/guardrails?v=1&at=guardrails",
+  "status": "needs_human_review",
+  "script": "b69dda64fd53dc601bb727ef469e7ca7c240dca30c62276d2cbe6d2ea64a7700",
+  "audio": "6bee5e4e674d6227c67a6c4e45877637af0c2e6599a028fd81b9640cd10f3c39",
+  "startsMs": [
+    0,
+    10630,
+    18379,
+    28610,
+    39646,
+    47995,
+    56905,
+    65936,
+    77702,
+    88359,
+    100713,
+    107112
+  ],
+  "durationMs": 118200
+}

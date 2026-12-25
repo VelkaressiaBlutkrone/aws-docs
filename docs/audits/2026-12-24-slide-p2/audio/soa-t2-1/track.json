@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SOA-C03/study/soa-t2-1/slides/asg-components?v=1&at=asg-components",
+  "status": "needs_human_review",
+  "script": "f841605ccb121a68116513f163bb00d14df631e52ebbc062daa29caa79cf891d",
+  "audio": "79e2786586f2b7891fd055cbea49a67e437f42be341f194423ad8b2f41ff5543",
+  "startsMs": [
+    0,
+    14665,
+    21740,
+    31746,
+    42552,
+    49291,
+    56953,
+    64527,
+    75907,
+    86141,
+    97669,
+    102872
+  ],
+  "durationMs": 111800
+}

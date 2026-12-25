@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/AIF-C01/study/aif-t3-3/slides/fine-tuning-methods?v=1&at=fine-tuning-methods",
+  "status": "needs_human_review",
+  "script": "0e3fae46cc2c70d88d9511ed646690cae7dcc56f52f0fbf8c9e8dc5140393758",
+  "audio": "61befb41b1709bf31733e48ca6ccac7df4fa3b93d0543149a9e2eaa434db16e6",
+  "startsMs": [
+    0,
+    9647,
+    15736,
+    24169,
+    33836,
+    41393,
+    48854,
+    55940,
+    69305,
+    81601,
+    92264,
+    99112
+  ],
+  "durationMs": 107300
+}

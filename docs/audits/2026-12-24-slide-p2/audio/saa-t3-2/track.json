@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-2/slides/ebs-volume-types?v=1&at=ebs-volume-types",
+  "status": "needs_human_review",
+  "script": "953a89367b4b0a0bb9832336192a5b9696fe1f0a421c969d7af50a6a549c051c",
+  "audio": "a1a50ad710424dd7e9e3a11e07e613d1b4738d641281d6e42e849e9dd9f8695e",
+  "startsMs": [
+    0,
+    11799,
+    17867,
+    25734,
+    33475,
+    41136,
+    49150,
+    56125,
+    67082,
+    77630,
+    88299,
+    96411
+  ],
+  "durationMs": 105000
+}

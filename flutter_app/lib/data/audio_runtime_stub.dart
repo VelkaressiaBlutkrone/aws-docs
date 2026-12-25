@@ -5,7 +5,10 @@
 /// 골라 `audioRuntime == null`로 만든다.
 library;
 
+import 'audio_controller.dart';
 import 'audio_runtime.dart';
+
+AudioBackend? createSlideBackend() => null;
 
 /// 웹이 아닌 타겟에선 런타임 없음(null).
 AudioRuntime? get audioRuntime => null;

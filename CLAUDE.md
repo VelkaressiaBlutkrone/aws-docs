@@ -52,7 +52,7 @@ flutter test --dart-define=audio_lecture=true test/audio_route_identity_test.dar
 flutter analyze                 # 정적 분석 — 0건이 게이트
 ```
 
-- **테스트 기준선** — 2026-12-23 전체 5,205건 통과, 오디오 플래그 전용 1건은 별도 실행해 통과. [검증 결과](docs/audits/2026-12-23-code-docs-review.md) · [과거 기록과 날짜별 색인](docs/audits/2026-12-23-test-history.md)
+- **테스트 기준선** — 2026-12-24 전체 6,376건 통과, 오디오 플래그 전용 1건은 별도 실행해 통과. [153편 음성·화면 검사](docs/audits/2026-12-24-slide-p2/voice-results.md) · [P2 판본과 음성](docs/audits/2026-12-24-slide-p2/README.md) · [전체 154편 검증 결과](docs/audits/2026-12-24-slide-all/README.md) · [P1 87편 검증 결과](docs/audits/2026-12-24-slide-p1/README.md) · [P0 내부 테스트](docs/audits/2026-12-24-slide-flutter/README.md) · [12월 23일 코드·문서 대조](docs/audits/2026-12-23-code-docs-review.md) · [과거 기록과 날짜별 색인](docs/audits/2026-12-23-test-history.md)
 - **테스트 게이트:** 변경 후 `flutter test`가 전부 통과해야 한다. 단일 파일은 `flutter test test/<파일>.dart`. 새 기능·수정은 실패 테스트 선작성(절대 조건 2).
 - **분석 게이트:** `flutter analyze` **경고·에러 0건**. 새 항목이 보이면 머지 금지.
 - **웹 빌드(배포 산출물 검증):** `flutter build web --release --base-href /aws-docs/` — base-href는 GitHub Pages 경로라서 필수. **Git Bash에서 실행 금지**(MSYS가 `/aws-docs/`를 경로로 변형) — PowerShell로 실행한다([[flutter-build-web-powershell]]).

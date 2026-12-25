@@ -1,30 +1,15 @@
 #!/usr/bin/env python3
-"""학습 문서(.md) 1개 → 한국어 오디오 강의(mp3) 생성 — 주머니 라디오 M1 T6 임시 픽스처.
+"""학습 문서 오디오용 대본 생성·교정·검증과 승인 전 합성 도구.
 
-T4(미니 플레이어 진입점)가 재생할 "실물" mp3 1개를 만든다. 대본 자동 생성·
-환각 가드는 M2이므로 마크다운을 거칠게 평문으로 정제해 읽는다(검증정책 A: 충실
-변환·무검수 — 공개 전 사람 검수는 별도). 정제 규칙은 보정 문서
-docs/superpowers/specs/2026-06-21-clf-t1-1-tts-audio-correction.md 를 따른다.
+flutter_app에서 네트워크 호출 없이 상태를 검사하는 예
 
-정제(markdown_to_speech_text):
-  - 제외: frontmatter, 코드 펜스, 표(| ...), 수평선, HTML 주석/이미지, 이모지
-  - 제외(섹션): "출처"·"자가 점검" 헤딩 이후 전부, <details> 블록(정답 보기)  [P0-3·P0-5]
-  - 변환: → = + ≠ ↓ § vs 를 음성 어구로  [P0-2]
-  - 보존: 단어 내부 _(snake_case, 예: ko_kr) — 강조 제거는 *,` 만  [P0-3]
-품질 게이트(quality_issues): 정제 후에도 남은 URL·기호·정답보기·링크·고아부호를
-  검출한다. M1 픽스처는 경고만 하고 생성은 진행한다(재생 게이트 ≠ 콘텐츠 검수 게이트).
+  python tool/gen_lecture_audio.py --self-test
+  python tool/gen_lecture_audio.py resync --script assets/audio/clf/clf-t1-1/script.json --md assets/content/clf/t1-1.md --dry-run
+  python tool/gen_lecture_audio.py gate --help
 
-엔진(--engine):
-  polly  (기본) — Amazon Polly. mp3 직접 출력(ffmpeg 불필요), 한국어 Seoyeon/Jihye.
-                  AWS 자격증명 필요. 6000자 이내면 단일 요청 → ID3 1개(청크 concat 회피, P0-1).
-  melotts        — MeloTTS-Korean(MIT, 로컬). Windows는 한국어 G2P(eunjeon) 빌드가 까다롭다.
-
-사용:
-  py tool/gen_lecture_audio.py --self-test
-  py tool/gen_lecture_audio.py --md <문서> --out <mp3> --dry-run
-  py tool/gen_lecture_audio.py --md <문서> --out <mp3> --meta-only
-  py tool/gen_lecture_audio.py --md assets/content/clf/t1-1.md \
-     --out assets/audio/clf/clf-t1-1/lecture.mp3
+generate는 대본과 체크리스트를 만든다. synthesize는 MP3와 메타데이터를
+만들고 chapters는 기존 메타데이터의 장 정보를 갱신한다. 공개 승인과
+슬라이드 전용 음성 측정은 별도 절차다. 자세한 내용은 docs/TROUBLESHOOTING.md 참조.
 """
 import argparse
 import copy

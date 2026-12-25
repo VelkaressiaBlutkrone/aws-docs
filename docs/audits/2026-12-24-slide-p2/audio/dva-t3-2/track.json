@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t3-2/slides/test-types?v=1&at=test-types",
+  "status": "needs_human_review",
+  "script": "381a48ca1753ad2649e49c4227c6648de957b8d456b2ca27911d0223cf76256c",
+  "audio": "072f2dc9e63a3c02d8b7a1e13833cc3d2afd5ab710b2437bb23bc9dcd7231cb9",
+  "startsMs": [
+    0,
+    13472,
+    20876,
+    28814,
+    38238,
+    44282,
+    51189,
+    58699,
+    71653,
+    81995,
+    92327,
+    99003
+  ],
+  "durationMs": 109300
+}

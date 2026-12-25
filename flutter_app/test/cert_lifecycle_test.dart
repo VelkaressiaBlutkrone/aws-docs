@@ -26,18 +26,17 @@ void main() {
     });
 
     test('안내 대상은 정확히 세 자격증이고 전부 앱에 등재돼 있다', () {
-      expect(kCertLifecycles.keys.toSet(), {
-        'SAP-C02',
-        'ANS-C01',
-        'MLA-C01',
-      });
+      expect(kCertLifecycles.keys.toSet(), {'SAP-C02', 'ANS-C01', 'MLA-C01'});
       for (final code in kCertLifecycles.keys) {
         expect(certByCode(code), isNotNull, reason: code);
       }
     });
 
     test('마지막 응시일 당일 밤까지는 응시 가능이고 다음 날 종료다', () {
-      final last = certLifecycleNotice('ANS-C01', DateTime(2026, 12, 31, 23, 59))!;
+      final last = certLifecycleNotice(
+        'ANS-C01',
+        DateTime(2026, 12, 31, 23, 59),
+      )!;
       expect(last.phase, CertLifecyclePhase.upcoming);
       expect(last.badge, '12월 31일까지 응시');
 
@@ -60,17 +59,26 @@ void main() {
       expect(n.message, contains('3년'));
     });
 
-    test('MLA-C01은 예정일이 지나도 종료로 단정하지 않는다', () {
-      final before = certLifecycleNotice('MLA-C01', DateTime(2026, 11, 22))!;
+    test('MLA-C01 마지막 응시일은 1월 13일이고 다음 날에도 기존 자료는 C01 기준이다', () {
+      final before = certLifecycleNotice(
+        'MLA-C01',
+        DateTime(2027, 1, 13, 23, 59),
+      )!;
       expect(before.phase, CertLifecyclePhase.upcoming);
-      expect(before.message, contains('정식 출시 전까지'));
-      expect(before.message, contains('예정일은 2027년 1월 14일'));
-      expect(before.message, contains('확정일이 없'));
-
-      final after = certLifecycleNotice('MLA-C01', DateTime(2027, 1, 15))!;
-      expect(after.phase, CertLifecyclePhase.needsConfirmation);
-      expect(after.badge, isNot('응시 종료'));
-      expect(after.message, contains('공식 페이지에서 확인'));
+      expect(before.message, contains('2027년 1월 13일'));
+      expect(before.message, contains('MLA-C02'));
+      expect(
+        before.sourceUrl,
+        contains(
+          '/certification/certified-machine-learning-engineer-associate/',
+        ),
+      );
+      final after = certLifecycleNotice('MLA-C01', DateTime(2027, 1, 14))!;
+      expect(after.phase, CertLifecyclePhase.ended);
+      expect(after.badge, '응시 종료');
+      expect(after.message, contains('MLA-C01 기준'));
+      expect(after.message, contains('MLA-C02'));
+      expect(certByCode('MLA-C02'), isNull);
     });
 
     test('모든 안내가 공식 https 출처를 가진다', () {
@@ -103,7 +111,9 @@ void main() {
       await tester.pumpWidget(
         _host(CertHeaderSection(cert: certByCode('ANS-C01')!, guide: null)),
       );
-      final size = tester.getSize(find.byKey(const ValueKey('cert-lifecycle-link')));
+      final size = tester.getSize(
+        find.byKey(const ValueKey('cert-lifecycle-link')),
+      );
       expect(size.height, greaterThanOrEqualTo(Touch.min));
       expect(size.width, greaterThanOrEqualTo(Touch.min));
     });
@@ -116,7 +126,7 @@ void main() {
       expect(find.text('응시 종료'), findsOneWidget); // SAP-C02
       expect(find.text('11월 30일까지 응시'), findsNothing); // DVA-C02 전환 완료
       expect(find.text('12월 31일까지 응시'), findsOneWidget);
-      expect(find.text('MLA-C02 전환 예정'), findsOneWidget);
+      expect(find.text('1월 13일까지 응시'), findsOneWidget);
     });
 
     testWidgets('콘텐츠 카드도 MLA-C01 배지를 보여 준다', (tester) async {
@@ -130,7 +140,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('MLA-C02 전환 예정'), findsOneWidget);
+      expect(find.text('1월 13일까지 응시'), findsOneWidget);
     });
   });
 
@@ -145,9 +155,12 @@ void main() {
       'MLA-C01': 'MLA-C02',
     };
     expected.forEach((code, token) {
-      final line = RegExp('<li>[^<]*\\($code\\)[^<]*</li>').stringMatch(noscript);
+      final line = RegExp(
+        '<li>[^<]*\\($code\\)[^<]*</li>',
+      ).stringMatch(noscript);
       expect(line, isNotNull, reason: code);
       expect(line, contains(token), reason: code);
+      if (code == 'MLA-C01') expect(line, contains('2027-01-13'));
     });
   });
 }

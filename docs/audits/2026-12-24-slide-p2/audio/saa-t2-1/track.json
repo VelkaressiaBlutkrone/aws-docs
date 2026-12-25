@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t2-1/slides/sqs?v=1&at=sqs",
+  "status": "needs_human_review",
+  "script": "342d9da9b2b4164b08ec2def409927a7595ff8853290fe65c9e7653ea8a663fb",
+  "audio": "1f286af8247443aa3342c7a24d0daae8261762d062ee8ba9e8e6a77fb88edf87",
+  "startsMs": [
+    0,
+    11867,
+    19097,
+    28225,
+    37083,
+    44082,
+    51599,
+    58905,
+    69281,
+    78696,
+    92188,
+    97043
+  ],
+  "durationMs": 106100
+}

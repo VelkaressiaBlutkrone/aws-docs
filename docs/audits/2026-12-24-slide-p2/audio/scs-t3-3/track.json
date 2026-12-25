@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t3-3/slides/controls?v=1&at=controls",
+  "status": "needs_human_review",
+  "script": "f6e28b437ff0777781c67f5ac47396711e49c48a21600c46858f528eb9a46264",
+  "audio": "c9daff9b3490da5ecacdbc86ebce2605c964c70a61a1d412aeeb6db1e444e543",
+  "startsMs": [
+    0,
+    11557,
+    17663,
+    24680,
+    34043,
+    40735,
+    47760,
+    55752,
+    66852,
+    76418,
+    84143,
+    91592
+  ],
+  "durationMs": 101100
+}

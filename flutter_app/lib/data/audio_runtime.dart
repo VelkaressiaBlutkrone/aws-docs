@@ -42,6 +42,9 @@ bool shouldShowLecturePlayer({
 /// 위젯 트리 밖 싱글톤이라 라우팅 전환·위젯 dispose에도 재생이 유지된다.
 AudioRuntime? get audioRuntime => platform.audioRuntime;
 
+/// 강의 화면에서만 유지한다. 문서 큐와 시스템 미디어 세션을 공유하지 않는다.
+AudioBackend? createSlideBackend() => platform.createSlideBackend();
+
 /// 미디어 세션(잠금화면·알림·헤드셋)을 연다 — `main()` 이 첫 프레임 앞에서 한 번 부른다(D1-b).
 ///
 /// 플랫폼마다 하는 일이 다르다: **네이티브**는 `AudioService.init`(포그라운드 서비스·알림 채널

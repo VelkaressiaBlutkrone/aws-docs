@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-3/slides/ec2?v=1&at=ec2",
+  "status": "needs_human_review",
+  "script": "715ae9bbb32ecdc40b7b94a4c3846df1bf909bad93893fbd14230be29d0fcfb7",
+  "audio": "87ee06f9d4e4bb82aa747e0387a21bc4775c5b935190d1751e21d852eaf1e56e",
+  "startsMs": [
+    0,
+    10416,
+    16291,
+    24511,
+    33023,
+    40058,
+    47099,
+    55484,
+    66978,
+    78411,
+    90940,
+    96987
+  ],
+  "durationMs": 105600
+}

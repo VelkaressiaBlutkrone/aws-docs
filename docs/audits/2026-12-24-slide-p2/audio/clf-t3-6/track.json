@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-6/slides/ebs?v=1&at=ebs",
+  "status": "needs_human_review",
+  "script": "79a9fdcd88acd4b1a4487ba8bbc4c31559b34eec5cb3211c9908e1bca34e820f",
+  "audio": "45aff83931062597c5ef61f7a5e8524b7a5583e6d5c608ad0b1740f8873d2b99",
+  "startsMs": [
+    0,
+    13599,
+    21313,
+    30441,
+    37267,
+    44003,
+    51468,
+    58404,
+    69509,
+    82983,
+    94603,
+    101018
+  ],
+  "durationMs": 106400
+}

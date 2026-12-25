@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/CLF-C02/study/clf-t3-7/slides/analytics?v=1&at=analytics",
+  "status": "needs_human_review",
+  "script": "04c4ac56927f8d14f69cb96cd45a3aed936400958f35c786f28668c4d24fa914",
+  "audio": "d996fafdc0b24cf1c8226d7ef5d9e92cc3c4a52d5f84b6e3bd9bb591101d0e91",
+  "startsMs": [
+    0,
+    12734,
+    21086,
+    29489,
+    40319,
+    46945,
+    53973,
+    61441,
+    72515,
+    84603,
+    94219,
+    100611
+  ],
+  "durationMs": 109500
+}

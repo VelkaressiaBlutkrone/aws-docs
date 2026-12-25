@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DEA-C01/study/dea-t1-2/slides/integration?v=1&at=integration",
+  "status": "needs_human_review",
+  "script": "ce87901c64eb29ac70243960466baef26ac75b2065d20ab2e759cfe57a1a3402",
+  "audio": "739f602a65750d34df06dc0c5c554500002f9a1eb1b42d6e9fdc09b73e7f1054",
+  "startsMs": [
+    0,
+    10750,
+    17401,
+    25185,
+    33656,
+    41528,
+    48489,
+    56372,
+    64967,
+    77406,
+    86218,
+    92149
+  ],
+  "durationMs": 99600
+}

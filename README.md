@@ -86,7 +86,7 @@ flutter pub get --enforce-lockfile
 flutter run -d chrome --dart-define=audio_lecture=true
 ```
 
-CI는 Flutter 3.47.2를 사용합니다. 일반 테스트에서는 오디오 기능이 기본으로 꺼져 있어 릴리스 경로를 따로 확인합니다.
+CI는 Flutter 3.47.2를 사용합니다. 개발 모드에서 [슬라이드 강의 154편](docs/audits/2026-12-24-slide-all/README.md)을 확인할 수 있습니다. Pages 배포에서는 문서 오디오만 켭니다. [슬라이드 전용 음성](docs/audits/2026-12-24-slide-p2/voice-results.md)은 로컬 검수 중이며 음원은 저장소에 포함하지 않습니다.
 
 ```bash
 cd flutter_app
@@ -95,12 +95,11 @@ node tool/review.test.mjs
 node tool/splash.test.mjs
 flutter analyze
 flutter test
-flutter test --dart-define=audio_lecture=true test/audio_route_identity_test.dart
+flutter test --dart-define=audio_lecture=true test/audio_route_identity_test.dart test/slide_lesson_test.dart test/slide_audio_test.dart
+flutter test --dart-define=slide_lecture=false test/slide_lesson_test.dart --name "진입하고 돌아갈 때|직접 주소에서|문서 상단|잘못된 판본"
 ```
 
-문제 해결:
-
-- 레포 전체 작업 중 반복되는 빌드, 배포, 로컬 모바일 확인, 오디오 게이트 이슈는 `docs/TROUBLESHOOTING.md`를 참고하세요.
+[트러블슈팅](docs/TROUBLESHOOTING.md)에서 빌드, 배포, 모바일 확인과 음성 검수 문제를 진단할 수 있습니다.
 
 ## 빌드
 

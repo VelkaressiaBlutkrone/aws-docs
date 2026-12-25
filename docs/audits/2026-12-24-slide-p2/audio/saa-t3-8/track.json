@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SAA-C03/study/saa-t3-8/slides/direct-connect?v=1&at=direct-connect",
+  "status": "needs_human_review",
+  "script": "3ea6e82f6e6e21bea2133aa51d86cd1ce03e24cc8929da6054679d8c0f7cc06d",
+  "audio": "002e9eb2592d5033808c52d032aa111a5b1d70ea7c5508451decbaa9d7bb5f74",
+  "startsMs": [
+    0,
+    14010,
+    21339,
+    30802,
+    41554,
+    50507,
+    58200,
+    67548,
+    78693,
+    89100,
+    100603,
+    106727
+  ],
+  "durationMs": 116400
+}

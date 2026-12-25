@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/SCS-C03/study/scs-t5-2/slides/integrity?v=1&at=integrity",
+  "status": "needs_human_review",
+  "script": "486d74af39160b1effd022e06d8e078eb0cee1f3018ed4ad847d7f883a9b307b",
+  "audio": "0e161c46c2c002a34a28072676a8340ba61e2c074d3303ba8af4bfdb9f1cff86",
+  "startsMs": [
+    0,
+    10394,
+    16719,
+    26565,
+    35198,
+    42838,
+    49841,
+    57549,
+    68900,
+    78235,
+    90367,
+    96700
+  ],
+  "durationMs": 105300
+}

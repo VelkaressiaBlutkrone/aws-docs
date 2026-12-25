@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lesson": "/cert/DVA-C03/study/dva-t1-1/slides/sync-async?v=1&at=sync-async",
+  "status": "needs_human_review",
+  "script": "55203a81bae744cf2b33604f2b5b39584c203885a743cdc630b4831f4439f165",
+  "audio": "e19d576e0ef7e26cda1c847c1261437a20010f70c223b276697bfb236fccef62",
+  "startsMs": [
+    0,
+    10884,
+    16356,
+    23032,
+    29782,
+    39767,
+    49731,
+    59760,
+    70706,
+    81398,
+    91764,
+    97122
+  ],
+  "durationMs": 103700
+}
